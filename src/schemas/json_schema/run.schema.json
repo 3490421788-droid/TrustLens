@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "ModuleRun": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ms"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure Code"
+        },
+        "fallback_used": {
+          "title": "Fallback Used",
+          "type": "boolean"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "is_precomputed": {
+          "title": "Is Precomputed",
+          "type": "boolean"
+        },
+        "model_profile": {
+          "minLength": 1,
+          "title": "Model Profile",
+          "type": "string"
+        },
+        "module_name": {
+          "minLength": 1,
+          "title": "Module Name",
+          "type": "string"
+        },
+        "output_evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Output Evidence Ids",
+          "type": "array"
+        },
+        "retry_count": {
+          "minimum": 0,
+          "title": "Retry Count",
+          "type": "integer"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        },
+        "status": {
+          "$ref": "#/$defs/ModuleStatus"
+        },
+        "timeout_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Timeout Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "module_name",
+        "status",
+        "started_at",
+        "finished_at",
+        "duration_ms",
+        "retry_count",
+        "timeout_ms",
+        "model_profile",
+        "failure_code",
+        "fallback_used",
+        "is_precomputed",
+        "output_evidence_ids"
+      ],
+      "title": "ModuleRun",
+      "type": "object"
+    },
+    "ModuleStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "skipped",
+        "timed_out",
+        "failed",
+        "fallback_completed"
+      ],
+      "title": "ModuleStatus",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "queued",
+        "validating",
+        "parsing",
+        "analyzing",
+        "fusing",
+        "reporting",
+        "completed",
+        "partial_failed",
+        "failed"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "RuntimeProfile": {
+      "enum": [
+        "local_fixture",
+        "local_fallback",
+        "server_standard"
+      ],
+      "title": "RuntimeProfile",
+      "type": "string"
+    },
+    "SchemaVersion": {
+      "enum": [
+        "1.0"
+      ],
+      "title": "SchemaVersion",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "duration_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Duration Ms"
+    },
+    "failure_code": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Failure Code"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Finished At"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/ModuleRun"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "report_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Report Id"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runtime_profile": {
+      "$ref": "#/$defs/RuntimeProfile"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Started At"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "status",
+    "runtime_profile",
+    "created_at",
+    "started_at",
+    "finished_at",
+    "duration_ms",
+    "modules",
+    "report_id",
+    "failure_code"
+  ],
+  "title": "Run",
+  "type": "object"
+}

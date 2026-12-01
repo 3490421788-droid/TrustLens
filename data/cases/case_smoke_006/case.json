@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_006",
+  "comments": [
+    {
+      "account_id_hash": "sha256:87018af2c662675561f2ba0720f71672605dd1757e068fea2e9933ddae066a18",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-07T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:6f496834550d58f6ed902a814adce8ea448a16dfa676392f67aa45cc4db18361",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-07T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·产品标签虚假功效文字】帖子宣称：产品标签证明7天即可淡纹并达到98%有效。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "98b286bf0298d0d07a34b6fd6871ef2da640ee7e4701c559fbdbef19f7759678"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "9a2de7e024fa6aefc0262084af3b6fc21ea6d1f5c993298b7b4ba3373bbf536e"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

@@ -1,0 +1,4 @@
+priority,area,result,acceptance_condition
+P1,source_and_asset_identity,CHANGES_REQUESTED,Use an independently frozen approved digest index and reject self-consistent rehashes of Case or image bytes
+P1,manifest_permission_boundary,CHANGES_REQUESTED,Validate every restricted Manifest field and reject permission or use expansion despite recomputed receipts
+P2,canonical_utf8_lf,CHANGES_REQUESTED,Reject BOM CRLF and lone CR and compare deterministic UTF-8 LF bytes

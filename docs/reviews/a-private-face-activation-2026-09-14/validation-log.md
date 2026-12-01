@@ -1,0 +1,74 @@
+# A 私有人脸 activation proposal 复验日志摘要
+
+日期：2026-09-14
+
+```text
+product_sha=42f2e5d1472770401a7a750269379fb4b77d1250
+product_parent=7846a24fadfc3fd4bdbfa735efc35503eb47cb76
+source_export_file_count=655
+source_export_sha256=3485f266ef4d75b899739a947dfb3540bc819437fd6dcbefd5e9f9d4a50f4542
+```
+
+## 包与提案
+
+```text
+zip_size=3177
+zip_sha256=c0f7d08c3b3994667316360c13a443548e9f16fa222e2dc75b9827df50b1fe68
+zip_member_count=4
+zip_crc_error=null
+duplicates=[] unsafe_paths=[] links=[] encrypted=[]
+request_sha256=48ea4d99c08b1c7cb4e5635d893514955669bb66db18d2f000845ce3cef26928
+review_sha=a2a78b3fb3e4610da1d4e18b4604dc13b2bb324f
+proposal_registry_size=1812
+proposal_registry_sha256=e03d917bd610c4333123850d83727d62ab12aa93b7ebdb6d00410593636732a5
+activation_receipt_size=810
+activation_receipt_sha256=350a65cd64a05dd8d74da0bc1afa9e197d26330e73989e0b774e769193a75f2b
+rebuilt_proposal_equal=true
+rebuilt_receipt_equal=true
+case_count=40 unique_case_ids=40 image_count=96 person_group_count=31
+```
+
+## 生产边界
+
+```text
+production_registry_diff_from_parent=false
+production_registry_sha256=49e65622991add53b0d5f2a82048d9657503d4b34297bac0f53d724d0d40b13e
+production_status=PENDING_INDEPENDENT_ADMISSION_REVIEW
+production_consumer_authorized=false
+proposal_status=PENDING_ACTIVATION_RECHECK
+production_registry_changed=false
+actual_consumption_performed=false
+training_started=false
+formal_new_cases=0
+formal_metric_eligible=false
+public_redistribution=false
+```
+
+## A 独立负向
+
+```text
+unapproved_request_bytes=ACTIVATION_REQUEST_NOT_A_APPROVED
+self_consistent_purpose_drift=ACTIVATION_APPROVED_SCOPE_CHANGED
+case_order_drift=ACTIVATION_APPROVED_SCOPE_CHANGED
+existing_output=ACTIVATION_OUTPUT_ALREADY_EXISTS
+repository_output=ACTIVATION_CASE_IDS_MUST_REMAIN_PRIVATE
+dynamic_production_change=ACTIVATION_PRODUCTION_CHANGED
+proposal_mutation=ACTIVATION_PROPOSAL_CHANGED_BEFORE_SUCCESS
+extra_member=DATASET_EXACT_MEMBER_SET_MISMATCH
+post_snapshot_mutation=DATASET_IDENTITY_CHANGED
+unexpected_accepts=[]
+```
+
+## 自动化门禁
+
+```text
+focused_pytest=12 passed in 5.43s
+focused_exit=0
+independent_negative_probes=9 passed
+final_full_short_basetemp=890 passed, 1 xfailed in 130.15s
+final_full_exit=0
+ruff_check=All checks passed
+ruff_format=4 files already formatted
+git_diff_check_exit=0
+git_lfs_fsck=OK
+```

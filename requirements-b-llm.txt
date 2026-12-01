@@ -1,0 +1,7 @@
+# TrustLens / Member B: isolated Qwen3.5 vLLM service
+# Target: Linux x86_64 only, CPython 3.11.15, NVIDIA CUDA 12.9 wheel set
+# Keep this environment separate from requirements-a.txt and requirements-b.txt.
+
+--extra-index-url https://download.pytorch.org/whl/cu129
+
+vllm==0.26.0

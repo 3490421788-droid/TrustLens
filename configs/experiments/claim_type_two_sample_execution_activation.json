@@ -1,0 +1,43 @@
+{
+  "schema_version": "claim_type_two_sample_execution_activation_v1",
+  "task_id": "B-TRAIN-60",
+  "status": "APPROVED_RESTRICTED_EXECUTION",
+  "purpose": "supervised_claim_type_training_smoke",
+  "backend_product_sha": "95c61babd8e32a87943d08dd858ee86a08e7c41f",
+  "proposal_sha256": "26be6b6e18fd8567665d0c46e6828c3100e93f8e983b6ab7592b2c9f9e85b4d4",
+  "proposal_review_sha": "a2acd2ff4d7e64eae79463a44b8fbe94eae90872",
+  "backend_review_sha": "57021937462d894eceda739854d453c0cc5242c7",
+  "execution_activation_review_sha": "63d6c5d5b82c73953add252b9d5ac28f03055f9e",
+  "data": {
+    "dataset_role": "development_pipeline_smoke",
+    "sha256": "3284b26763935c46893af6bc02fc21d1789a23628f1c130b36e79ab56bf6b140",
+    "review_sha": "4017c3ce34bdc0f65e45f1b856fa97b3b34796b5"
+  },
+  "model": {
+    "name": "hfl/chinese-macbert-base",
+    "revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+    "lock_sha256": "22054c7b26b51cf5132243dfbcee162b77c165c7504aa223bc80239b103d8c9c",
+    "license_review_sha": "f339bf4c1de931a64829eb8fd83bb4aeda652850"
+  },
+  "selected_samples": [
+    {
+      "sample_id": "claim_type_draft_01_05",
+      "text_sha256": "469242bf2ac0f61c58567b4de83bc885eb7f62d5cad006d043def3f6f93191bf"
+    },
+    {
+      "sample_id": "claim_type_draft_02_06",
+      "text_sha256": "46320523aeb61d13050c63922c92a86744c76e8c143df03eec61026399aa48a0"
+    }
+  ],
+  "runtime": {
+    "backend": "macbert_multi_label_one_step",
+    "device": "cuda",
+    "optimizer_steps": 1,
+    "seed": 20260915,
+    "max_length": 128,
+    "learning_rate": 0.00002,
+    "formal_metrics_enabled": false,
+    "checkpoint_publication_enabled": false
+  },
+  "execution_authorized": true
+}

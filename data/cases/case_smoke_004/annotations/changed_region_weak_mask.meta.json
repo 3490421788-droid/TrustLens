@@ -1,0 +1,71 @@
+{
+  "annotation_type": "global_comparison_mask_v1",
+  "changed_regions": [
+    "full_image_illumination"
+  ],
+  "coordinate_space": "after_original_image_px",
+  "image_height": 1537,
+  "image_width": 1023,
+  "limitations": [
+    "区域由联系表视觉审阅后以宽松多边形圈定，不是逐像素金标准",
+    "源图是全合成图片，不能用于自然真实图泛化结论",
+    "全图比较掩码不提供局部篡改定位；仅用于全局可比性检查和接口冒烟"
+  ],
+  "mask_path": "annotations/changed_region_weak_mask.png",
+  "mask_sha256": "73af3a9bd9fda409a40c15afb23854a686a07b8d16b6b87f4d76bde59131cb40",
+  "not_suitable_for": [
+    "pixel_iou",
+    "pixel_f1",
+    "training_gold_mask",
+    "qualitative_localization"
+  ],
+  "polygons_normalized": [
+    [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  ],
+  "polygons_px": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1022,
+        0
+      ],
+      [
+        1022,
+        1536
+      ],
+      [
+        0,
+        1536
+      ]
+    ]
+  ],
+  "review_status": "pending_member_a_independent_review",
+  "sample_id": "case_smoke_004",
+  "schema_version": 1,
+  "suitable_for": [
+    "global_comparability_review",
+    "adapter_smoke"
+  ],
+  "target_image_id": "img_after",
+  "target_image_sha256": "a9fe300c76a2cb86f3c62bda9b292c5f1012df993e4c488289254c1505de417e"
+}

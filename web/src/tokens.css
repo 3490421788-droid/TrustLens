@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/bodoni-moda.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/noto-serif-sc-editorial.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 品牌值只有一处来源；旧页面变量作为兼容别名继续使用。 */
+:root {
+  --ivory: #f7f3ee;
+  --cream: #efe7de;
+  --blush: #e9b8b1;
+  --rose: #c9827c;
+  --rose-deep: #8b514c;
+  --cocoa: #4e3933;
+  --cta-surface: #d9a29b;
+  --cta-hover: #c88e86;
+  --cta-ink: #342724;
+  --white: #ffffff;
+  --ink: var(--cocoa);
+  --muted: #74635b;
+  --line: #d9cec3;
+  --surface: var(--white);
+  --soft: var(--cream);
+  --accent-soft: #f0ded7;
+  --green: var(--rose-deep);
+  --green-dark: var(--cocoa);
+  --red: #913e37;
+  --amber: #7b572b;
+  --font-body: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-editorial: "Bodoni Moda", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --section-space: clamp(72px, 7.8vw, 112px);
+  --gutter: clamp(24px, 5.55vw, 80px);
+  --content-width: 1280px;
+  --radius: 3px;
+  --shadow: 0 8px 24px rgb(78 57 51 / 5%);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --motion-fast: 180ms;
+  color: var(--ink);
+  background: var(--ivory);
+  font-family: var(--font-body);
+  font-synthesis: none;
+}

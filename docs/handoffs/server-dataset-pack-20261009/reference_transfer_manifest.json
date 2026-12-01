@@ -1,0 +1,29 @@
+{
+  "schema_version": "trustlens.binary_archive_transfer.v1",
+  "file_name": "trustlens-server-dataset-20261009-v3-reference.zip",
+  "bytes": 113996200,
+  "sha256": "378f30d7c8c6196f7f30a3eccf75645fb8688ef91d3773d8821274fb3447b116",
+  "parts": [
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-reference.zip.chunk96m.part001",
+      "bytes": 100663296,
+      "sha256": "d184b7ad60ba720066656687304bebfd229578c8a6985d6f2004e23f0a1c9c17",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-reference.zip.chunk96m.part002",
+      "bytes": 13332904,
+      "sha256": "a5063f67cf8f9d941b82d1254994f18eccbfdfbff5aeff2cb64267d0d57a6ff8",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    }
+  ],
+  "delivery_status": "SUPERSEDED_TRANSPORT_HISTORY_NOT_CURRENT_DELIVERY",
+  "drive_folder_id": "[redacted]",
+  "active_delivery_manifest": "whole_archive_transfer_manifest_20261011.json"
+}

@@ -1,0 +1,79 @@
+{
+  "annotation_type": "weak_polygon_v1",
+  "changed_regions": [
+    "forehead",
+    "eye_area",
+    "nasolabial_fold"
+  ],
+  "coordinate_space": "after_original_image_px",
+  "image_height": 1536,
+  "image_width": 1024,
+  "limitations": [
+    "区域由联系表视觉审阅后以宽松多边形圈定，不是逐像素金标准",
+    "源图是全合成图片，不能用于自然真实图泛化结论"
+  ],
+  "mask_path": "annotations/changed_region_weak_mask.png",
+  "mask_sha256": "3e9dc91bb4d7e141afcc22a9e4580390492f13a81dc8da455c7d423f107ea5c9",
+  "not_suitable_for": [
+    "pixel_iou",
+    "pixel_f1",
+    "training_gold_mask"
+  ],
+  "polygons_normalized": [
+    [
+      [
+        0.23,
+        0.15
+      ],
+      [
+        0.78,
+        0.15
+      ],
+      [
+        0.82,
+        0.67
+      ],
+      [
+        0.5,
+        0.78
+      ],
+      [
+        0.2,
+        0.62
+      ]
+    ]
+  ],
+  "polygons_px": [
+    [
+      [
+        235,
+        230
+      ],
+      [
+        798,
+        230
+      ],
+      [
+        839,
+        1028
+      ],
+      [
+        512,
+        1197
+      ],
+      [
+        205,
+        952
+      ]
+    ]
+  ],
+  "review_status": "pending_member_a_independent_review",
+  "sample_id": "case_smoke_002",
+  "schema_version": 1,
+  "suitable_for": [
+    "qualitative_localization",
+    "adapter_smoke"
+  ],
+  "target_image_id": "img_after",
+  "target_image_sha256": "36a74b995b266900b9846b4106620684644717c4e9411eb84aa7ddf38cfb1e1c"
+}

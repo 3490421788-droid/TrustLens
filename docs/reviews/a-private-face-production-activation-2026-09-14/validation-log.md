@@ -1,0 +1,66 @@
+# A 私有人脸 production activation 复验日志摘要
+
+日期：2026-09-14
+
+```text
+product_sha=2e2c3a405ac1cee5eb2b00f26412532179f9dcbb
+product_parent=42f2e5d1472770401a7a750269379fb4b77d1250
+authorization_report_sha=3c122a35ee07c65970fc5eb50ddf956b9576e360
+exact_sha_resolution=unique direct child with matching production activation subject
+detached_worktree_head=2e2c3a405ac1cee5eb2b00f26412532179f9dcbb
+tracked_file_count=661
+```
+
+## 生产原始字节
+
+```text
+production_size=1812
+production_sha256=e03d917bd610c4333123850d83727d62ab12aa93b7ebdb6d00410593636732a5
+approved_proposal_size=1812
+approved_proposal_sha256=e03d917bd610c4333123850d83727d62ab12aa93b7ebdb6d00410593636732a5
+production_equals_approved_proposal=true
+git_blob=6d27463f5b3cff99c92cd0e8335defa9ebd844ad
+git_blob_size=1812
+utf8_bom=false
+cr_count=0
+lf_count=53
+gitattributes_eol=lf
+code_approval_sha256_match=true
+request_sha256=48ea4d99c08b1c7cb4e5635d893514955669bb66db18d2f000845ce3cef26928
+review_sha=a2a78b3fb3e4610da1d4e18b4604dc13b2bb324f
+purpose=internal_unlabeled_preparation
+case_count=40
+unique_case_ids=40
+consumer_authorized=true
+formal_metric_eligible=false
+public_redistribution=false
+```
+
+## A 独立门禁
+
+```text
+exact_production_registry=true
+registry_mutations=10/10 ADMISSION_APPROVAL_NOT_FROZEN
+unknown_purpose_before_registry_or_private_read=CONSUMPTION_PURPOSE_DENIED
+repeat_proposal_before_request_read=ACTIVATION_PRODUCTION_MUST_REMAIN_PENDING
+real_private_consume_called=false
+unexpected_accepts=[]
+```
+
+## 自动化门禁
+
+```text
+focused_pytest=13 passed in 5.60s
+focused_exit=0
+independent_positive_metadata_checks=1 passed
+independent_negative_probes=12 passed
+first_full_lfs_pointer_export=887 passed, 4 failed, 1 xfailed
+first_full_failure_cause=LFS pointer export caused existing image hash failures
+final_full_real_lfs_worktree=891 passed, 1 xfailed in 95.59s
+final_full_exit=0
+ruff_check=All checks passed
+ruff_format=5 files already formatted
+inventory_ledger_exit=0
+git_diff_check_exit=0
+git_lfs_fsck=OK
+```

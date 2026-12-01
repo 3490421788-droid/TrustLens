@@ -1,0 +1,42 @@
+{
+  "databaseId": 38116124986,
+  "headSha": "4ee28828732a73fe0945e1d7381ff22b0b7e339b",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/3490421788-droid/competition-of-loreal/actions/runs/38116124986",
+  "jobs": [
+    {
+      "name": "Frontend tests, lint and production build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/3490421788-droid/competition-of-loreal/actions/runs/38116124986/job/114401250669",
+      "startedAt": "2026-10-11T05:51:05Z",
+      "completedAt": "2026-10-11T05:51:45Z"
+    },
+    {
+      "name": "Python CPU contracts (Windows)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/3490421788-droid/competition-of-loreal/actions/runs/38116124986/job/114401250786",
+      "startedAt": "2026-10-11T05:51:10Z",
+      "completedAt": "2026-10-11T05:56:25Z"
+    }
+  ],
+  "checks": {
+    "python_passed": 1270,
+    "cuda_skipped": 2,
+    "known_strict_xfail": 1,
+    "subtests_passed": 11,
+    "mypy_source_files": 67,
+    "ruff": "passed",
+    "frontend_tests": 21,
+    "frontend_lint": "passed",
+    "frontend_build": "passed"
+  },
+  "local_raw_log": {
+    "file": "ci-38116124986.log",
+    "bytes": 231365,
+    "sha256": "b87386635eea291a8b4e309a6f9f1f1eb3487eddc69b00e29204c92cf2983f11"
+  },
+  "scope": "Hosted Windows CPU Python 3.11.9 and Ubuntu frontend only; final documentation commit requires a separate final-SHA receipt."
+}

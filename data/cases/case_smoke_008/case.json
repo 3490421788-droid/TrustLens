@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_008",
+  "comments": [
+    {
+      "account_id_hash": "sha256:cf724f7b27348e8b2fe35660e6048018732ae996ea0d1022cbc41f8662fd6f3f",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-09T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:b5eefc09e7115d916be5938221b5a9cee343e86538d2fe72b363b7d20e854f0b",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-09T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·虚构专家背书】帖子宣称：画面中的白大褂人物和专家徽章构成专业推荐。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "2082619c0d9fb2fdbc2604d3e64f156357b4f23fb05ebd778eb35a61a1374af1"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "cd922245dfbf307711a8fc12581017201be1f7552c0ff9f357b80a7afaf9e109"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

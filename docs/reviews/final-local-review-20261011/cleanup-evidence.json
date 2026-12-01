@@ -1,0 +1,204 @@
+{
+  "observed_at_utc": "2026-10-11T05:59:24.121053+00:00",
+  "before_heads": 337,
+  "after_heads": 327,
+  "absent_selected": [
+    "a/A-KB-RAG-01",
+    "a/A-OCR-01",
+    "a/A-SCHEMA-01",
+    "a/A-UI-01",
+    "a/A-XMODAL-01",
+    "b/B-FACE-01",
+    "codex/a-demo-closure-20260928",
+    "codex/server-dataset-tools-2026-10-09",
+    "integration/INT-M0",
+    "integration/INT-M1-REAL-EVIDENCE"
+  ],
+  "remaining_selected": [],
+  "bundle_file": "repository.bundle",
+  "bundle_sha256": "66826a17417bfee4a6fac51b8c4206771676c738b80ce2a9ce62070b006f4164",
+  "restore_proof": {
+    "restored_refs_match": true,
+    "fsck": "PASS",
+    "bundle_complete": true,
+    "refs": 339,
+    "utc": "2026-10-11T05:46:30.0797641Z"
+  },
+  "delete_receipts": [
+    {
+      "branch": "a/A-KB-RAG-01",
+      "old_sha": "ebd50e5c9a58849a3e60f5196fbbcebdcdb13b01",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/a/A-KB-RAG-01:ebd50e5c9a58849a3e60f5196fbbcebdcdb13b01",
+        "origin",
+        ":refs/heads/a/A-KB-RAG-01"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/a/A-KB-RAG-01\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:51:22.082010+00:00"
+    },
+    {
+      "branch": "a/A-OCR-01",
+      "old_sha": "9bd9b51ec957e751c7158df25ea5a634a41d9ee3",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/a/A-OCR-01:9bd9b51ec957e751c7158df25ea5a634a41d9ee3",
+        "origin",
+        ":refs/heads/a/A-OCR-01"
+      ],
+      "exit_code": 1,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n!\t:refs/heads/a/A-OCR-01\t[remote rejected] (cannot lock ref 'refs/heads/a/A-OCR-01': unable to resolve reference 'refs/heads/a/A-OCR-01')\nDone\n",
+      "stderr": "error: failed to push some refs to 'https://github.com/3490421788-droid/competition-of-loreal.git'\n",
+      "utc": "2026-10-11T05:51:42.827872+00:00"
+    },
+    {
+      "branch": "a/A-SCHEMA-01",
+      "old_sha": "03b4cd5cf88aa1a0636d86f73f79733b7ed876f4",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/a/A-SCHEMA-01:03b4cd5cf88aa1a0636d86f73f79733b7ed876f4",
+        "origin",
+        ":refs/heads/a/A-SCHEMA-01"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/a/A-SCHEMA-01\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:53:35.864907+00:00"
+    },
+    {
+      "branch": "a/A-UI-01",
+      "old_sha": "59b49eceb58f1d4f4dfa19936f9332d09af036c0",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/a/A-UI-01:59b49eceb58f1d4f4dfa19936f9332d09af036c0",
+        "origin",
+        ":refs/heads/a/A-UI-01"
+      ],
+      "exit_code": 1,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n!\t:refs/heads/a/A-UI-01\t[remote rejected] (cannot lock ref 'refs/heads/a/A-UI-01': unable to resolve reference 'refs/heads/a/A-UI-01')\nDone\n",
+      "stderr": "error: failed to push some refs to 'https://github.com/3490421788-droid/competition-of-loreal.git'\n",
+      "utc": "2026-10-11T05:56:07.815079+00:00"
+    },
+    {
+      "branch": "a/A-XMODAL-01",
+      "old_sha": "2cdb77d96f7423976088fa7ed76b25cace99ff6e",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/a/A-XMODAL-01:2cdb77d96f7423976088fa7ed76b25cace99ff6e",
+        "origin",
+        ":refs/heads/a/A-XMODAL-01"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/a/A-XMODAL-01\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:57:23.560527+00:00"
+    },
+    {
+      "branch": "b/B-FACE-01",
+      "old_sha": "2222a33d6ab6563822cbec0ead43f3b522fc0f97",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/b/B-FACE-01:2222a33d6ab6563822cbec0ead43f3b522fc0f97",
+        "origin",
+        ":refs/heads/b/B-FACE-01"
+      ],
+      "exit_code": 1,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n!\t:refs/heads/b/B-FACE-01\t[remote rejected] (cannot lock ref 'refs/heads/b/B-FACE-01': unable to resolve reference 'refs/heads/b/B-FACE-01')\nDone\n",
+      "stderr": "error: failed to push some refs to 'https://github.com/3490421788-droid/competition-of-loreal.git'\n",
+      "utc": "2026-10-11T05:58:15.315688+00:00",
+      "post_failure_remote_read": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "branch": "codex/a-demo-closure-20260928",
+      "old_sha": "0bba5959bd4461cc92c740c0a244756a0201c617",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/codex/a-demo-closure-20260928:0bba5959bd4461cc92c740c0a244756a0201c617",
+        "origin",
+        ":refs/heads/codex/a-demo-closure-20260928"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/codex/a-demo-closure-20260928\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:58:23.792796+00:00"
+    },
+    {
+      "branch": "codex/server-dataset-tools-2026-10-09",
+      "old_sha": "23af429a06ee2b37e5baed038767c7d502a4cc0a",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/codex/server-dataset-tools-2026-10-09:23af429a06ee2b37e5baed038767c7d502a4cc0a",
+        "origin",
+        ":refs/heads/codex/server-dataset-tools-2026-10-09"
+      ],
+      "exit_code": 1,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n!\t:refs/heads/codex/server-dataset-tools-2026-10-09\t[remote rejected] (cannot lock ref 'refs/heads/codex/server-dataset-tools-2026-10-09': unable to resolve reference 'refs/heads/codex/server-dataset-tools-2026-10-09')\nDone\n",
+      "stderr": "error: failed to push some refs to 'https://github.com/3490421788-droid/competition-of-loreal.git'\n",
+      "utc": "2026-10-11T05:58:44.377391+00:00",
+      "post_failure_remote_read": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "branch": "integration/INT-M0",
+      "old_sha": "55bbe4f21e79e2abc9fd37c43fd97aa5f94989c8",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/integration/INT-M0:55bbe4f21e79e2abc9fd37c43fd97aa5f94989c8",
+        "origin",
+        ":refs/heads/integration/INT-M0"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/integration/INT-M0\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:58:51.968259+00:00"
+    },
+    {
+      "branch": "integration/INT-M1-REAL-EVIDENCE",
+      "old_sha": "5a37a1de9a57a3372a39dd591a04d04ac5ce07a9",
+      "command": [
+        "git",
+        "push",
+        "--porcelain",
+        "--force-with-lease=refs/heads/integration/INT-M1-REAL-EVIDENCE:5a37a1de9a57a3372a39dd591a04d04ac5ce07a9",
+        "origin",
+        ":refs/heads/integration/INT-M1-REAL-EVIDENCE"
+      ],
+      "exit_code": 0,
+      "stdout": "To https://github.com/3490421788-droid/competition-of-loreal.git\n-\t:refs/heads/integration/INT-M1-REAL-EVIDENCE\t[deleted]\nDone\n",
+      "stderr": "",
+      "utc": "2026-10-11T05:58:57.488519+00:00"
+    }
+  ],
+  "notes": [
+    "Bundle covers Git refs/objects, not LFS objects or uncommitted worktree/private payload. Those locations remain untouched.",
+    "OCR deletion returned nonzero; subsequent independent remote read confirmed absence. Do not recast command as success.",
+    "No local branch/worktree removal. Protected/active/frozen/reverted/unique experimental refs retained."
+  ]
+}

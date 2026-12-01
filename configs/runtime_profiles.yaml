@@ -1,0 +1,41 @@
+schema_version: "1.0"
+
+profiles:
+  local_fixture:
+    location: local
+    calls_formal_models: false
+    fixture_label_required: true
+    server_required: false
+
+  local_fallback:
+    location: local
+    calls_formal_models: true
+    agent_candidates:
+      - Qwen3.5-4B-4bit
+      - MiniCPM-V-4.6-1.3B
+    server_required: false
+    offline_cases_required: 4
+
+  server_standard:
+    location: server
+    calls_formal_models: true
+    agent_candidates:
+      - Qwen3.5-9B-4bit
+      - Qwen3.5-9B-bf16
+    access: ssh_tunnel_only
+    bind_host: 127.0.0.1
+    bind_port: 18080
+    server_required: true
+
+adapter_contract:
+  methods:
+    - "analyze(case, run_context) -> list[Evidence]"
+    - "health_check() -> status"
+    - "model_info() -> revision/license/profile"
+  server_may_return_final_report: false
+
+server_acceptance:
+  consecutive_runs: 20
+  oom_allowed: 0
+  structured_output_success_rate_min: 1.0
+  p95_latency_seconds_max: 20

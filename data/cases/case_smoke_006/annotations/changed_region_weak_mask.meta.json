@@ -1,0 +1,70 @@
+{
+  "annotation_type": "weak_polygon_v1",
+  "changed_regions": [
+    "bottle_label",
+    "numeric_badge"
+  ],
+  "coordinate_space": "after_original_image_px",
+  "image_height": 1536,
+  "image_width": 1024,
+  "limitations": [
+    "区域由联系表视觉审阅后以宽松多边形圈定，不是逐像素金标准",
+    "源图是全合成图片，不能用于自然真实图泛化结论"
+  ],
+  "mask_path": "annotations/changed_region_weak_mask.png",
+  "mask_sha256": "c01b06ee9eb0a021e1b1b2ca80118935ade64bb1a0eb9a73b5ebc9f06f25d619",
+  "not_suitable_for": [
+    "pixel_iou",
+    "pixel_f1",
+    "training_gold_mask"
+  ],
+  "polygons_normalized": [
+    [
+      [
+        0.34,
+        0.38
+      ],
+      [
+        0.68,
+        0.38
+      ],
+      [
+        0.69,
+        0.76
+      ],
+      [
+        0.33,
+        0.76
+      ]
+    ]
+  ],
+  "polygons_px": [
+    [
+      [
+        348,
+        583
+      ],
+      [
+        696,
+        583
+      ],
+      [
+        706,
+        1167
+      ],
+      [
+        338,
+        1167
+      ]
+    ]
+  ],
+  "review_status": "pending_member_a_independent_review",
+  "sample_id": "case_smoke_006",
+  "schema_version": 1,
+  "suitable_for": [
+    "qualitative_localization",
+    "adapter_smoke"
+  ],
+  "target_image_id": "img_after",
+  "target_image_sha256": "9a2de7e024fa6aefc0262084af3b6fc21ea6d1f5c993298b7b4ba3373bbf536e"
+}

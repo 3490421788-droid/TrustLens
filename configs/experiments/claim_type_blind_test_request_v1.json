@@ -1,0 +1,14 @@
+{
+  "schema_version": "claim_type_blind_test_request_v1",
+  "status": "REQUEST_NON_DEVELOPER_CREATION_AND_CUSTODY",
+  "requested_by_role": "training_developer",
+  "requested_sample_count": 30,
+  "canonical_labels": ["efficacy", "absolute", "time_bound", "medical", "endorsement"],
+  "must_be_novel_against": ["claim_type_development_pipeline_smoke_2026-09-15_v3", "shared_six_slot_claim_recipe_v1"],
+  "developer_visible_payload_now": false,
+  "developer_visible_labels_before_scoring": false,
+  "input_release_condition": "model_code_training_data_and_thresholds_frozen",
+  "answer_key_release_condition": "predictions_returned_and_scored_once",
+  "custody": "independent_reviewer_private_storage_outside_git_and_training_logs",
+  "notes": "Do not return blind text, labels, distribution, or generation recipe during v3 development-set review. Return only protocol verdict and a blinded set identifier/hash commitment."
+}

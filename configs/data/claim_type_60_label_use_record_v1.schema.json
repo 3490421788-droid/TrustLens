@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustlens:claim-type-60-external-label-use-record:v1",
+  "description": "PROPOSED schema attachment only. No real 60-row record exists here. Schema acceptance is not execution authority. Python validator additionally requires exact scalar types, duplicate-key rejection, canonical UTF8/LF, strict ordered mapping rederivation and externally reviewed record raw SHA. No network resolution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_kind",
+    "data_use_approved",
+    "source",
+    "authority",
+    "scope",
+    "canonical_labels",
+    "mapping_algorithm",
+    "mapping_count",
+    "mapping_sha256",
+    "mapping"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "claim_type_60_external_label_use_record_v1",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "DATA_USE_ONLY_A_APPROVED_RECORD",
+      "type": "string"
+    },
+    "data_use_approved": {
+      "const": true,
+      "type": "boolean"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_name",
+        "size_bytes",
+        "raw_sha256",
+        "row_count",
+        "dataset_role",
+        "source_label_field",
+        "approved_labels",
+        "review_status",
+        "training_authorized",
+        "split_proposal",
+        "split_frozen"
+      ],
+      "properties": {
+        "file_name": {
+          "const": "claim_type_development_pipeline_smoke_60_2026-09-15_v3.jsonl",
+          "type": "string"
+        },
+        "size_bytes": {
+          "const": 94573,
+          "type": "integer"
+        },
+        "raw_sha256": {
+          "const": "3284b26763935c46893af6bc02fc21d1789a23628f1c130b36e79ab56bf6b140",
+          "type": "string"
+        },
+        "row_count": {
+          "const": 60,
+          "type": "integer"
+        },
+        "dataset_role": {
+          "const": "development_pipeline_smoke",
+          "type": "string"
+        },
+        "source_label_field": {
+          "const": "proposed_labels",
+          "type": "string"
+        },
+        "approved_labels": {
+          "const": null,
+          "type": "null"
+        },
+        "review_status": {
+          "const": "draft",
+          "type": "string"
+        },
+        "training_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "split_proposal": {
+          "const": null,
+          "type": "null"
+        },
+        "split_frozen": {
+          "const": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_review",
+        "label_use_review",
+        "application_commit",
+        "application_path"
+      ],
+      "properties": {
+        "content_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commit",
+            "path",
+            "git_blob_size_bytes",
+            "git_blob_sha256"
+          ],
+          "properties": {
+            "commit": {
+              "const": "4017c3ce34bdc0f65e45f1b856fa97b3b34796b5",
+              "type": "string"
+            },
+            "path": {
+              "const": "docs/reviews/a-claim-type-development-v3-2026-09-15/README.md",
+              "type": "string"
+            },
+            "git_blob_size_bytes": {
+              "const": 5403,
+              "type": "integer"
+            },
+            "git_blob_sha256": {
+              "const": "40958cc7cf607926ed279e93c4367d6573f2aabf197eccb5e30895ef2cf8e989",
+              "type": "string"
+            }
+          }
+        },
+        "label_use_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commit",
+            "path",
+            "git_blob_size_bytes",
+            "git_blob_sha256"
+          ],
+          "properties": {
+            "commit": {
+              "const": "273a64979c29aa0a9f456409fd3e006469f8a74a",
+              "type": "string"
+            },
+            "path": {
+              "const": "docs/reviews/a-claim-type-60-label-use-decision-2026-10-01.md",
+              "type": "string"
+            },
+            "git_blob_size_bytes": {
+              "const": 8559,
+              "type": "integer"
+            },
+            "git_blob_sha256": {
+              "const": "3690839348592f0a2f24b1024f9db50321a4a0b1180e12c0b36945008e13962b",
+              "type": "string"
+            }
+          }
+        },
+        "application_commit": {
+          "const": "e8752ec99d46793640146c2b0fd0e508a72c6634",
+          "type": "string"
+        },
+        "application_path": {
+          "const": "docs/handoffs/pretrain-data-admission-gaps-20261001/activation-request.md",
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "production_execution_authorized",
+        "formal_metrics_authorized",
+        "blind_material_access_authorized",
+        "threshold_selection_authorized",
+        "model_comparison_authorized",
+        "generalization_claims_authorized",
+        "public_redistribution_authorized"
+      ],
+      "properties": {
+        "purpose": {
+          "const": "supervised_claim_type_training_smoke",
+          "type": "string"
+        },
+        "production_execution_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "formal_metrics_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "blind_material_access_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "threshold_selection_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "model_comparison_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "generalization_claims_authorized": {
+          "const": false,
+          "type": "boolean"
+        },
+        "public_redistribution_authorized": {
+          "const": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "canonical_labels": {
+      "const": [
+        "efficacy",
+        "absolute",
+        "time_bound",
+        "medical",
+        "endorsement"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mapping_algorithm": {
+      "const": "claim60_ordered_mapping_sha256_v1",
+      "type": "string"
+    },
+    "mapping_count": {
+      "const": 60,
+      "type": "integer"
+    },
+    "mapping_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mapping": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ordinal",
+          "sample_id",
+          "text_sha256",
+          "source_row_raw_sha256",
+          "target",
+          "proposed_labels",
+          "label_vector",
+          "row_identity_sha256"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "sample_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "text_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_row_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "const": 0,
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "proposed_labels": {
+            "type": "array",
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "efficacy",
+                "absolute",
+                "time_bound",
+                "medical",
+                "endorsement"
+              ]
+            }
+          },
+          "label_vector": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          "row_identity_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

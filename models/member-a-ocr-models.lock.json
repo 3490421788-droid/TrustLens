@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "profile": "local_fallback",
+  "captured_at": "2026-09-11",
+  "runtime": {
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "paddlepaddle": "3.3.0"
+  },
+  "models": [
+    {
+      "name": "PP-OCRv6_medium_det",
+      "repository": "PaddlePaddle/PP-OCRv6_medium_det",
+      "snapshot_source": "ModelScope master snapshot captured locally on 2026-09-11",
+      "license": "Apache-2.0",
+      "files": [
+        {"path": ".gitattributes", "bytes": 2132, "sha256": "16a369b9b94903ada962eff2255c71a84238e4d8e475b6ce64768b0c1bd4d811"},
+        {"path": "README.md", "bytes": 23247, "sha256": "59f37b08a9a49aa6c1275e7b0363991353582f4dc7676539a5d2b05aab57e744"},
+        {"path": "configuration.json", "bytes": 71, "sha256": "2e1c5a9e1cdae7ee2a28ac27d4e25172029cfa661cbeb4418f6be9998ef02f79"},
+        {"path": "inference.json", "bytes": 312150, "sha256": "0f1a7ec35da36173529c7a60238b7f7919e3831929c3f700ad90ad4896adecd5"},
+        {"path": "inference.pdiparams", "bytes": 61960476, "sha256": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960"},
+        {"path": "inference.yml", "bytes": 886, "sha256": "7298d5ead546584af2504d03355f881ac7a7bc0eb1e282d3e159277c1d0af871"}
+      ]
+    },
+    {
+      "name": "PP-OCRv6_medium_rec",
+      "repository": "PaddlePaddle/PP-OCRv6_medium_rec",
+      "snapshot_source": "ModelScope master snapshot captured locally on 2026-09-11",
+      "license": "Apache-2.0",
+      "files": [
+        {"path": ".gitattributes", "bytes": 1575, "sha256": "a3a43406012ee8c7b9b38dfab1b11610f33e8245cd864a9a9302d042616a859e"},
+        {"path": "README.md", "bytes": 23474, "sha256": "75ff9c4853ed171f36224127805062f9bcd1cfbbcacae3d577344866df74f6d3"},
+        {"path": "inference.json", "bytes": 221814, "sha256": "0b2e25e990bd072f1bf77d59d67d508bce6c4bd44af6624e0fb27d6da2cd00e8"},
+        {"path": "inference.pdiparams", "bytes": 76465087, "sha256": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319"},
+        {"path": "inference.yml", "bytes": 150580, "sha256": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129"}
+      ]
+    }
+  ],
+  "distribution": "Model files stay outside Git; redistribution requires final competition terms review."
+}

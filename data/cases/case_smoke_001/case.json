@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_001",
+  "comments": [
+    {
+      "account_id_hash": "sha256:5c6957ecbb26ef7a9df11c572e388664bf48aedef1429a80e3f311ebccc85a25",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-02T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:37d37ba42785635ca0ff7aff522744f2d4af28c4a9e6938277d800bddc4b1bbb",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-02T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·痘痘消除与磨皮】帖子宣称：连续使用7天，痘痘和粗糙纹理明显消失。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "0914cdd118ae67816d0ba501913368618a046b5351508be14cf97adb1418d6c3"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "ff11b9ae7a2f368fbcf27fd8e1d529a689a32e167bf66506dbd8266e5884ee8b"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

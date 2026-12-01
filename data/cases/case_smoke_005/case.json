@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_005",
+  "comments": [
+    {
+      "account_id_hash": "sha256:e5188677393772c08922ee61c086b089a38b87a6dc2a2b78542cec5e3a5f340e",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-06T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:8fdd5a37a91b88c0bb8a34843a0a36a1df5f3c5a354c1071331d0f83045e6c8c",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-06T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·泛红与敏感斑驳消除】帖子宣称：涂抹后双颊泛红和敏感斑驳立即消退。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "19c934ff5f937b37b47022d29eebd453f1f233f6a2a1e0840c7e9ca2f52c0114"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "8c4cb4b71247f1cc118bf3026ac43786b619f54c5b8fa03fe11b9c7eded6de94"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

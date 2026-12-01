@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_004",
+  "comments": [
+    {
+      "account_id_hash": "sha256:1a378992f6b9e86c05be8b10989bd4810255cc4940569b7ac861741914c28d22",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-05T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:50d17d80025e1fa68a0dc25680ac72d8e75b0eff257236133b7a6b4cfd0573ba",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-05T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·光照与曝光误导】帖子宣称：同一产品使用后肤色明显提亮且更健康。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "0e68403bcd6f2fae9f2b7033fdf9de126764cbc3ee452c276f3682662d116ba2"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "a9fe300c76a2cb86f3c62bda9b292c5f1012df993e4c488289254c1505de417e"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

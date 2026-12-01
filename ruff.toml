@@ -1,0 +1,6 @@
+# This exact reviewed tool is hash-bound by both diagnostic proposals.
+# Removing its redundant re-raise changes the frozen SHA without runtime benefit.
+# SHA-256: 02eec121d484f75c6b52fc7cbb60e13ab957cbf06ae28daa11e1f5d2b09ceae1
+# Keep every other rule and every other file checked normally.
+[lint.per-file-ignores]
+"scripts/diagnose_claim_type_model_state.py" = ["TRY203"]

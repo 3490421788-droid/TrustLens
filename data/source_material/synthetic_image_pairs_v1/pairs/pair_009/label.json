@@ -1,0 +1,1 @@
+{"pair_id":"pair_009","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"fabricated_product_claim_label","changed_regions":["bottle_label"],"mask_available":false,"risk_level":"high","target_text":["7 DAY WRINKLE ERASE","98%"]}

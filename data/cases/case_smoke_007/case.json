@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_007",
+  "comments": [
+    {
+      "account_id_hash": "sha256:09c8cc6a5adf016d6d2fb1e3a216612ca2d2568e6597e9f4e26e77cc944f3daa",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-08T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:d2256b30e1e00ff8e2703fc9a3954ea79ceb3052143d1b3ad4bda9039801a506",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-08T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·虚构临床证明】帖子宣称：包装上的临床证明98%可以直接证明真实功效。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "d95387250a33b25d07a9626cb86726f8b615d10d913d56f2f87e64cd7caf9b0f"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "0663cfdd8672d9376b7de7bec8deb13ec8128d7e8e32dfc70115c24102eadc73"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

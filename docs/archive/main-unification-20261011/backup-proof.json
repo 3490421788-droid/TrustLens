@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-11T06:19:53.535536+00:00",
+  "refs": 329,
+  "remote_heads": 327,
+  "restored_refs_match": true,
+  "fsck": "PASS",
+  "bundle_sha256": "a8756455bfc192680b8cddfa6c7f0200f55b1fab3bec3bff928c988494bbe4dc",
+  "bundle_bytes": 75107036,
+  "object_source": "Independent local Git transport from refreshed replica, exact live remote ref/SHA identities; no shared object storage",
+  "remote_identity_source": "git ls-remote existing origin; full captured advertisement",
+  "first_remote_clone": "TLS failure",
+  "second_remote_clone": "stopped after prolonged no-progress; retained failed directory",
+  "uncommitted_files_and_lfs_payload_included": false
+}

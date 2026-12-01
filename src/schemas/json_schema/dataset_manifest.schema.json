@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "DatasetSplit": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "blind_test"
+      ],
+      "title": "DatasetSplit",
+      "type": "string"
+    },
+    "LabeledTextSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "label"
+      ],
+      "title": "LabeledTextSpan",
+      "type": "object"
+    },
+    "SchemaVersion": {
+      "enum": [
+        "1.0"
+      ],
+      "title": "SchemaVersion",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_path": {
+      "minLength": 1,
+      "title": "Case Path",
+      "type": "string"
+    },
+    "comment_cluster_labels": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Comment Cluster Labels",
+      "type": "object"
+    },
+    "content_type": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Content Type",
+      "type": "array"
+    },
+    "data_version": {
+      "minLength": 1,
+      "title": "Data Version",
+      "type": "string"
+    },
+    "forgery_steps": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Forgery Steps",
+      "type": "array"
+    },
+    "forgery_type": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Forgery Type",
+      "type": "array"
+    },
+    "generator_or_editor": {
+      "minLength": 1,
+      "title": "Generator Or Editor",
+      "type": "string"
+    },
+    "ground_truth_label": {
+      "minLength": 1,
+      "title": "Ground Truth Label",
+      "type": "string"
+    },
+    "group_id": {
+      "minLength": 1,
+      "title": "Group Id",
+      "type": "string"
+    },
+    "image_mask_paths": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Image Mask Paths",
+      "type": "array"
+    },
+    "license_or_permission": {
+      "minLength": 1,
+      "title": "License Or Permission",
+      "type": "string"
+    },
+    "original_asset_sha256": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Original Asset Sha256",
+      "type": "array"
+    },
+    "sample_id": {
+      "minLength": 1,
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion"
+    },
+    "source_type": {
+      "minLength": 1,
+      "title": "Source Type",
+      "type": "string"
+    },
+    "source_url_or_generation_source": {
+      "minLength": 1,
+      "title": "Source Url Or Generation Source",
+      "type": "string"
+    },
+    "split": {
+      "$ref": "#/$defs/DatasetSplit"
+    },
+    "text_spans": {
+      "items": {
+        "$ref": "#/$defs/LabeledTextSpan"
+      },
+      "title": "Text Spans",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "sample_id",
+    "case_path",
+    "source_type",
+    "source_url_or_generation_source",
+    "license_or_permission",
+    "original_asset_sha256",
+    "content_type",
+    "ground_truth_label",
+    "forgery_type",
+    "forgery_steps",
+    "text_spans",
+    "image_mask_paths",
+    "comment_cluster_labels",
+    "generator_or_editor",
+    "group_id",
+    "split",
+    "data_version"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}

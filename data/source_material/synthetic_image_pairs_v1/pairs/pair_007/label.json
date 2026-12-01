@@ -1,0 +1,1 @@
+{"pair_id":"pair_007","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"overhead_to_frontal_lighting","changed_regions":["global_lighting","facial_shadows"],"mask_available":false,"risk_level":"low"}

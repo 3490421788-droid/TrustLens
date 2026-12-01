@@ -1,0 +1,13 @@
+# 单独 activation 提交准备：生产仍 PENDING
+
+最终验证：专项 12 passed；全仓 890 passed、1 xfailed（UTF-8 环境）；Ruff check/format、Git LFS 及生产两文件无 diff。私有 ZIP 3177 bytes，SHA c0f7d08c3b3994667316360c13a443548e9f16fa222e2dc75b9827df50b1fe68，已上传比赛数据并回读成功，Drive ID 1MI2haomDAz77lpxQ8CFTDEhdr5j2coo5；同名检查无匹配，未修改共享权限。定向复核清单见 ../handoffs/a-private-face-activation-2026-09-14.md。
+
+已fetch并核对A a2a78b3fb3e4610da1d4e18b4604dc13b2bb324f。工具PASS/DONE与用途申请APPROVED_RESTRICTED_CONSUMPTION分别记录。批准精确申请48ea4d99c08b1c7cb4e5635d893514955669bb66db18d2f000845ce3cef26928，40有序Case/96图/31组，仅internal_unlabeled_preparation。
+
+遵照用户最新要求，本轮只做activation proposal，不改生产registry或门禁loader指纹。私有proposed_registry绑定上述申请SHA、原数据版本、有序40Case和A完整review_sha a2a78b3fb3e4610da1d4e18b4604dc13b2bb324f，metric/public=false。提出consumertrue仅是私有拟激活值，不是生产状态；没有任何代码会读取此proposal自动激活。
+
+拟registry 1812bytes，规范化UTF-8/LF SHA e03d917bd610c4333123850d83727d62ab12aa93b7ebdb6d00410593636732a5，保存在J:/competation/private_intake/private_face_activation_proposal_2026-09-14_v1。精确Case标识继续私下传输，不重复入Git。activation_receipt明确PENDING_ACTIVATION_RECHECK、production_registry_changed=false、actual_consumption_performed=false、training_started=false、正式新增0、metric/public=false。
+
+production原SHA49e65622991add53b0d5f2a82048d9657503d4b34297bac0f53d724d0d40b13e，PENDING、空Case集合、consumerfalse；源码private_face_consumption_gate和生产配置均无diff。准备器只读取已批准申请元数据，不读取候选图片、不调用真实consume。源SHA/完整Case治理/有序集合/用途/版本计数检查后生成独立私有目录，成功前精确双成员、哈希字节/身份复核，生产load前后比较；无覆盖、不提供reviewSHA或purpose替换开关。
+
+A需定向核对本activation提交与私有拟registry的完整SHA/有序集合/用途/review_sha及生产仍拒绝，收到通过结果前不移动proposal到生产、不改新指纹、不消费。旧候选receipt33544bytes不改。禁止训练、正式指标、公开分发；隐私许可train不重审。未创建PR、未合并main。

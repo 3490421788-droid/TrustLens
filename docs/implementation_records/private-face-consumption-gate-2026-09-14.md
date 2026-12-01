@@ -1,0 +1,15 @@
+# 私有人脸受限用途准入与消费门禁准备
+
+前轮复制/verify工具A639c1c5c PASS/DONE保持。本轮新增门禁不冒用该工具批准作为正式准入授权，不修改候选33544bytes回执或既有私有图。
+
+只申请internal_unlabeled_preparation：内部无标签数据准备，不启动训练、不用于normal/tampered监督、不用于正式指标或公开分发。40个冻结Case逐项继承原allowed/forbidden、隐私派生备注和五条split附加限制；31人物组、train冻结、179个受管SHA完整绑定。
+
+build_request对dataset同一owned bytes跑冻结合同，对wrapper精确成员及候选回执完整比较，两个snapshot逐字节绑定并最终身份复核。申请包含固定工具审核SHA、候选receipt SHA、全Case治理和文件集合；生成确定性UTF-8/LF字节，可供A独立重建比较，不复制数百MB图片。
+
+生产approval配置为PENDING_INDEPENDENT_ADMISSION_REVIEW，consumerfalse，request/review尚无批准值；loader固定Git文本指纹，无CLI替代批准路径。consume先检查用途和独立批准，未批准在私有数据读取前拒绝。批准后仍需精确request SHA、数据版本、全部Case集合、审核SHA及metric/public=false条件，重新校验并仅返回选定Case/图及治理不可变bytes，不返回文件路径或原始source_cases JSON。
+
+实际申请J:/competation/private_intake/private_face_consumption_request_2026-09-14_v1.json：69571bytes，SHA48ea4d99c08b1c7cb4e5635d893514955669bb66db18d2f000845ce3cef26928，40Case/96图/31组。申请不是批准，consumer=false、正式新增0/五指标blocked/未训练。审批需A明确该申请SHA和具体用途，而不是只回复工具PASS。
+
+新增回归验证生产四用途默认拒绝且不读数据、独立测试批准返回不可变bytes/排除source JSON、未知Case及requestSHA不匹配拒绝、修改Git批准配置拒绝。冻结审核资产与旧工具代码不改；本轮新门禁及准入申请待A独立审阅。
+
+最终新专项6 passed、全仓884/1xfailed（PYTHONUTF8=1，无warning），Ruff/diff/LFS通过。产品冻结8eb4b383a51285cf90bb8147b9ee18c656672e05。3成员文字ZIP12373bytes已上传回读，SHAe160bf8cd8ab23433c30816e0ce7ae9183d6a3083194b5652990cd7d1d17aa73；[A清单](../handoffs/a-private-face-consumption-2026-09-14.md)明确同时要工具裁决与具体申请用途决定，避免工具反复PASS而数据始终未准入。当前暂停点需用户转交A，不是额度耗尽。

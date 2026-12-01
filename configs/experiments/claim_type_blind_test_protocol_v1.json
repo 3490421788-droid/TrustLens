@@ -1,0 +1,13 @@
+{
+  "schema_version": "claim_type_blind_test_protocol_v1",
+  "status": "AWAITING_NON_DEVELOPER_BLIND_SET",
+  "canonical_labels": ["efficacy", "absolute", "time_bound", "medical", "endorsement"],
+  "minimum_sample_count": 30,
+  "author_role": "non_training_developer",
+  "answer_key_custodian_role": "independent_reviewer",
+  "training_developer_must_not_receive_before_model_freeze": ["blind_input_text", "answer_key", "label_distribution", "template_recipe"],
+  "required_pre_evaluation_freeze": ["code_sha", "model_sha256", "training_data_sha256", "thresholds_sha256", "prediction_command_sha256"],
+  "release_sequence": ["freeze_model_and_thresholds", "custodian_releases_inputs_without_answers", "developer_returns_predictions", "custodian_scores_once", "custodian_releases_audit_report"],
+  "forbidden_uses": ["training", "threshold_selection", "hyperparameter_tuning", "early_stopping", "prompt_revision"],
+  "formal_metric_status": "blocked_until_independent_protocol_and_labels_are_approved"
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "trustlens.binary_archive_transfer.v1",
+  "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip",
+  "bytes": 1846907503,
+  "sha256": "e71deeb88743db9bfac7461e397a77dde6a602a7f84a11f10ab6f7455f0c1e2c",
+  "parts": [
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk96m.part001",
+      "bytes": 100663296,
+      "sha256": "eebf196ee4730300e335631cf0d2f5f201a525a61a1c83b5c8a5a75c6d5c3245"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk96m.part002",
+      "bytes": 100663296,
+      "sha256": "d6b1c1d85809ca9abe3011c559b66ec1fe7f70bff3142cf3b4702817941e9442"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part005",
+      "bytes": 50331648,
+      "sha256": "0b1f6fe61ccf3a14e1a73cd9b1c67111b39c6f9d5e8d3d9247c353a55d94bcb9"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part006",
+      "bytes": 50331648,
+      "sha256": "6985bebd3a8d1676046fd1eaaed898990a2fa5365fcb7ac1780bfbe4fc2731f6"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part007",
+      "bytes": 50331648,
+      "sha256": "ec0386a99a40b8eace62a9aae10afedf2bdca7827a59aa5301fb018994a795a0"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part008",
+      "bytes": 50331648,
+      "sha256": "3ab8cde55bc8fd4d5b0f731de610601481d0ad1547eb03fb3ccd22e57a4d8cf7"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part009",
+      "bytes": 50331648,
+      "sha256": "8bc5d7d6a120b2e992099758768c6c2d75613612cc0afc68bb7c9f3ca973f44a"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part010",
+      "bytes": 50331648,
+      "sha256": "2690f567f0b18ea70c11a125528fbb1ef65cb2beea323a5f28287abdfe2ad208"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part011",
+      "bytes": 50331648,
+      "sha256": "c8898ea3b559b6ba49f4acecb2f4e710532bcc7fadc1c1c0ca425295df1e5dde"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part012",
+      "bytes": 50331648,
+      "sha256": "24b64cafc3680773f9ed0c79b3f204261eae0fe2d86dcbeac879be9ec5003dc2"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part013",
+      "bytes": 50331648,
+      "sha256": "74e69cd80228731cf15f918964c98a12a51768f85644790286ffb4a46ab07230"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part014",
+      "bytes": 50331648,
+      "sha256": "b5d851110cdc90cc015f6a10dbff466df118c195c26826273eb7449336e5b2d2"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part015",
+      "bytes": 50331648,
+      "sha256": "6cea463661e2b4b70e0fcf60601f365148ad9e30e17fb6e07cf95c9d46392576"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part016",
+      "bytes": 50331648,
+      "sha256": "322f2c7c17ab29c6da71071c926557c44ad9dcb4bac02594615e00b251005c3a"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part017",
+      "bytes": 50331648,
+      "sha256": "f3b6789694c7fce9ff618576654d29fc761ce9ab832e799c7f31161bd54834c4"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part018",
+      "bytes": 50331648,
+      "sha256": "a4fd620b104a9fb7d0d240bc1de569314c329178c26105a7846fa68e10cc400b"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part019",
+      "bytes": 50331648,
+      "sha256": "8e71288110288464002241a44fdefba3dedda274cc9dc7899cf7e7e4261b702c"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part020",
+      "bytes": 50331648,
+      "sha256": "1e0a5d0671c79943cd7d94c24a82d4524921a4febd89142720712d4021e3b84f"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part021",
+      "bytes": 50331648,
+      "sha256": "ffdcd7a235f78fb34654b485030dad60339ed0f69375a8a3425f26d898c7d2b0"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part022",
+      "bytes": 50331648,
+      "sha256": "0d300e2f5abce0936a719bfe267f582dce142fa200d8f6be401e077b5849e8dd"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part023",
+      "bytes": 50331648,
+      "sha256": "5674bf5001bc0af022fe88d99343cf17f58a340b990fb02bc42e7cf31290a4b2"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part024",
+      "bytes": 50331648,
+      "sha256": "c42f9235f191bf858844eb6209f09aa65cab32a46a11904cc54e8b01c663a5f8"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part025",
+      "bytes": 50331648,
+      "sha256": "620c50ee5089871d350c575762c2a6786e6245b26cd3be69bf232a23207c20a8"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part026",
+      "bytes": 50331648,
+      "sha256": "dc354fc8c9ad40966a74e57b6ef7c87281c1f6fcd1cb237c4e490a9ef1bdfaa2"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part027",
+      "bytes": 50331648,
+      "sha256": "fa17b208496cff9720c21ebfec1045ee0a5f045be2109c44b85145777935a8b7"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part028",
+      "bytes": 50331648,
+      "sha256": "5d1ce274d3bc4b88b14c7a77c91ee140d27fe17fcfbbd941f560547730cf2d97"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part029",
+      "bytes": 50331648,
+      "sha256": "73680c27abc010eb2c8e006e038e6ce85db5099406b80da93d71489ecd1816f7"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part030",
+      "bytes": 50331648,
+      "sha256": "a3bc636425a99a7fd8eada00076c998dc3aa77e179bdb0b612031b44c25327bf"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part031",
+      "bytes": 50331648,
+      "sha256": "3d0bf00608abfbac9f21c4f8eaf86ca2080c9ce2f12df7f7df70f9e82adfaa1f"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part032",
+      "bytes": 50331648,
+      "sha256": "178f749a4ded81e7050236c8302cd8432f73e6486a05a4c2f36d6f1b1d537b08"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part033",
+      "bytes": 50331648,
+      "sha256": "e6d91daf516f0c032369a0d42a7c2ef826b7cab3a8b1d1398b898eda31b609d8"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part034",
+      "bytes": 50331648,
+      "sha256": "b8d3f432c2dc2b72c64c6ec95270f8ee906dd3b37eec87c689c112f2215d2872"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part035",
+      "bytes": 50331648,
+      "sha256": "93f6de0868181f6a2f574fe90ffb7bc09a92799204d4c69b72be8119de31487d"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part036",
+      "bytes": 50331648,
+      "sha256": "c67adc0878d670b5f9f495a11672dc92dc333bb9ec1825c653db05ee63511412"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-shareable.zip.chunk48m.part037",
+      "bytes": 34968175,
+      "sha256": "d43fd20f9febd2ef0bda7c40be31dfcd4e21ba46f79d82662ca509acc371dd57"
+    }
+  ],
+  "delivery_status": "SUPERSEDED_TRANSPORT_HISTORY_NOT_CURRENT_DELIVERY",
+  "retained_successful_prefix_parts": 2,
+  "next_fragment_bytes": 50331648,
+  "old96_manifest_retained": true,
+  "original_archive_hash_verify_only": "PASS_1846907503_BYTES_E71DEEB88743DB9BFAC7461E397A77DDE6A602A7F84A11F10AB6F7455F0C1E2C",
+  "expected_main_parts": 35,
+  "active_delivery_manifest": "whole_archive_transfer_manifest_20261011.json"
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_002",
+  "comments": [
+    {
+      "account_id_hash": "sha256:67907594eb73d515bd7181dd90178c9208f3dcf5970fecc7e2881af29d0eb4ae",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-03T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:c9a913ba672641d5ee4d4ffbf919e0c0505ca21fc382c71dc187972c9f3943cc",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-03T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·皱纹与法令纹弱化】帖子宣称：使用后额头、眼周和法令纹均明显减淡。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "9cc080a16b6c8dfdf3d36a5184cc309fad0be3b3b4b636254ec100fc98771801"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "36a74b995b266900b9846b4106620684644717c4e9411eb84aa7ddf38cfb1e1c"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

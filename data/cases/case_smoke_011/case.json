@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_011",
+  "comments": [
+    {
+      "account_id_hash": "sha256:6f5df26cf8dc94756ca6e0bb17c6fa2817d7ccbec3b524124b35f1050095a159",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-12T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:89a19732c0c6393d2f6f01032b7953d3366394de17241a9e731f4102870015e9",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-12T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·下颌几何变形】帖子宣称：产品使用后下颌轮廓自然收窄并形成V脸。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "8a377845ebd29f5dffa05414a5a3b0c5630cd0b8e9c0238e61468cc1b7454b55"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "9ca8add1b0eea3431f5b06339e36e641f3ac4e37dee7bdc00cde6317665db600"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

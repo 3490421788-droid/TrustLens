@@ -1,0 +1,147 @@
+{
+  "purpose": "claim60.language_form.pipeline_smoke",
+  "formal_metrics": false,
+  "data": {
+    "file_name": "claim_type_development_pipeline_smoke_60_2026-09-15_v3.jsonl",
+    "bytes": 94573,
+    "sha256": "3284b26763935c46893af6bc02fc21d1789a23628f1c130b36e79ab56bf6b140",
+    "rows": 60,
+    "source_fields_remain_false_null_draft": true,
+    "labels": [
+      "efficacy",
+      "absolute",
+      "time_bound",
+      "medical",
+      "endorsement"
+    ],
+    "Drive_file_ID": "11IXVspkdMEI8IfH7S-9QiFrOk2QDvngB",
+    "restricted_label_use_A": "273a64979c29aa0a9f456409fd3e006469f8a74a"
+  },
+  "model": {
+    "repository": "hfl/chinese-macbert-base",
+    "revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+    "existing_lock": {
+      "commit": "ffb908989ebaf7e334b3fe93c4b85da56fcf5b3a",
+      "path": "models/member-b-claim-training-model.candidate.lock.json",
+      "bytes": 3259,
+      "sha256": "22054c7b26b51cf5132243dfbcee162b77c165c7504aa223bc80239b103d8c9c"
+    },
+    "members": [
+      {
+        "path": "pytorch_model.bin",
+        "bytes": 411582858,
+        "sha256": "db0506d985574b80c33eec1cf13bd4c130585568753175871095ca13dbad9e23"
+      },
+      {
+        "path": "added_tokens.json",
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "path": "config.json",
+        "bytes": 659,
+        "sha256": "648c8a2b51c12551f94bae19a66c21a59c9bd8aa0ebb99f2a0af7236cdb99daa"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "bytes": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 268961,
+        "sha256": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 19,
+        "sha256": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874"
+      },
+      {
+        "path": "vocab.txt",
+        "bytes": 109540,
+        "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      },
+      {
+        "path": "evidence/MacBERT-LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "evidence/MacBERT-README_EN.md",
+        "bytes": 15975,
+        "sha256": "ea8c242d7cbeda44f1b7d51f4ae1025243ebd4e011f5f7970a3a12217c0ceacb"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3842,
+        "sha256": "1516e1e24fff28dfeaed65f714bc676e4739d4c70e6c9f356fbf41d2712251e5"
+      }
+    ],
+    "decoder_required_members": [
+      "config.json",
+      "pytorch_model.bin",
+      "tokenizer.json",
+      "special_tokens_map.json"
+    ],
+    "decoder_product": "03ac4e6b462aa4ea2438825387d9b777fe57973c",
+    "decoder_module": "scripts/claim60_model_decoder.py",
+    "decoder_interface": "decode_model(files: Mapping[str,bytes]) -> bundle.model/tokenizer/hidden_size/labels",
+    "head": "new project Linear(hidden_size,5); no factual truth target",
+    "upstream_model_payload_read_this_task": false,
+    "decoder_raw": {
+      "path": "scripts/claim60_model_decoder.py",
+      "bytes": 7246,
+      "sha256": "ff07cd8d5fdb5bad67a84cbe65d50fb16543b06d6a0e2eaf6750e089424c3508"
+    },
+    "decoder_actual_A": "PENDING_FINAL_JOINT_REVIEW_R1"
+  },
+  "proposed_first_smoke": {
+    "epochs": 1,
+    "batch_size": 8,
+    "shuffle": false,
+    "drop_last": false,
+    "steps": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "seed": 20261009,
+    "device": "cpu",
+    "loss": "BCEWithLogitsLoss(mean)",
+    "optimizer": "AdamW"
+  },
+  "entry": "python -m scripts.claim60_launch --synthetic",
+  "checkpoint": {
+    "fake": "canonical runtime-state JSON; no weights",
+    "tensor": "model_state_dict/optimizer_state_dict/cpu_rng_state/config/labels/completed_steps; torch.save bytes, weights_only readback",
+    "publication": "restricted development-smoke artifacts; no weights in Git"
+  },
+  "fixed_sources": {
+    "C2R1": "2d759050c3d5bfb8ff18963c91f7089baaee3605",
+    "P2": "ff6d96498ea2108570b69de61b0e51983364ae18",
+    "P3S": "572df4457b3a57a201e1c12a755d57f56762790d",
+    "P4R1": "1644ae6d10f8029f1cafc093e50205f0ab62a3d8",
+    "P5S": "ffb908989ebaf7e334b3fe93c4b85da56fcf5b3a",
+    "EP": "b099ea382d5aca59ab8435090d34eaa7f75c6a9a"
+  },
+  "CPU_latest_corrected_A_reference": "a863c956d7aee0f9a42a674a2dc614ee3b7c598f",
+  "real_training_executed_this_task": false,
+  "minimum_next_user_choices": [
+    "explicitly start one real restricted 60-row smoke when the decoder integration is ready",
+    "private source/model roots and new output destination",
+    "accept proposed CPU/1epoch/8batch schedule or specify device/budget"
+  ],
+  "next_real_command": "python -m scripts.claim60_launch --real --data <FROZEN_V3_JSONL> --model-root <FIXED_MACBERT_ROOT> --output <NEW_PRIVATE_OUTPUT>",
+  "runtime_device_support": {
+    "default": "cpu",
+    "real_cli_choices": [
+      "cpu",
+      "cuda"
+    ],
+    "cuda_device": "cuda:0",
+    "dtype": "float32",
+    "automatic_cpu_fallback": false,
+    "amp": false,
+    "cuda_checkpoint": "model/optimizer/CPU RNG/CUDA0 RNG; no automatic resume CLI"
+  }
+}

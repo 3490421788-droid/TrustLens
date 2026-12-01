@@ -1,0 +1,1 @@
+{"pair_id":"pair_002","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"freckle_removal_brightening","changed_regions":["face_skin"],"mask_available":false,"risk_level":"medium"}

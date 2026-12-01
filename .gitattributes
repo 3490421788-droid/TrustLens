@@ -1,0 +1,49 @@
+# Optional competition deliverables use Git LFS. Demo cases ship with the source.
+# Do not add third-party model weights without an explicit license decision.
+deliverables/**/*.pptx filter=lfs diff=lfs merge=lfs -text
+deliverables/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+deliverables/**/*.zip filter=lfs diff=lfs merge=lfs -text
+
+# Generated JSON Schemas are byte-compared in tests and must stay LF on Windows.
+src/schemas/json_schema/*.schema.json text eol=lf
+web/openapi.json text eol=lf
+web/src/api/schema.d.ts text eol=lf
+
+# Generated contracts are byte-for-byte fixtures; keep deterministic LF on Windows.
+src/schemas/json_schema/*.json text eol=lf
+
+# Dataset contracts and recorded hashes must stay byte-identical across Windows/Linux.
+data/**/*.json text eol=lf
+data/**/*.jsonl text eol=lf
+data/kb/snapshots/*.md text eol=lf
+
+# A-approved production registry must retain its exact UTF-8/LF payload.
+configs/data/private_face_consumption_approval_v1.json text eol=lf
+
+# Model identity and license locks are byte-bound by validators.
+models/*.lock.json text eol=lf
+
+# Reviewed training proposals and activations are bound by exact UTF-8/LF bytes.
+configs/experiments/claim_type_*activation*.json text eol=lf
+configs/experiments/claim_type_*runtime_smoke*.json text eol=lf
+
+# Diagnostic proposal and frozen tool are byte-bound and must survive Windows checkout.
+configs/experiments/claim_type_state_dict_cpu_diagnostic.proposal.json text eol=lf
+scripts/diagnose_claim_type_model_state.py text eol=lf
+scripts/claim_type_state_dict_diagnostic_activation.py text eol=lf
+
+# Frozen Claim60 label contract restored verbatim for the isolated runtime.
+scripts/claim_type_60_label_use_core_v1.py text eol=lf
+configs/data/claim_type_60_label_use_record_v1.schema.json text eol=lf
+tests/test_claim_type_60_label_use_core_v1.py text eol=lf
+scripts/claim_type_60_consumer_contract_v1.py text eol=lf
+scripts/claim_type_60_model_owned_contract_v1.py text eol=lf
+scripts/claim_type_60_projection_backend_v2.py text eol=lf
+scripts/claim_type_60_projection_training_contract_v2.py text eol=lf
+scripts/load_claim_type_60_model_owned_cpu_v1.py text eol=lf
+scripts/claim_type_60_execution_gate_v1.py text eol=lf
+scripts/claim_type_60_model_owned_gate_v1.py text eol=lf
+scripts/claim_type_60_projection_training_gate_v2.py text eol=lf
+
+# Candidate inference contracts are checked by exact SHA-256.
+configs/evidence_lora/*.json -text whitespace=cr-at-eol

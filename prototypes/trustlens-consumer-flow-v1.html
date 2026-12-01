@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustLens 用户核验流程原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+      --ink: #17211d;
+      --muted: #66716c;
+      --forest: #143d31;
+      --forest-2: #28634f;
+      --mint: #dcebe3;
+      --cream: #edf1ed;
+      --paper: #ffffff;
+      --line: #d9ddd7;
+      --amber: #9a5d16;
+      --amber-bg: #fff1d8;
+      --red: #8a3e39;
+      --red-bg: #f7e7e3;
+      --shadow: 0 18px 50px rgba(28, 48, 40, .10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--ink); background: var(--cream); }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-underline-offset: 3px; }
+    ::selection { color: #fff; background: var(--forest-2); }
+    :focus-visible { outline: 3px solid #d59a4a; outline-offset: 3px; }
+    * { scrollbar-color: #789889 #e9e8e1; scrollbar-width: thin; }
+
+    .shell { min-height: 100vh; }
+    .topbar {
+      height: 72px; padding: 0 clamp(20px, 5vw, 72px); display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; color: white; background: var(--forest);
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 8px 26px rgba(0, 0, 0, .14);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: var(--forest); background: #eff8f2; border-radius: 11px; }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand strong { display: block; font-size: 16px; letter-spacing: -.01em; }
+    .brand span { display: block; margin-top: 2px; color: #e1ece6; font-size: 12px; }
+    .topnav { display: flex; align-items: center; gap: 26px; }
+    .topnav a { color: #dce9e2; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .topnav a:hover { color: white; }
+
+    .prototype-note {
+      padding: 9px 20px; color: #5c4a2f; background: #f5e8cc; border-bottom: 1px solid #dfcca8;
+      text-align: center; font-size: 12px; line-height: 1.5;
+    }
+    .flow-switcher {
+      max-width: 1180px; margin: 24px auto 0; padding: 0 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .flow-switcher > span { color: var(--muted); font-size: 12px; }
+    .flow-steps { display: flex; align-items: center; gap: 7px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 254, 251, .72); }
+    .flow-step {
+      min-height: 36px; padding: 7px 13px; border: 0; border-radius: 9px; color: var(--muted); background: transparent;
+      font-size: 12px; font-weight: 700;
+    }
+    .flow-step.active { color: white; background: var(--forest); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 72px; }
+    .view { display: none; }
+    .view.active { display: block; animation: view-in 240ms cubic-bezier(.16, 1, .3, 1); }
+    @keyframes view-in { from { opacity: .4; transform: translateY(10px); } }
+
+    .intro { max-width: 760px; margin: 44px 0 38px; }
+    .intro h1 { max-width: 700px; margin: 0; font-size: clamp(38px, 5vw, 66px); line-height: 1.08; letter-spacing: -.035em; }
+    .intro p { max-width: 650px; margin: 20px 0 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .promise-row { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 18px; }
+    .promise-row span { display: inline-flex; align-items: center; gap: 8px; color: #405149; font-size: 13px; font-weight: 700; }
+    .promise-row svg { width: 17px; height: 17px; color: var(--forest-2); }
+
+    .start-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(290px, .68fr); gap: 24px; align-items: stretch; }
+    .input-panel { padding: clamp(22px, 4vw, 42px); background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .input-panel h2, .how-panel h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+    .input-panel > p, .how-panel > p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .mode-tabs { margin: 26px 0 16px; display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+    .mode-tab { padding: 10px 6px 11px; margin-right: 20px; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: transparent; font-weight: 700; }
+    .mode-tab.active { color: var(--forest); border-bottom-color: var(--forest-2); }
+    .drop-zone { min-height: 178px; padding: 28px; display: grid; place-items: center; text-align: center; border: 1px dashed #9eb3a8; border-radius: 13px; background: #f6f9f6; }
+    .drop-zone svg { width: 32px; height: 32px; color: var(--forest-2); }
+    .drop-zone strong { display: block; margin-top: 12px; font-size: 15px; }
+    .drop-zone span { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .link-input { display: none; min-height: 178px; }
+    .link-input label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .link-input textarea { width: 100%; min-height: 126px; margin-top: 9px; padding: 14px; resize: vertical; border: 1px solid #aebbb4; border-radius: 10px; color: var(--ink); background: white; line-height: 1.6; }
+    .privacy-line { margin-top: 14px; display: flex; align-items: flex-start; gap: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .privacy-line svg { width: 15px; height: 15px; flex: none; color: var(--forest-2); }
+    .input-actions { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .sample-link { border: 0; color: var(--forest-2); background: transparent; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .primary, .secondary { min-height: 46px; padding: 11px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 10px; font-weight: 800; }
+    .primary { border: 1px solid var(--forest); color: white; background: var(--forest); }
+    .primary:hover { background: #0f3127; }
+    .secondary { border: 1px solid #adbab3; color: var(--forest); background: transparent; }
+    .secondary:hover { background: #edf3ef; }
+    .primary svg, .secondary svg { width: 18px; height: 18px; }
+
+    .how-panel { padding: clamp(22px, 3vw, 34px); color: white; background: var(--forest); border-radius: var(--radius); }
+    .how-panel > p { color: #e2eee8; }
+    .how-list { margin: 30px 0 0; padding: 0; list-style: none; }
+    .how-list li { display: grid; grid-template-columns: 34px 1fr; gap: 13px; padding: 17px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .how-list li:first-child { border-top: 0; padding-top: 0; }
+    .how-list b { width: 30px; height: 30px; display: grid; place-items: center; color: var(--forest); background: #d8e9df; border-radius: 50%; font-size: 12px; }
+    .how-list strong { display: block; font-size: 14px; }
+    .how-list span { display: block; margin-top: 4px; color: #dfebe5; font-size: 12px; line-height: 1.55; }
+    .boundary { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); color: #dfebe5; font-size: 12px; line-height: 1.65; }
+
+    .analysis-head { max-width: 760px; margin: 34px 0 30px; }
+    .analysis-head h1 { margin: 0; font-size: clamp(34px, 4vw, 52px); letter-spacing: -.035em; }
+    .analysis-head p { margin: 13px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .analysis-layout { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr); gap: 24px; }
+    .content-preview { overflow: hidden; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .preview-images { display: grid; grid-template-columns: 1fr 1fr; background: #d7dcd8; gap: 1px; }
+    .preview-images figure { margin: 0; position: relative; background: #e6e9e6; }
+    .preview-images img { width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; }
+    .preview-images figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 8px; color: white; background: rgba(23, 33, 29, .78); border-radius: 7px; font-size: 11px; }
+    .preview-copy { padding: 22px; }
+    .preview-copy strong { display: block; font-size: 12px; color: var(--forest-2); }
+    .preview-copy p { margin: 9px 0 0; font-size: 15px; font-weight: 700; line-height: 1.65; }
+    .preview-copy span { display: block; margin-top: 13px; color: var(--muted); font-size: 12px; }
+
+    .progress-panel { padding: clamp(24px, 4vw, 42px); background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .progress-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .progress-top h2 { margin: 0; font-size: 20px; }
+    .progress-top span { color: var(--muted); font-size: 12px; }
+    .progress-track { height: 7px; margin: 18px 0 26px; overflow: hidden; background: #e4e8e4; border-radius: 99px; }
+    .progress-track i { display: block; width: 68%; height: 100%; background: var(--forest-2); border-radius: inherit; }
+    .check-list { margin: 0; padding: 0; list-style: none; }
+    .check-list li { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 18px 0; border-top: 1px solid #e8ebe8; }
+    .check-list li:first-child { border-top: 0; }
+    .state-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
+    .state-icon svg { width: 16px; height: 16px; }
+    .done .state-icon { color: var(--forest); background: var(--mint); }
+    .working .state-icon { color: var(--amber); background: var(--amber-bg); }
+    .queued .state-icon { color: #77807c; background: #e9ece9; }
+    .check-list strong { display: block; font-size: 14px; }
+    .check-list p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .check-list small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .analysis-actions { margin-top: 26px; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); }
+    .analysis-actions p { margin: 0; max-width: 440px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .report-header { margin: 34px 0 22px; padding: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: center; color: #fff; background: var(--forest); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .report-header h1 { margin: 0; max-width: 760px; font-size: clamp(30px, 4vw, 49px); line-height: 1.16; letter-spacing: -.035em; }
+    .report-header p { margin: 15px 0 0; max-width: 660px; color: #e2eee8; font-size: 14px; line-height: 1.75; }
+    .report-level { min-width: 156px; padding-left: 28px; border-left: 1px solid rgba(255,255,255,.22); }
+    .report-level span { display: block; color: #e1ece6; font-size: 12px; }
+    .report-level strong { display: block; margin-top: 7px; color: #ffd58e; font-size: 28px; }
+    .report-level small { display: block; margin-top: 7px; color: #e1ece6; font-size: 11px; line-height: 1.5; }
+    .report-actions { margin-bottom: 30px; display: flex; gap: 10px; }
+
+    .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 26px; border-top: 1px solid #cfd5d0; border-bottom: 1px solid #cfd5d0; }
+    .summary-strip div { padding: 19px 22px; border-right: 1px solid #cfd5d0; }
+    .summary-strip div:last-child { border-right: 0; }
+    .summary-strip span { display: block; color: var(--muted); font-size: 11px; }
+    .summary-strip strong { display: block; margin-top: 6px; font-size: 15px; }
+
+    .report-section { margin-top: 42px; }
+    .report-section > h2 { margin: 0; font-size: 25px; letter-spacing: -.025em; }
+    .report-section > p { max-width: 720px; margin: 10px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .finding-list { overflow: hidden; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .finding { display: grid; grid-template-columns: 42px minmax(180px, .78fr) minmax(0, 1.22fr) auto; gap: 18px; align-items: start; padding: 24px; border-top: 1px solid #e5e8e5; }
+    .finding:first-child { border-top: 0; }
+    .finding-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; }
+    .finding-icon svg { width: 19px; height: 19px; }
+    .finding.warning .finding-icon { color: var(--amber); background: var(--amber-bg); }
+    .finding.danger .finding-icon { color: var(--red); background: var(--red-bg); }
+    .finding.neutral .finding-icon { color: var(--forest); background: var(--mint); }
+    .finding h3 { margin: 1px 0 0; font-size: 15px; }
+    .finding b { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .finding p { margin: 0; color: #3e4944; font-size: 13px; line-height: 1.7; }
+    .finding button { border: 0; color: var(--forest-2); background: transparent; font-size: 12px; font-weight: 800; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+
+    .evidence-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 24px; }
+    .evidence-visual { padding: 18px; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .evidence-visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .evidence-visual figure { margin: 0; min-width: 0; }
+    .evidence-visual img { width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; border-radius: 9px; background: #e3e5e2; }
+    .evidence-visual figcaption { margin-top: 8px; color: var(--muted); text-align: center; font-size: 11px; }
+    .evidence-visual > p { margin: 16px 2px 2px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .evidence-explain { padding: clamp(22px, 3vw, 32px); color: white; background: #25483c; border-radius: var(--radius); }
+    .evidence-explain h3 { margin: 0; font-size: 18px; }
+    .evidence-explain ul { margin: 20px 0 0; padding: 0; list-style: none; }
+    .evidence-explain li { padding: 15px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .evidence-explain li:first-child { border-top: 0; padding-top: 0; }
+    .evidence-explain strong { display: block; color: #fff; font-size: 13px; }
+    .evidence-explain span { display: block; margin-top: 5px; color: #e1ece6; font-size: 12px; line-height: 1.6; }
+
+    .action-panel { padding: clamp(24px, 4vw, 38px); background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .role-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .role-tab { padding: 8px 12px; border: 1px solid #b9c4be; border-radius: 9px; color: var(--muted); background: white; font-size: 12px; font-weight: 800; }
+    .role-tab.active { color: white; border-color: var(--forest); background: var(--forest); }
+    .role-content { display: none; }
+    .role-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; }
+    .role-content div { padding-bottom: 18px; border-bottom: 1px solid #e2e5e2; }
+    .role-content strong { display: block; font-size: 14px; }
+    .role-content p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    details { margin-top: 40px; border-top: 1px solid #cfd5d0; border-bottom: 1px solid #cfd5d0; }
+    summary { padding: 18px 4px; color: var(--forest); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .technical { padding: 0 4px 22px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 28px; }
+    .technical div { min-width: 0; }
+    .technical span { display: block; color: var(--muted); font-size: 11px; }
+    .technical code { display: block; margin-top: 4px; overflow-wrap: anywhere; font: 11px "Cascadia Code", Consolas, monospace; }
+
+    .section-card { margin-top: 26px; padding: clamp(22px, 3vw, 32px); background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .section-card > h2, .section-card > h3 { margin: 0; letter-spacing: -.02em; }
+    .section-card > p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .status-line { margin-top: 16px; padding: 13px 15px; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-left: 3px solid var(--forest-2); background: #f2f7f3; font-size: 12px; line-height: 1.6; }
+    .status-line.warning { border-left-color: var(--amber); background: var(--amber-bg); }
+    .status-line.danger { border-left-color: var(--red); background: var(--red-bg); }
+    .status-line code { overflow-wrap: anywhere; font-size: 11px; }
+
+    .preset-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .preset-card { min-height: 160px; padding: 18px; display: flex; flex-direction: column; text-align: left; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: white; }
+    .preset-card.active { border: 2px solid var(--forest-2); background: #f3f8f5; }
+    .preset-card small { color: var(--forest-2); font-weight: 800; }
+    .preset-card strong { margin-top: 10px; font-size: 14px; }
+    .preset-card span { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .preset-card code { margin-top: auto; padding-top: 14px; color: #53615a; font-size: 10px; overflow-wrap: anywhere; }
+    .case-meta { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+    .case-meta div { padding: 14px; border-right: 1px solid var(--line); }
+    .case-meta div:last-child { border-right: 0; }
+    .case-meta span { display: block; color: var(--muted); font-size: 10px; }
+    .case-meta strong, .case-meta code { display: block; margin-top: 5px; font-size: 12px; overflow-wrap: anywhere; }
+
+    .table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+    .data-table { width: 100%; border-collapse: collapse; background: white; font-size: 11px; }
+    .data-table th, .data-table td { padding: 12px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid #e6e9e6; }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table th { color: #53615a; background: #f4f6f4; white-space: nowrap; }
+    .data-table code { display: block; max-width: 310px; overflow-wrap: anywhere; font-size: 10px; }
+    .badge { padding: 4px 7px; display: inline-flex; border-radius: 999px; color: var(--forest); background: var(--mint); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .badge.warn { color: #70420e; background: var(--amber-bg); }
+    .badge.fail { color: var(--red); background: var(--red-bg); }
+
+    .dimension-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .dimension-card { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .dimension-card header { display: flex; justify-content: space-between; gap: 12px; }
+    .dimension-card h3 { margin: 0; font-size: 15px; }
+    .dimension-card p { margin: 10px 0 0; color: #3e4944; font-size: 12px; line-height: 1.65; }
+    .dimension-card code { display: block; margin-top: 12px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+    .dimension-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+
+    .record-list { margin-top: 18px; }
+    .record-list details { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .record-list summary { padding: 15px 17px; }
+    .record-list summary span { color: var(--muted); font-weight: 600; }
+    .record-body { padding: 0 17px 18px; }
+    .record-fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .record-fields div { min-width: 0; padding: 11px; background: #f5f7f5; border-radius: 8px; }
+    .record-fields span { display: block; color: var(--muted); font-size: 10px; }
+    .record-fields code, .record-fields strong { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: 10px; }
+    .record-body h4 { margin: 18px 0 7px; font-size: 12px; }
+    .compact-list { margin: 7px 0 0; padding-left: 18px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+
+    .history-head, .method-head { max-width: 760px; margin: 34px 0 28px; }
+    .history-head h1, .method-head h1 { margin: 0; font-size: clamp(34px, 4vw, 52px); letter-spacing: -.035em; }
+    .history-head p, .method-head p { margin: 13px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .snapshot-card { padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .snapshot-card h2 { margin: 0; overflow-wrap: anywhere; font-size: 20px; }
+    .snapshot-card p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .snapshot-meta { margin-top: 18px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+    .snapshot-meta div { padding: 12px; background: #f4f6f4; border-radius: 9px; }
+    .snapshot-meta span { display: block; color: var(--muted); font-size: 10px; }
+    .snapshot-meta strong, .snapshot-meta code { display: block; margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .method-list { margin: 18px 0 0; padding: 0; list-style: none; }
+    .method-list li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+    .method-list li:first-child { border-top: 0; }
+    .method-list strong { display: block; }
+    .method-list span { display: block; margin-top: 3px; color: var(--muted); }
+
+    .screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 860px) {
+      .topnav { display: none; }
+      .flow-switcher { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .start-layout, .analysis-layout, .evidence-layout { grid-template-columns: 1fr; }
+      .how-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .how-list li { display: block; padding: 0; border: 0; }
+      .how-list strong { margin-top: 9px; }
+      .report-header { grid-template-columns: 1fr; gap: 22px; }
+      .report-level { padding: 20px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.22); }
+      .finding { grid-template-columns: 42px 1fr auto; }
+      .finding p { grid-column: 2 / -1; }
+      .preset-grid { grid-template-columns: 1fr 1fr; }
+      .case-meta { grid-template-columns: 1fr 1fr; }
+      .case-meta div:nth-child(2) { border-right: 0; }
+      .case-meta div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .dimension-grid, .method-grid { grid-template-columns: 1fr; }
+      .record-fields { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { height: 62px; padding: 0 16px; }
+      .brand span { display: none; }
+      .prototype-note { text-align: left; }
+      .flow-switcher { margin-top: 16px; padding: 0 14px; }
+      .flow-switcher > span { display: none; }
+      .flow-steps { width: 100%; overflow-x: auto; }
+      .flow-step { flex: 0 0 auto; }
+      .flow-step { padding: 7px 5px; }
+      main { padding: 18px 14px 54px; }
+      .intro { margin: 26px 0 25px; }
+      .intro h1 { font-size: 37px; }
+      .intro p { font-size: 15px; }
+      .promise-row { display: grid; gap: 10px; }
+      .input-panel, .how-panel, .progress-panel { padding: 21px; }
+      .how-list { grid-template-columns: 1fr; }
+      .input-actions, .analysis-actions, .report-actions { align-items: stretch; flex-direction: column; }
+      .primary, .secondary { width: 100%; }
+      .analysis-head { margin-top: 24px; }
+      .progress-top { align-items: flex-start; flex-direction: column; }
+      .check-list li { grid-template-columns: 32px 1fr; }
+      .check-list small { grid-column: 2; }
+      .report-header { margin-top: 22px; padding: 25px 21px; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .summary-strip div { border-right: 0; border-bottom: 1px solid #cfd5d0; }
+      .summary-strip div:last-child { border-bottom: 0; }
+      .finding { grid-template-columns: 38px 1fr; padding: 20px 17px; }
+      .finding p, .finding button { grid-column: 2; justify-self: start; }
+      .evidence-visual-grid { grid-template-columns: 1fr 1fr; }
+      .evidence-visual figure:last-child { grid-column: 1 / -1; }
+      .evidence-visual figure:last-child img { aspect-ratio: 16 / 9; object-fit: contain; }
+      .role-content.active, .technical { grid-template-columns: 1fr; }
+      .preset-grid, .case-meta, .record-fields, .snapshot-meta { grid-template-columns: 1fr; }
+      .case-meta div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .case-meta div:last-child { border-bottom: 0; }
+      .snapshot-card { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .view.active { animation: none; }
+      .progress-track i { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.8 6v5.2c0 4.5 2.9 8.2 7.2 9.8 4.3-1.6 7.2-5.3 7.2-9.8V6L12 3Z"/><path d="m8.8 12.1 2 2 4.5-4.7"/></svg>
+        </span>
+        <div><strong>TrustLens</strong><span>美妆内容可信度核验</span></div>
+      </div>
+      <nav class="topnav" aria-label="辅助导航">
+        <a href="#start" data-view-target="start">开始核验</a>
+        <a href="#history" data-view-target="history">预跑历史</a>
+        <a href="#method" data-view-target="method">数据与方法</a>
+      </nav>
+    </header>
+
+    <div class="prototype-note">交互原型 · 使用团队合成案例和真实预跑摘要演示信息架构，不代表正式检测结论</div>
+
+    <div class="flow-switcher" aria-label="原型状态切换">
+      <span>五个入口对应旧版全部路由与内容</span>
+      <div class="flow-steps">
+        <button class="flow-step active" type="button" data-view-target="start">开始核验</button>
+        <button class="flow-step" type="button" data-view-target="analysis">分析中</button>
+        <button class="flow-step" type="button" data-view-target="report">核验报告</button>
+        <button class="flow-step" type="button" data-view-target="history">预跑历史</button>
+        <button class="flow-step" type="button" data-view-target="method">数据与方法</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="view active" data-view="start">
+        <div class="intro">
+          <h1>把一条美妆内容，<br>查清楚再相信。</h1>
+          <p>上传图片和文案，TrustLens 会核对图片修改痕迹、功效宣称依据、评论异常模式与图文关系，并告诉你哪些信息值得继续追问。</p>
+          <div class="promise-row">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>结论连着具体证据</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>证据不足会明确说明</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4.8 6v5.2c0 4.5 2.9 8.2 7.2 9.8 4.3-1.6 7.2-5.3 7.2-9.8V6L12 3Z"/></svg>不把模型分数当真假概率</span>
+          </div>
+        </div>
+
+        <div class="start-layout">
+          <section class="input-panel" aria-labelledby="start-title">
+            <h2 id="start-title">你想核验什么内容？</h2>
+            <p>至少提供一张图片和对应文案；如果有前后对比图或评论，结果会更完整。</p>
+            <div class="mode-tabs" role="tablist" aria-label="输入方式">
+              <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-input-mode="file">上传图文</button>
+              <button class="mode-tab" type="button" role="tab" aria-selected="false" data-input-mode="text">粘贴内容</button>
+            </div>
+            <div class="drop-zone" data-input-panel="file">
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+                <strong>拖入图片、截图或内容包</strong>
+                <span>支持 before / after 对比图、帖子截图和评论数据<br>单个文件不超过 50 MB</span>
+              </div>
+            </div>
+            <div class="link-input" data-input-panel="text">
+              <label for="content-input">粘贴帖子文案、宣称和评论</label>
+              <textarea id="content-input" placeholder="例如：连续使用 7 天，痘痘和粗糙纹理明显消失……"></textarea>
+            </div>
+            <div class="privacy-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span>本地演示只处理你主动提交的内容。上传前请遮挡账号、手机号等个人信息。</span>
+            </div>
+            <div class="input-actions">
+              <button class="sample-link" type="button" data-view-target="analysis">先用合成示例看看</button>
+              <button class="primary" type="button" data-view-target="analysis">开始核验
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <aside class="how-panel" id="how">
+            <h2>一次核验，会回答三个问题</h2>
+            <p>你不需要选择模型，也不需要理解内部编号。</p>
+            <ol class="how-list">
+              <li><b>1</b><div><strong>内容哪里可疑？</strong><span>定位图片区域、宣称原文或评论模式。</span></div></li>
+              <li><b>2</b><div><strong>证据够不够？</strong><span>区分已支持、相互冲突和仍然缺失的信息。</span></div></li>
+              <li><b>3</b><div><strong>接下来怎么做？</strong><span>给消费者、审核员与创作者具体的处理建议。</span></div></li>
+            </ol>
+            <div class="boundary">TrustLens 提供风险线索和证据整理，不替代监管、临床或司法认定。</div>
+          </aside>
+        </div>
+
+        <section class="section-card" aria-labelledby="preset-title">
+          <h2 id="preset-title">选择演示案例</h2>
+          <p>旧版的四个离线预设全部保留。每个案例都显示核验重点和原始 Case ID，选择后再创建案例并开始分析。</p>
+          <div class="preset-grid">
+            <button class="preset-card active" type="button" aria-pressed="true">
+              <small>图文综合核验</small><strong>7 天功效前后对比</strong><span>检查局部图像信号、功效依据、评论模式与图文关系。</span><code>case_smoke_001</code>
+            </button>
+            <button class="preset-card" type="button" aria-pressed="false">
+              <small>视觉素材鉴伪</small><strong>局部修饰案例</strong><span>重点查看图像异常区域及拍摄条件造成的干扰。</span><code>case_smoke_004</code>
+            </button>
+            <button class="preset-card" type="button" aria-pressed="false">
+              <small>评论真实性</small><strong>重复与集中评论</strong><span>观察语义主题、重复文字和时间集中度，保留平台基线边界。</span><code>case_smoke_011</code>
+            </button>
+            <button class="preset-card" type="button" aria-pressed="false">
+              <small>图文一致性</small><strong>图片与宣称关系</strong><span>核对图片是否足以支持文案，不把表面相似当成功效因果。</span><code>case_smoke_012</code>
+            </button>
+          </div>
+          <div class="case-meta" aria-label="当前案例资料">
+            <div><span>Case ID</span><code>case_smoke_001</code></div>
+            <div><span>数据来源</span><strong>团队全合成样本</strong></div>
+            <div><span>修改类型</span><strong>局部皮肤修饰</strong></div>
+            <div><span>评论数量</span><strong>2 条</strong></div>
+          </div>
+          <div class="status-line"><span><strong>当前演示运行档：local_fixture</strong><br>固定案例用于离线演示；真实模型结果仍受证据边界约束。</span><code>API /health: status=ok · database=ok</code></div>
+          <details>
+            <summary>查看加载、错误与空状态如何保留</summary>
+            <div class="technical">
+              <div><span>加载</span><code>正在读取离线案例…</code></div>
+              <div><span>错误</span><code>PRESET_LOAD_FAILED · 无法读取案例，可重试</code></div>
+              <div><span>空状态</span><code>当前没有可用案例，请检查数据目录</code></div>
+              <div><span>提交中</span><code>正在创建案例并启动分析，按钮暂时不可重复点击</code></div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <section class="view" data-view="analysis">
+        <div class="analysis-head">
+          <h1>正在核验这条内容</h1>
+          <p>你可以离开此页面，分析完成后再回来查看。下方只展示用户需要理解的核验步骤。</p>
+        </div>
+        <div class="analysis-layout">
+          <article class="content-preview">
+            <div class="preview-images">
+              <figure><img src="../data/cases/case_smoke_001/images/before.png" alt="合成案例使用前图片"><figcaption>使用前</figcaption></figure>
+              <figure><img src="../data/cases/case_smoke_001/images/after.png" alt="合成案例使用后图片"><figcaption>使用后</figcaption></figure>
+            </div>
+            <div class="preview-copy">
+              <strong>正在核验的宣称</strong>
+              <p>“连续使用 7 天，痘痘和粗糙纹理明显消失。”</p>
+              <span>团队全合成示例 · 2 张图片 · 2 条评论</span>
+            </div>
+          </article>
+
+          <section class="progress-panel" aria-live="polite">
+            <div class="progress-top"><h2>已完成 3 / 4 项核验</h2><span>示例流程通常约 5 分钟，实际受设备影响</span></div>
+            <div class="progress-track" aria-label="分析进度 68%"><i></i></div>
+            <ol class="check-list">
+              <li class="done"><span class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>图片有没有明显修改痕迹？</strong><p>已完成前后图对齐、局部异常和生成痕迹检查。</p></div><small>已完成</small></li>
+              <li class="done"><span class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>功效宣称有没有可核验依据？</strong><p>已提取宣称并检索当前冻结知识库。</p></div><small>已完成</small></li>
+              <li class="done"><span class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>评论中有没有异常重复或集中？</strong><p>已比较语义主题和本案例内的时间分布。</p></div><small>已完成</small></li>
+              <li class="working"><span class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/></svg></span><div><strong>图片和文字表达是否一致？</strong><p>正在汇总上游证据并判断哪些关系仍不可确定。</p></div><small>核验中</small></li>
+            </ol>
+            <div class="analysis-actions">
+              <p>这是信息架构原型，不会真正启动模型。点击右侧查看基于既有预跑快照制作的示例报告。</p>
+              <button class="primary" type="button" data-view-target="report">查看示例报告
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <details class="section-card">
+          <summary>完整运行与模块详情（旧版台账全部保留）</summary>
+          <div class="technical">
+            <div><span>Run ID</span><code>run_2d366bd28a0a46658edb27521f28fc8c</code></div>
+            <div><span>Case ID</span><code>case_smoke_001</code></div>
+            <div><span>运行档</span><code>local_fallback</code></div>
+            <div><span>总耗时</span><code>340702 ms</code></div>
+            <div><span>运行状态</span><code>completed</code></div>
+            <div><span>失败码</span><code>null</code></div>
+          </div>
+          <div class="status-line warning"><span>非终态运行每 2 秒自动刷新。正式界面会明确区分 <strong>completed / partial_failed / failed / fallback_completed</strong>，降级与失败不会显示为干净完成。</span><code>轮询：2000 ms</code></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>模块 / 状态</th><th>模型档</th><th>起止与耗时</th><th>重试 / Fallback / 失败码</th><th>输出 Evidence</th></tr></thead>
+              <tbody>
+                <tr><td><strong>ppocr_v6</strong><br><span class="badge">completed</span></td><td><code>paddleocr==3.7.0:PP-OCRv6-medium:local-candidate</code></td><td><code>22:17:12 → 22:17:37<br>25316 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_OCR_f91d0881c1d449d3b8ae79dc10d76a99</code></td></tr>
+                <tr><td><strong>mediapipe_face</strong><br><span class="badge">completed</span></td><td><code>mediapipe==0.10.35:64184e…</code></td><td><code>22:17:37 → 22:17:41<br>3386 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_FACE_184dc17b6ce1431093a59673f129e4b0</code></td></tr>
+                <tr><td><strong>iml_vit</strong><br><span class="badge">completed</span></td><td><code>source=07dd2b…:checkpoint=9da3d7…</code></td><td><code>22:17:41 → 22:17:52<br>11853 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_IML_6904722a02ae45279f662e2e559f64cb</code></td></tr>
+                <tr><td><strong>claim_verification_rag</strong><br><span class="badge">completed</span></td><td><code>BGE-M3 + reranker + Qwen3.5-4B</code></td><td><code>22:17:52 → 22:18:43<br>50528 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_RAG_7239f16cfe9a433e9778aa8652326c48</code></td></tr>
+                <tr><td><strong>co_spy</strong><br><span class="badge">completed</span></td><td><code>CO-SPY ProGAN fusion</code></td><td><code>22:18:43 → 22:18:57<br>14176 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_COSPY_e050983d91cb45afa35956c5644fc578</code></td></tr>
+                <tr><td><strong>aide</strong><br><span class="badge">completed</span></td><td><code>AIDE ProGAN checkpoint</code></td><td><code>22:18:57 → 22:19:18<br>21003 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_AIDE_0124080a1b27431da07da9d5701c2eb8</code></td></tr>
+                <tr><td><strong>review_forensics</strong><br><span class="badge">completed</span></td><td><code>BGE-M3 + HDBSCAN 0.8.44</code></td><td><code>22:19:18 → 22:19:38<br>20147 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_REVIEW_8a3667e316d94d009f2c843adf0bcea1</code></td></tr>
+                <tr><td><strong>cross_modal</strong><br><span class="badge">completed</span></td><td><code>SigLIP 2 + Qwen3.5-4B</code></td><td><code>22:19:38 → 22:22:53<br>194187 ms</code></td><td><code>0 / false / null</code></td><td><code>EV_XMODAL_5ecfd4a0d98f4a4cbf682931d935bc16</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="status-line danger"><span><strong>失败态示例：</strong>保留失败码、出错模块与“重试分析”行动；缺失 Run ID、加载失败和空运行也各有独立状态。</span><code>failed · MODULE_EXECUTION_FAILED</code></div>
+        </details>
+      </section>
+
+      <section class="view" data-view="report">
+        <div class="status-line warning"><span><strong>预跑真实快照，不是现场推理</strong><br>这是已经校验并冻结的只读报告；完整运行台账、Evidence 与 Artifact 仍可查看。</span><code>snapshot sha256: 31c7f971…39dca5</code></div>
+        <header class="report-header">
+          <div>
+            <h1>证据还不足，建议谨慎采信这条内容</h1>
+            <p>图片中发现需要复核的局部信号，但“连续使用 7 天”的功效宣称没有找到足够依据。当前结果适合继续核查，不能直接判断内容真实或虚假。</p>
+          </div>
+          <div class="report-level"><span>当前风险提示</span><strong>需谨慎</strong><small>这是综合风险等级<br>不是造假概率</small></div>
+        </header>
+        <div class="report-actions">
+          <a class="primary" href="#report-evidence">查看关键证据
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <button class="secondary" type="button" data-view-target="start">核验另一条内容</button>
+        </div>
+
+        <div class="summary-strip" aria-label="报告摘要">
+          <div><span>综合风险排序分</span><strong>0.9974 · 不是造假概率</strong></div>
+          <div><span>证据充分度</span><strong>较低 · 仍需补充材料</strong></div>
+          <div><span>需要重点核对</span><strong>图片局部与功效依据</strong></div>
+          <div><span>输入质量</span><strong>可分析，但条件有限</strong></div>
+        </div>
+
+        <section class="report-section" id="report-evidence">
+          <h2>这份报告最重要的三件事</h2>
+          <p>先读对判断真正有影响的发现；模型名称、运行编号和完整哈希放在页面末尾。</p>
+          <div class="finding-list">
+            <article class="finding danger">
+              <span class="finding-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 20"/></svg></span>
+              <div><h3>图片出现局部异常信号</h3><b>建议人工查看异常区域</b></div>
+              <p>局部定位模型在“使用后”图片中产生较强响应。这个信号可能来自修改，也可能受裁切、压缩或拍摄条件影响，不能单独作为造假结论。</p>
+              <button type="button" data-scroll-target="visual-evidence">查看图片证据</button>
+            </article>
+            <article class="finding warning">
+              <span class="finding-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h5M8 13h8m-8 4h5"/></svg></span>
+              <div><h3>功效宣称缺少可核验来源</h3><b>“连续使用 7 天”尚无充分依据</b></div>
+              <p>当前冻结知识库没有找到足以支持或反驳该宣称的材料。未找到依据不等于宣称一定为假，但不应把它当成已证实的效果。</p>
+              <button type="button" data-scroll-target="next-actions">看该怎么处理</button>
+            </article>
+            <article class="finding neutral">
+              <span class="finding-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8h10M7 12h6M5 20l-2 1 1-4a8 8 0 1 1 3 3Z"/></svg></span>
+              <div><h3>评论信号不足以判断虚假</h3><b>仅观察到主题和时间集中</b></div>
+              <p>本案例只有两条评论，缺少平台历史基线和账号行为信息。重复或集中出现可以提示复核，不能单独证明“水军”。</p>
+              <button type="button" data-scroll-target="technical">查看边界</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="report-section" id="visual-evidence">
+          <h2>图片证据怎么理解</h2>
+          <p>把输入、对比和模型定位并排展示，用户不需要先理解 Artifact ID。</p>
+          <div class="evidence-layout">
+            <div class="evidence-visual">
+              <div class="evidence-visual-grid">
+                <figure><img src="../data/cases/case_smoke_001/images/before.png" alt="合成示例使用前图片"><figcaption>使用前</figcaption></figure>
+                <figure><img src="../data/cases/case_smoke_001/images/after.png" alt="合成示例使用后图片"><figcaption>使用后</figcaption></figure>
+                <figure><img src="http://127.0.0.1:18083/api/replays/run_2d366bd28a0a46658edb27521f28fc8c/artifacts/EV_IML_6904722a02ae45279f662e2e559f64cb/art_mask" alt="真实预跑产生的局部响应掩码"><figcaption>模型响应区域</figcaption></figure>
+              </div>
+              <p>界面示例使用团队全合成图片和已校验的真实预跑 Artifact。响应区域表示模型注意到的异常信号，不等于已确认篡改。</p>
+            </div>
+            <div class="evidence-explain">
+              <h3>从这组图片可以得到什么？</h3>
+              <ul>
+                <li><strong>可以说</strong><span>模型在使用后图片的局部区域产生了需要复核的响应。</span></li>
+                <li><strong>还不能说</strong><span>不能仅凭响应面积判断图片一定被修改，也不能推断产品功效。</span></li>
+                <li><strong>最好补充</strong><span>原始无损图片、统一拍摄条件和可核验的功效材料。</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-section" id="next-actions">
+          <h2>接下来怎么做</h2>
+          <p>同一份证据，对不同角色给出不同的下一步；默认先展示消费者建议。</p>
+          <div class="action-panel">
+            <div class="role-tabs" role="tablist" aria-label="查看不同角色的建议">
+              <button class="role-tab active" type="button" data-role="consumer">我是消费者</button>
+              <button class="role-tab" type="button" data-role="reviewer">我是平台审核员</button>
+              <button class="role-tab" type="button" data-role="creator">我是品牌或创作者</button>
+            </div>
+            <div class="role-content active" data-role-content="consumer">
+              <div><strong>先不要把“7 天见效”当成已证实事实</strong><p>查看商品详情或品牌材料中是否给出实验对象、周期、条件和可追溯来源。</p></div>
+              <div><strong>比较原始图片和拍摄条件</strong><p>光线、焦距、表情和裁切都可能制造明显差异，优先寻找同条件原图。</p></div>
+            </div>
+            <div class="role-content" data-role-content="reviewer">
+              <div><strong>打开局部响应和原始输出</strong><p>先核对定位区域，再结合图像压缩、裁切和拍摄条件判断是否需要人工升级。</p></div>
+              <div><strong>向发布者索取功效依据</strong><p>要求材料能对应到具体宣称，避免只提供泛化品牌介绍。</p></div>
+            </div>
+            <div class="role-content" data-role-content="creator">
+              <div><strong>补充可追溯的功效材料</strong><p>标明研究条件、适用人群、周期和限制，避免把内部测试写成普遍效果。</p></div>
+              <div><strong>保留原图和统一拍摄条件</strong><p>保存拍摄时间、设备和后期记录，让前后对比可以被复核。</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-section" id="dimensions">
+          <h2>四个核验维度</h2>
+          <p>每个维度的状态、摘要、风险排序分、Evidence ID 与全部局限均保留；不可用的分数明确写明。</p>
+          <div class="dimension-grid">
+            <article class="dimension-card"><header><h3>功效宣称核验</h3><span class="badge warn">证据不足</span></header><p>识别 1 条可核验宣称：支持 0 条、反驳 0 条、证据不足 1 条。</p><code>风险排序分 0.0000 · EV_RAG_7239f16cfe9a433e9778aa8652326c48</code><ul><li>宣称提取基于有限规则，未命中不等于不存在风险宣称。</li><li>只覆盖冻结知识库，不能替代临床或监管认定。</li><li>模型输出及聚合比例未校准为真假概率。</li></ul></article>
+            <article class="dimension-card"><header><h3>图像取证</h3><span class="badge">已完成</span></header><p>完成人脸对齐、局部篡改响应、CO-SPY 与 AIDE 排序信号分析。</p><code>风险排序分 0.9974 · 4 份 Evidence</code><ul><li>几何差异可能受姿态、表情、焦距和裁切影响。</li><li>局部掩码、sigmoid 与 softmax 均未经美妆域概率校准。</li><li>相关模型证据不能简单累计，未知生成器仍需单独评测。</li></ul></article>
+            <article class="dimension-card"><header><h3>评论真实性</h3><span class="badge">已完成</span></header><p>2 条评论形成 1 个主题簇；最大簇占比与 60 分钟集中度均为 1.000。</p><code>风险排序分 0.7500 · EV_REVIEW_8a3667e316d94d009f2c843adf0bcea1</code><ul><li>没有平台历史基线，不能单独判断虚假或账号协同。</li><li>当前 comment IDs 仅表示审阅范围，不是异常高亮。</li><li>近义改写与账号协同行为尚未判定，可能漏检。</li></ul></article>
+            <article class="dimension-card"><header><h3>图文一致性</h3><span class="badge warn">证据不足</span></header><p>证据不足，无法判断图片真实性或产品功效。</p><code>风险排序分 0.0000 · EV_XMODAL_5ecfd4a0d98f4a4cbf682931d935bc16</code><ul><li>SigLIP 相似度只用于高召回粗筛，不是真假或功效概率。</li><li>图文表面关系不能证明因果、真实性或拍摄条件一致。</li><li>证据不足或不可比时使用 unknown。</li></ul></article>
+          </div>
+        </section>
+
+        <section class="report-section" id="evidence-records">
+          <h2>完整证据记录</h2>
+          <p>共 8 份 Evidence、14 个 Artifact。每项保留方法、角色、模型 revision、分数、阈值、定位、关系、Artifact 路径与 SHA-256；预跑正式实现中仍可打开 Artifact。</p>
+          <div class="record-list">
+            <details><summary>01 · AIDE 图像生成信号 <span>EV_AIDE_0124080a1b27431da07da9d5701c2eb8</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>aide_progan_classifier_v1<br>aigc_image_detection</code></div><div><span>model / revision</span><code>AIDE<br>source=6725b710d5c437ab2f59792908ce0377dfc907de:checkpoint=ce3a9d66c124e4c24846a6e513d4c66a7e34a16c46bd46a8041f809c2a4a756e:openclip=convnext_xxlarge_architecture_only_pretrained_none</code></div><div><span>raw / calibrated / risk</span><code>0.529392 / 不可用 / 0.763264</code></div><div><span>强度 / 阈值</span><code>medium<br>aide_raw_softmax_fake_0_5_uncalibrated_v1</code></div><div><span>目标 / 关系</span><code>image:img_after / supports</code></div><div><span>finding</span><code>AIDE fake 类原始 logit 0.529392，未校准 softmax 排序分 0.763264</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>raw_output</td><td><code>artifacts/case_smoke_001/EV_AIDE_0124080a1b27431da07da9d5701c2eb8/raw_output.json</code></td><td><code>ae39b101406f3a2cf3555412e781e438de4533fec52beb1e26f98485dd439215</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>raw softmax 仅作未校准内部排序，不是图片为 AIGC 的概率。</li><li>当前加载 ProGAN 训练域 checkpoint，对未知生成器和美妆域需单独评测。</li><li>AIDE 与 CO-SPY 属于相关证据，不得简单累计为独立高风险维度。</li></ul>
+            </div></details>
+
+            <details><summary>02 · CO-SPY 图像生成信号 <span>EV_COSPY_e050983d91cb45afa35956c5644fc578</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>co_spy_progan_fusion_v1<br>aigc_image_detection</code></div><div><span>model / revision</span><code>CO-SPY<br>source=310d048387edaf11f236ed1c7180d0e1e823250f:semantic=d4076d7e0522bfb4c5921ea85b63ba22b2d4d96a3d6d0d676fc247d502a30b7a:artifact=76b4c13d37ee6a03d43986a3b9c76775e4cf5543c2b104bbde58ba7553929c26:fusion=791ce1beecb95899c856056a55526f0e1054db8ddaebb3983af5ff43ea8cdb83</code></div><div><span>raw / calibrated / risk</span><code>5.943408 / 不可用 / 0.997384</code></div><div><span>强度 / 阈值</span><code>medium<br>co_spy_raw_sigmoid_0_5_uncalibrated_v1</code></div><div><span>目标 / 关系</span><code>image:img_after / supports</code></div><div><span>finding</span><code>ProGAN 融合头原始 logit 5.943408，未校准 sigmoid 排序分 0.997384</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>raw_output</td><td><code>artifacts/case_smoke_001/EV_COSPY_e050983d91cb45afa35956c5644fc578/raw_output.json</code></td><td><code>5decb47607de7591b211f0cfa4ba12d102e9ece936186611b77665932bd1e2ec</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>raw sigmoid 仅作未校准内部排序，不是图片为 AIGC 的概率。</li><li>当前只加载 CO-SPY ProGAN 训练域融合头，对未知生成器和美妆域需单独评测。</li><li>CO-SPY 与其他 AIGC 分类器属于相关证据，不得简单累计。</li></ul>
+            </div></details>
+
+            <details><summary>03 · 人脸几何对齐 <span>EV_FACE_184dc17b6ce1431093a59673f129e4b0</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>mediapipe_alignment_v1<br>geometry_alignment_baseline</code></div><div><span>model / revision</span><code>MediaPipe Face Landmarker<br>mediapipe==0.10.35:64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff</code></div><div><span>raw / calibrated / risk</span><code>0.000648 / 不可用 / 0.021585</code></div><div><span>强度 / 阈值</span><code>low<br>mediapipe_geometry_thresholds_v1</code></div><div><span>目标 / 关系</span><code>image:img_after / insufficient</code></div><div><span>finding</span><code>相似变换对齐后的关键点归一化中位残差 0.000648</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>alignment</td><td><code>.../EV_FACE_184dc17b6ce1431093a59673f129e4b0/alignment.png</code></td><td><code>2cd2d83b61ad807ab3798a82000836f22d83253d4c12c5ed1f510e10460e2eb9</code></td></tr><tr><td>raw_output</td><td><code>.../EV_FACE_184dc17b6ce1431093a59673f129e4b0/raw_output.json</code></td><td><code>60e8cea36572fae4bffdb6c185c5e2cf713ebea66f98ad85d5924114422c445f</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>transform_chain 记录 before 到对齐输出；after 限定为无需 EXIF 纠正的 RGB。</li><li>严格输入档拒绝 L、RGBA 和需要 EXIF orientation 纠正的图片。</li><li>几何差异可能受姿态、表情、焦距和裁切影响。</li><li>risk_score 未经美妆域概率校准。</li><li>诊断图依次为对齐前图、after 原图和像素差异热力图。</li></ul>
+            </div></details>
+
+            <details><summary>04 · IML-ViT 局部响应 <span>EV_IML_6904722a02ae45279f662e2e559f64cb</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>iml_vit_localization_v1<br>image_manipulation_localization</code></div><div><span>model / revision</span><code>IML-ViT<br>source=07dd2be0f4ea27a5c97c9fa5ffbe236733833eac:checkpoint=9da3d79187fc21841e2b4aa235364187aacb6de6ead6dfd9be2f77ffc278d52d</code></div><div><span>raw / calibrated / risk</span><code>0.997343 / 不可用 / 0.037462</code></div><div><span>强度 / 阈值</span><code>medium<br>iml_vit_area_above_response_0_5_uncalibrated_v1</code></div><div><span>目标 / 关系</span><code>image:img_after / supports</code></div><div><span>finding</span><code>最大响应 0.997343，阈值以上区域占比 0.037462</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>mask</td><td><code>.../EV_IML_6904722a02ae45279f662e2e559f64cb/mask.png</code></td><td><code>f0d63325a99034a6c8f8b84d96af2c1e5fd82cd25398b85fcea122f32faacf96</code></td></tr><tr><td>raw_output</td><td><code>.../EV_IML_6904722a02ae45279f662e2e559f64cb/raw_output.json</code></td><td><code>3e2cc41ab96aa99cd342f59b2616e927aeac7f1ec3d76a43309f8682e985571c</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>掩码响应未经美妆域校准，risk_score 仅表示模型空间中响应不低于 0.5 的面积占比。</li><li>上游推理使用左上角 1024×1024 crop，超出区域不会进入模型输入。</li><li>单模型响应不能单独证明图片被篡改。</li></ul>
+            </div></details>
+
+            <details><summary>05 · OCR 可追溯文本 <span>EV_OCR_f91d0881c1d449d3b8ae79dc10d76a99</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>ppocr_v6_adapter_v1<br>traceable_text_extraction</code></div><div><span>model / revision</span><code>PP-OCRv6<br>paddleocr==3.7.0:PP-OCRv6-medium:local-candidate</code></div><div><span>raw / calibrated / risk</span><code>0 / 不可用 / 0</code></div><div><span>强度 / 阈值</span><code>low / ppocr_confidence_v1</code></div><div><span>目标 / 关系</span><code>image:img_after / insufficient</code></div><div><span>finding</span><code>未提取到可用文字，需要使用用户提供文本继续分析</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>visualization</td><td><code>.../EV_OCR_f91d0881c1d449d3b8ae79dc10d76a99/ocr_overlay.png</code></td><td><code>3e9536bfcc2fb3a19b2c22b65088c3d4ee24cbe7b7babafe89041c364c031cf8</code></td></tr><tr><td>raw_output</td><td><code>.../EV_OCR_f91d0881c1d449d3b8ae79dc10d76a99/ocr_raw_output.json</code></td><td><code>80c280de7f4e61969038fea36a4d2845c28e4a986fdae6b30b44f49044e97441</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>OCR 只提取文字和坐标，不证明文字宣称真实。</li><li>坐标以 EXIF 校正后的原始显示图像像素空间记录。</li><li>无文字或低置信度文字未校正，不得进入高风险宣称结论。</li></ul>
+            </div></details>
+
+            <details><summary>06 · 功效宣称 RAG <span>EV_RAG_7239f16cfe9a433e9778aa8652326c48</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>bge_m3_reranker_qwen_claim_rag_v1<br>claim_evidence_reviewer</code></div><div><span>model / revision</span><code>BGE-M3 + bge-reranker-v2-m3 + Qwen3.5-4B<br>bge=5617a9f61b028005a4858fdac845db406aefb181;reranker=953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e;qwen=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></div><div><span>raw / calibrated / risk</span><code>0 / 不可用 / 0</code></div><div><span>强度 / 阈值</span><code>low / claim_rag_aggregate_v1_uncalibrated</code></div><div><span>定位 / 关系</span><code>text:post.content [0,90] / insufficient</code></div><div><span>finding</span><code>支持 0、反驳 0、证据不足 1</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>raw_output</td><td><code>.../EV_RAG_7239f16cfe9a433e9778aa8652326c48/claim_rag_raw.json</code></td><td><code>3386597926ef58b84934267f5fc0dd7d4d1b657df3820bad118ce3246a9b6f25</code></td></tr><tr><td>visualization</td><td><code>.../EV_RAG_7239f16cfe9a433e9778aa8652326c48/claim_rag_summary.json</code></td><td><code>6116cc9d3bcf955b0e6e8ce64e345845c9183468fa8b384761c29742e3e64216</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>宣称提取基于有限规则，未命中不等于不存在风险宣称。</li><li>检索与复核只覆盖冻结知识库，不能替代临床或监管认定。</li><li>模型输出及聚合比例未校准为真假概率。</li></ul>
+            </div></details>
+
+            <details><summary>07 · 评论模式核验 <span>EV_REVIEW_8a3667e316d94d009f2c843adf0bcea1</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>bge_m3_hdbscan_review_forensics_v1<br>review_template_and_behavior_signal</code></div><div><span>model / revision</span><code>BGE-M3 + HDBSCAN<br>5617a9f61b028005a4858fdac845db406aefb181;hdbscan==0.8.44:min_cluster_size=2:min_samples=1:metric=euclidean:cluster_selection=eom</code></div><div><span>raw / calibrated / risk</span><code>0.75 / 不可用 / 0.75</code></div><div><span>强度 / 阈值</span><code>high / review_heuristic_uncalibrated_v1</code></div><div><span>定位范围</span><code>review_scope_only · c001, c002<br>reason_codes: [] · highlight: []</code></div><div><span>关系</span><code>comment:c001 / insufficient</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>raw_output</td><td><code>.../EV_REVIEW_8a3667e316d94d009f2c843adf0bcea1/raw_output.json</code></td><td><code>f6413e00150f6f73140a672089568e456cc278f2f732ce00214ae97b75612bf8</code></td></tr><tr><td>visualization</td><td><code>.../EV_REVIEW_8a3667e316d94d009f2c843adf0bcea1/timeline.svg</code></td><td><code>a70434bb4c073f432cc2128d8536e5a4a597a3a23dea4d4d1d297978925fde38</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>未校准排序信号不能单独断定评论虚假或账号协同。</li><li>时间集中度只与本 Case 比较，没有平台历史基线。</li><li>语义簇与重复文字不能单独证明水军。</li><li>近义改写与账号协同行为尚未判定，可能漏检。</li><li>review_scope_only 时 comment_ids 是审阅范围，不是异常高亮列表。</li></ul>
+            </div></details>
+
+            <details><summary>08 · 图文关系核验 <span>EV_XMODAL_5ecfd4a0d98f4a4cbf682931d935bc16</span></summary><div class="record-body">
+              <div class="record-fields"><div><span>method / role</span><code>siglip2_qwen_cross_modal_v1<br>cross_modal_evidence_reviewer</code></div><div><span>model / revision</span><code>SigLIP 2 + Qwen3.5-4B<br>siglip=e8e487298228002f3d8a82e0cd5c8ea9c567f57f;qwen=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></div><div><span>raw / calibrated / risk</span><code>0.026863 / 不可用 / 0</code></div><div><span>强度 / 阈值</span><code>low / siglip2_screen_v1_uncalibrated</code></div><div><span>目标 / 关系</span><code>image:img_after / insufficient</code></div><div><span>finding</span><code>证据不足，无法判断图片真实性或产品功效</code></div></div>
+              <h4>Artifact</h4><div class="table-wrap"><table class="data-table"><tr><td>raw_output</td><td><code>.../EV_XMODAL_5ecfd4a0d98f4a4cbf682931d935bc16/cross_modal_raw.json</code></td><td><code>4d764546d59a1bc7d5aac1bbed33a29ff1d7242d7809ef3b2a45f394bd6d1cc9</code></td></tr><tr><td>visualization</td><td><code>.../EV_XMODAL_5ecfd4a0d98f4a4cbf682931d935bc16/cross_modal_summary.json</code></td><td><code>81c7542355c299dcf675e84136fb8e5b17cfd6246c9ee0663c5c1ae5f2a8c683</code></td></tr></table></div>
+              <h4>全部局限</h4><ul class="compact-list"><li>SigLIP 相似度只用于高召回粗筛，不是真假或产品功效概率。</li><li>图文表面关系不能证明产品因果、图片真实性或拍摄条件一致。</li><li>不能建立产品因果或真实性结论。</li><li>SigLIP 相似度不能解释为概率。</li><li>证据不足或不可比时使用 unknown。</li></ul>
+            </div></details>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2>证据汇总与待复核问题</h2>
+          <div class="record-fields" style="margin-top:18px">
+            <div><span>支持 Evidence IDs</span><code>EV_OCR… · EV_FACE… · EV_IML… · EV_RAG… · EV_COSPY… · EV_AIDE… · EV_REVIEW… · EV_XMODAL…</code></div>
+            <div><span>冲突 Evidence IDs</span><code>无；若出现冲突，必须生成“人工复核冲突证据”问题</code></div>
+            <div><span>缺失信息</span><code>宣称来源证据；可判定的语义一致性模型结果</code></div>
+            <div><span>建议</span><code>结合原始拍摄条件和可核验功效材料继续复核</code></div>
+            <div><span>需要继续回答</span><code>能否提供同条件原图？“7 天见效”的研究对象、周期和来源是什么？</code></div>
+            <div><span>总体局限</span><code>MediaPipe、IML、CO-SPY、AIDE、RAG 与跨模态分数均不可解释为真假概率。</code></div>
+          </div>
+        </section>
+
+        <details id="technical">
+          <summary>展开报告与运行技术详情</summary>
+          <div class="technical">
+            <div><span>Run ID</span><code>run_2d366bd28a0a46658edb27521f28fc8c</code></div>
+            <div><span>Case ID</span><code>case_smoke_001</code></div>
+            <div><span>Report ID</span><code>report_26a1d8a8193b4397874db6994edd73d8</code></div>
+            <div><span>运行状态 / 档</span><code>completed / local_fallback</code></div>
+            <div><span>Evidence / Artifact</span><code>8 份 / 14 个</code></div>
+            <div><span>融合版本</span><code>int_m2_rag_xmodal_rules_v1</code></div>
+            <div><span>报告耗时</span><code>340702 ms</code></div>
+            <div><span>起止时间</span><code>2026-09-10T22:17:12.313665Z → 2026-09-10T22:22:53.016107Z</code></div>
+          </div>
+          <div class="status-line"><span>回放报告继续显示 8 个模块的完整 RunLedger；返回按钮按来源回到“预跑历史”。</span><code>failure_code: null</code></div>
+        </details>
+      </section>
+
+      <section class="view" data-view="history" id="history">
+        <div class="history-head"><h1>预跑历史</h1><p>只展示启动前已完成、逐文件校验过的真实模型 Run。这里不会触发模型，也不会写入 Demo 数据库。</p></div>
+        <div class="status-line"><span><strong>预跑真实快照，不是现场推理</strong><br>只有 Manifest、成员集合、合同引用、隐私和全部 Artifact 哈希同时通过时才开放；源目录变化后立即拒绝读取。</span><code>SHA-256 门禁</code></div>
+        <article class="snapshot-card" style="margin-top:22px">
+          <div>
+            <span class="badge">VERIFIED SNAPSHOT</span>
+            <h2 style="margin-top:12px">run_2d366bd28a0a46658edb27521f28fc8c</h2>
+            <p>Case：case_smoke_001 · 预跑真实快照，不是现场推理</p>
+            <div class="snapshot-meta">
+              <div><span>模型模块</span><strong>8</strong></div><div><span>Evidence</span><strong>8</strong></div><div><span>Artifact</span><strong>14</strong></div>
+              <div><span>耗时</span><strong>340702 ms</strong></div><div><span>完成时间</span><strong>2026-09-11 06:22</strong></div><div><span>Case ID</span><code>case_smoke_001</code></div>
+            </div>
+            <div class="status-line"><span>snapshot sha256</span><code>31c7f971096ea07272c4ee0f2712bd293e10f079d94cf03ca096cde75139dca5</code></div>
+          </div>
+          <button class="primary" type="button" data-view-target="report">打开只读报告</button>
+        </article>
+        <details class="section-card">
+          <summary>加载、错误与空状态</summary>
+          <div class="technical"><div><span>加载</span><code>正在核验预跑快照</code></div><div><span>错误</span><code>保留错误码、错误信息和重试按钮</code></div><div><span>空状态</span><code>当前未配置预跑真实快照；仍可使用 fixture 或实时分析路径</code></div></div>
+        </details>
+      </section>
+
+      <section class="view" data-view="method" id="method">
+        <div class="method-head"><h1>当前运行边界</h1><p>这里记录本地演示实际使用的数据、合同和适用范围，保留实时 API 健康状态和原始运行档。</p></div>
+        <div class="status-line"><span><strong>API 正常</strong><br>运行档来自后端健康接口；具体启用模块以本次 Run 台账为准。</span><code>GET /health → {"status":"ok","profile":"local_fixture","database":"ok"}</code></div>
+        <section class="section-card">
+          <h2>运行环境与数据事实</h2>
+          <div class="record-fields" style="margin-top:18px">
+            <div><span>运行档</span><strong>local_fixture</strong><code>固定合法 Evidence 与 Report，仅用于接口联调</code></div>
+            <div><span>持久化</span><strong>SQLite</strong><code>Case、Run、Evidence、Report 本地快照</code></div>
+            <div><span>合同</span><strong>6 contracts</strong><code>Case、Run、Evidence、Report、Manifest、GroundTruth</code></div>
+            <div><span>正式数据</span><strong>12 synthetic smoke</strong><code>单一正类，只用于工程冒烟，不用于准确率证明</code></div>
+            <div><span>效果评测</span><strong>blocked</strong><code>等待独立 test 金标准；准确率、F1、Pixel IoU 未解锁</code></div>
+          </div>
+        </section>
+        <div class="method-grid" style="margin-top:18px">
+          <section class="section-card" style="margin-top:0"><h2>当前可以证明</h2><ul class="method-list">
+            <li><strong>应用闭环</strong><span>上传、分析与报告读取可以完整运行。</span></li>
+            <li><strong>八模块证据</strong><span>八个模块可在同一 Run 产出可追溯 Evidence。</span></li>
+            <li><strong>可复核来源</strong><span>Evidence 引用与 Artifact SHA-256 可复核。</span></li>
+            <li><strong>异常可解释</strong><span>加载、失败、冲突与证据不足状态均有明确表达。</span></li>
+          </ul></section>
+          <section class="section-card" style="margin-top:0"><h2>当前不能证明</h2><ul class="method-list">
+            <li><strong>不是造假概率</strong><span>未校准风险分数不能等同于造假概率。</span></li>
+            <li><strong>不是像素金标准</strong><span>weak polygon 不能等同于像素级金标准。</span></li>
+            <li><strong>检索缺失不等于不存在</strong><span>缺少检索依据不能推出依据不存在。</span></li>
+            <li><strong>真实域效果未解锁</strong><span>尚未获批模型精度、召回率或真实域泛化能力。</span></li>
+          </ul></section>
+        </div>
+        <section class="section-card"><h2>数据与许可证</h2><p>当前正式 smoke 数据来自仓库自建的 <code>synthetic_image_pairs_v1</code>，全部为合成正类。Image 2.5 试产数据保持隔离候选，不会自动进入正式 Manifest。正式提交前仍需按 DATA_CARD、MODEL_MANIFEST 和赛事验收清单复核数据来源、标签与开源运行模型许可证。</p></section>
+        <details class="section-card"><summary>API 异常状态</summary><div class="technical"><div><span>检查中</span><code>profile=checking，不推断实际运行档</code></div><div><span>未连接</span><code>profile=unavailable，并显示健康接口错误原文</code></div></div></details>
+      </section>
+    </main>
+  </div>
+
+  <script src="./trustlens-consumer-flow-v1.js"></script>
+</body>
+</html>

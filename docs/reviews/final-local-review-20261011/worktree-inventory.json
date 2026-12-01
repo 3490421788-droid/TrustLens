@@ -1,0 +1,730 @@
+[
+  {
+    "repository": "competation",
+    "workspace_relative_path": ".",
+    "branch": "refs/heads/main",
+    "head": "0000000000000000000000000000000000000000",
+    "dirty_entries": 75,
+    "action": "preserved"
+  },
+  {
+    "repository": ".github-worktree",
+    "workspace_relative_path": ".github-worktree",
+    "branch": "refs/heads/agent/apply-review-revisions",
+    "head": "3f24c49955daf5e251d4a13b578a768641694770",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal",
+    "branch": "refs/heads/b/B-DATA-60",
+    "head": "64a2805002a335e36bb85d208d03edb34c098da5",
+    "dirty_entries": 1,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": ".execution-worktrees\\claim-smoke-c180",
+    "branch": null,
+    "head": "c180e3a79fa849fd74695c3fbc0b7d43b5ffd059",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "b-data-verify-2026-09-07",
+    "branch": null,
+    "head": "3fe6ebae2524fe04bb6cc380cbaa936b8f688510",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-aigc-fix",
+    "branch": "refs/heads/b/B-AIGC-01",
+    "head": "38bbb0a466810834266b0761a27a76d0f52b3ec3",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-b-review-01",
+    "branch": "refs/heads/b/B-REVIEW-01",
+    "head": "37c679c528922d4b336d1f41ff8cc07f6a6f6b5b",
+    "dirty_entries": 6,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-batch2-cases",
+    "branch": "refs/heads/b/B-DATA-BATCH2-CASE-01",
+    "head": "3ca8758d5c5f5ad79d0a2e021ca219538c78e9fc",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-data-admission-prep-2026-09-22",
+    "branch": "refs/heads/b/B-ADMITTED-58-PPOCR-DENY-GATE-R1-REVIEW-2026-09-30",
+    "head": "46cc35a9d9ea39ef134caa99f8937005805afbc8",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-data-freeze-2026-09-22",
+    "branch": "refs/heads/b/B-DATA-FREEZE-2026-09-22",
+    "head": "8ea356350ca6b6b0d45c4171cc6a134947f573e6",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-data-freeze-v1-r1-2026-09-22",
+    "branch": "refs/heads/b/B-DATA-FREEZE-V1-R1-2026-09-22",
+    "head": "4a8732ac7a781ff553b039437e1d8d3088a80206",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-data-r2-repro-check",
+    "branch": null,
+    "head": "6af50b4abd73ce507c803a4dc640e7d99e280191",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-image25",
+    "branch": "refs/heads/b/B-DATA-IMAGE25-01",
+    "head": "0029aa5abccc48c594ae29ed7c21631d7a3bbc24",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-int-m1-retest",
+    "branch": null,
+    "head": "bdbb3cbd9bed4d503fc6ce18ed006f3ab2926b50",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-int-m1-retest2",
+    "branch": null,
+    "head": "6cc54d7a80c5c1278dc10bd3e2d5f0117a23ad0b",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-int-m1-review",
+    "branch": "refs/heads/b/B-REVIEW-INT-M1",
+    "head": "351bff0e593a2c8751649a04d0c7ef23067fd2db",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-int-m2",
+    "branch": "refs/heads/integration/INT-M2-UNIFIED",
+    "head": "303a3fe184eb4f03f63b12c47e52e280a690ce53",
+    "dirty_entries": 8,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-kb-rag-retest",
+    "branch": null,
+    "head": "4fc9a3f83817d8ce4f1cc608015d492ca6ae280f",
+    "dirty_entries": 2,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-kb-rag-retest2",
+    "branch": null,
+    "head": "494aad3251bc7a4ffd4172dc15837516ec80f36d",
+    "dirty_entries": 2,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-kb-rag-review",
+    "branch": "refs/heads/b/B-REVIEW-A-KB-RAG-01",
+    "head": "69b432fbf829c2558040b76dfd5e28801099e481",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-kb-raw-review",
+    "branch": null,
+    "head": "c74568012d6e3dd015d0e9e0a9991a3f636af22e",
+    "dirty_entries": 2,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-rag-model-review",
+    "branch": null,
+    "head": "2f907356a7396849cd7de4158ee312e236a80b66",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-upload-review",
+    "branch": "refs/heads/b/B-REVIEW-A-UPLOAD-01",
+    "head": "3c214185796a63892c6c4e89600b8989eff23911",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-xmodal-retest",
+    "branch": null,
+    "head": "65e51a8b2247c4385e5292a313a25bcb5de41d78",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-xmodal-retest-final",
+    "branch": null,
+    "head": "cbdfca552281420d6832c78093b5a1da9ee4bc3c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "competition-of-loreal-xmodal-review",
+    "branch": "refs/heads/b/B-REVIEW-A-XMODAL-01",
+    "head": "a994c1167c067f488df87a908377e197f18e88ff",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "final-review-20261011",
+    "branch": "refs/heads/integration/FINAL-LOCAL-REVIEW-20261011",
+    "head": "02e4a8bc975b28829f5d0c1fe0f7754b248c5216",
+    "dirty_entries": 1,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "final-ui-check-20261011",
+    "branch": "refs/heads/integration/FINAL-UI-CHECK-20261011",
+    "head": "5ba229491fe59244fc6937f0570ebc6f1dfdafe7",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "review-a-demo-eab3350",
+    "branch": null,
+    "head": "107fd4af1d58a28b6499185e5df543b803064814",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "review_behavior_probe_37c679c",
+    "branch": null,
+    "head": "37c679c528922d4b336d1f41ff8cc07f6a6f6b5b",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim-diagnostic-final-activation-20260922",
+    "branch": "refs/heads/b/CLAIM-DIAGNOSTIC-V4-STAGE2-REVIEW-2026-09-30",
+    "head": "2fc8378c8b1aa3c262e374b0c4e4225b2db5b408",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim-diagnostic-v3-lf-autocrlf-20260928",
+    "branch": null,
+    "head": "cba529b74b44d27881b117f3877cf0e5cc0cdb86",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim-diagnostic-v3-prefix-autocrlf-20260928",
+    "branch": null,
+    "head": "bbc70eafb98cb4aba51072a977025de8883b14ee",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-c2-20261004",
+    "branch": "refs/heads/codex/claim60-real-input-scope-20261005",
+    "head": "698816f0e75ffbee424d9d39fd17680f0338238c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-c2-baseline-collection-20261004",
+    "branch": null,
+    "head": "f5147a399f223fccfa057af33d0065465525795a",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-c2-r1-20261005",
+    "branch": "refs/heads/codex/claim60-c2-r1-handoff-20261005",
+    "head": "1ba6d06c8f874321dc8f586606add09971c50aac",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-model-decoder-preparation-20261009",
+    "branch": "refs/heads/codex/claim60-model-decoder-preparation-2026-10-09",
+    "head": "8d466261b1b68aa9568beec906db66464e1736dd",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-model-decoder-r1-20261009",
+    "branch": "refs/heads/codex/claim60-model-decoder-r1-handoff-2026-10-09",
+    "head": "2ca40944552bd467cae00ad3916e2ec00a42f9bf",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p1-20261005",
+    "branch": "refs/heads/codex/claim60-p1-handoff-20261005",
+    "head": "a3306d942f20bb6745d956d4d6a4c7683a519ced",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p2-20261005",
+    "branch": "refs/heads/codex/claim60-p2-20261005",
+    "head": "b10008585321c050272835ee870608d3a793b71c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p2-parent-20261005",
+    "branch": null,
+    "head": "2d759050c3d5bfb8ff18963c91f7089baaee3605",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p2-product-20261005",
+    "branch": "refs/heads/codex/claim60-p2-handoff-20261005",
+    "head": "6db46a285f5b8348aa05660a765751705a9245bd",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p2-scope-r1-20261005",
+    "branch": "refs/heads/codex/claim60-p2-scope-r1-20261005",
+    "head": "6f94d0c209ca17395e51678322d6444b06c4d919",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p4-20261005",
+    "branch": "refs/heads/codex/claim60-p4-handoff-20261005",
+    "head": "59eb9094ee2db869f860b0c6b4a89a67a66e1280",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-p4-parent-20261005",
+    "branch": null,
+    "head": "b099ea382d5aca59ab8435090d34eaa7f75c6a9a",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\claim60-plan-update-handoff-20261009",
+    "branch": "refs/heads/codex/claim60-plan-update-handoff-20261009",
+    "head": "6cfb82a6b73da91d1d7dce5a33c3ff1e79e7aa28",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-f-exact-scope-request-20261005",
+    "branch": "refs/heads/codex/cpu-f-exact-scope-request-2026-10-05",
+    "head": "004f12f835aa9b489b130f92bd34ee7018546597",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-f-leaf-free-preparation-20261006",
+    "branch": "refs/heads/codex/cpu-f-leaf-free-preparation-2026-10-06",
+    "head": "5e6aa9547aaa436f4da3c08410c34f0fc233ad4c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-f-leaf-free-preparation-review-20261006",
+    "branch": "refs/heads/codex/cpu-f-leaf-free-preparation-review-2026-10-06",
+    "head": "ff108d8cafa47ef573fb6a4560d39fb68bb5a63f",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-f0-public-validator-20261005",
+    "branch": "refs/heads/codex/cpu-f0-public-validator-2026-10-05",
+    "head": "28c1c5203ae899ef566a438d42c152652b3dd769",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-f0-public-validator-review-20261006",
+    "branch": "refs/heads/codex/cpu-f0-public-validator-review-2026-10-06",
+    "head": "bcef07e02ea2698ab05931da9010aeb03f3102a5",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-final-f-scope-request-20261006",
+    "branch": "refs/heads/codex/cpu-final-f-scope-request-2026-10-06",
+    "head": "8842e54f223520f57ed65edc0f5c53f7dc72177a",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-q-shared-slot-20261005",
+    "branch": "refs/heads/codex/cpu-q-shared-slot-review-2026-10-05",
+    "head": "3b353dc9f72ab274554e5639c5d39f8c5dc61bad",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-definition-scope-request-20261007",
+    "branch": "refs/heads/codex/cpu-readiness-definition-scope-request-2026-10-07",
+    "head": "2d66f5f981c61af9974fea1a2e4e901189f32431",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-definition-scope-request-r1-20261008",
+    "branch": "refs/heads/codex/cpu-readiness-definition-scope-request-r1-2026-10-08",
+    "head": "24fee894b48b87d18561c33bd09d25ea1ee774d7",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-implementation-scope-request-20261008",
+    "branch": "refs/heads/codex/cpu-readiness-implementation-scope-request-2026-10-08",
+    "head": "6d63e9b78330330f207f892e25e6dec11f130bcb",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-public-synthetic-20261008",
+    "branch": "refs/heads/codex/cpu-readiness-public-synthetic-handoff-2026-10-08",
+    "head": "8c87e18d54c7b043bd4a24ea1ef4dc82119016be",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-public-synthetic-baseline-20261008",
+    "branch": null,
+    "head": "28c1c5203ae899ef566a438d42c152652b3dd769",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-public-synthetic-first-crlf-20261008",
+    "branch": null,
+    "head": "d83c36fbad7ed5ea3973adb98a21c724846d14ec",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-public-synthetic-r1-20261008",
+    "branch": "refs/heads/codex/cpu-readiness-public-synthetic-r1-handoff-2026-10-08",
+    "head": "e75e6b821ecab30009507dfa0bb39f222e5ca25f",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-readiness-public-synthetic-r1-first-crlf-20261008",
+    "branch": null,
+    "head": "ef73bec37903fffb48fd1bca62a91eac527e595b",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\cpu-u-public-successor-20261005",
+    "branch": "refs/heads/codex/cpu-u-public-successor-review-2026-10-05",
+    "head": "5fa732eb32f1a112f454a380af12c1e64585d30c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\pretrain-data-admission-gaps-20261001",
+    "branch": "refs/heads/codex/claim60-r2-s-scope-draft-20261003",
+    "head": "742cb0618ff29dc0a592ad7b7339eb8a71dd0dc5",
+    "dirty_entries": 1,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\pretrain-static-data-gaps-20261001",
+    "branch": "refs/heads/codex/cpu-diagnostic-successor-a-binding-2026-10-05",
+    "head": "8475791ffe0f7d2d28827df1a5bdfe6ad582c9cf",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\server-dataset-tools-20261009",
+    "branch": "refs/heads/codex/server-dataset-real-validation-2026-10-09",
+    "head": "498a235ebc5843044ca5ef76da9757b4e6110083",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\train60-e-p-20261004",
+    "branch": "refs/heads/codex/claim60-c2-closed-scope-draft-20261004",
+    "head": "c817ae733e3be346dba25afb7475e0f3f1fbe262",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal",
+    "workspace_relative_path": "worktrees\\train60-first-run-contract-draft-20261005",
+    "branch": "refs/heads/codex/train60-first-run-contract-draft-20261005",
+    "head": "ce82e4dd572da6447078a6f862f436c9a4d60584",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal-hp24-materialization-r1-fresh-autocrlf",
+    "workspace_relative_path": "competition-of-loreal-hp24-materialization-r1-fresh-autocrlf",
+    "branch": null,
+    "head": "882746ac0e5bff9580f2fac056923de9b5cf0c6c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal-hp24-r2-final-fresh-autocrlf",
+    "workspace_relative_path": "competition-of-loreal-hp24-r2-final-fresh-autocrlf",
+    "branch": null,
+    "head": "8baec20ab69d54c8e0781b0566d2e270e36f8346",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal-hp24-r2-fresh-autocrlf",
+    "workspace_relative_path": "competition-of-loreal-hp24-r2-fresh-autocrlf",
+    "branch": null,
+    "head": "3da24cd5f5b231c9df612d34bbf92f14c3505803",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "competition-of-loreal-hp24-r2-proof-fresh-autocrlf",
+    "workspace_relative_path": "competition-of-loreal-hp24-r2-proof-fresh-autocrlf",
+    "branch": null,
+    "head": "da65f29f4be6752471ee13fa5a3d2f827fcef045",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "r1-autocrlf-probe-8913e0e",
+    "workspace_relative_path": "r1-autocrlf-probe-8913e0e",
+    "branch": null,
+    "head": "22bd12d1983363a5f9246b43297dbfb76381c337",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "verify-hp24-deny-r1-autocrlf-20260930",
+    "workspace_relative_path": "verify-hp24-deny-r1-autocrlf-20260930",
+    "branch": null,
+    "head": "64d24b79583e3d65c9d7be33b18b405e10a451a8",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "verify-hp24-effective-r1-20260930",
+    "workspace_relative_path": "verify-hp24-effective-r1-20260930",
+    "branch": null,
+    "head": "961ad82baad281c1fb269f2e58efac4445d6f118",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "verify-hp24-materialization-r1-20260929",
+    "workspace_relative_path": "verify-hp24-materialization-r1-20260929",
+    "branch": null,
+    "head": "882746ac0e5bff9580f2fac056923de9b5cf0c6c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-c2-fresh-20261004",
+    "workspace_relative_path": "worktrees\\claim60-c2-fresh-20261004",
+    "branch": null,
+    "head": "d3846b3d989d0bc479060da202178e5fcc4e9e20",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-c2-r1-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-c2-r1-fresh-20261005",
+    "branch": null,
+    "head": "2d759050c3d5bfb8ff18963c91f7089baaee3605",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p1-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p1-fresh-20261005",
+    "branch": null,
+    "head": "1bf018f587a3cee64c7fb3d2364daec157ab9715",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p2-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p2-fresh-20261005",
+    "branch": null,
+    "head": "b10008585321c050272835ee870608d3a793b71c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p2-product-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p2-product-fresh-20261005",
+    "branch": null,
+    "head": "ff6d96498ea2108570b69de61b0e51983364ae18",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p4-fresh-20261005",
+    "branch": null,
+    "head": "0a075ab006c9ac3df7f050b4c205c1e052e99cc8",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p3s-fresh-20261006",
+    "branch": null,
+    "head": "572df4457b3a57a201e1c12a755d57f56762790d",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p3s-product-20261006",
+    "branch": "refs/heads/codex/claim60-p5s-scope-20261006",
+    "head": "c6e61d03c5aaa1a05cfbee54c08b6a8b78e126f5",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p3s-scope-r1-20261005",
+    "branch": "refs/heads/codex/claim60-p3s-scope-r1-20261005",
+    "head": "766bc310939116c5c67f9823a7702fc5dc630de0",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p4-r1-20261005",
+    "branch": "refs/heads/codex/claim60-p4-r1-handoff-20261005",
+    "head": "cbf5943cdc99d758373b4337aaefc09737d3b0a7",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p5s-fresh-20261006",
+    "branch": null,
+    "head": "ffb908989ebaf7e334b3fe93c4b85da56fcf5b3a",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p5s-product-20261006",
+    "branch": "refs/heads/codex/server-dataset-pack-retry-handoff-20261010",
+    "head": "d9ae31cb949d5bba5d795faa39bfdc6a035f4781",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-successor-scope-20261005",
+    "branch": "refs/heads/codex/claim60-successor-scope-20261005",
+    "head": "fcff51cefd3f9a72d7fefbc380c13d90df978117",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "claim60-p4-r1-fresh-20261005",
+    "workspace_relative_path": "worktrees\\claim60-p4-r1-fresh-20261005",
+    "branch": null,
+    "head": "1644ae6d10f8029f1cafc093e50205f0ab62a3d8",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "cpu-f-leaf-free-first-fresh-20261006",
+    "workspace_relative_path": "worktrees\\cpu-f-leaf-free-first-fresh-20261006",
+    "branch": "refs/heads/codex/cpu-f-leaf-free-preparation-2026-10-06",
+    "head": "5e6aa9547aaa436f4da3c08410c34f0fc233ad4c",
+    "dirty_entries": 0,
+    "action": "preserved"
+  },
+  {
+    "repository": "cpu-f0-first-fresh-20261005",
+    "workspace_relative_path": "worktrees\\cpu-f0-first-fresh-20261005",
+    "branch": "refs/heads/codex/cpu-f0-public-validator-2026-10-05",
+    "head": "28c1c5203ae899ef566a438d42c152652b3dd769",
+    "dirty_entries": 0,
+    "action": "preserved"
+  }
+]

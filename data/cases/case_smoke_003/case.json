@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_003",
+  "comments": [
+    {
+      "account_id_hash": "sha256:c66270e940aa71ebcc56970db9f6bba43b8050d8d7d7f05de5f4b9f44b13c44b",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-04T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:2abc24e3d722a9c18080ceea687d3207734a173145a0182036c5c5614514d9ce",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-04T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·黑眼圈与眼袋弱化】帖子宣称：一次护理后黑眼圈和眼袋几乎完全消失。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "5409f19dca18fc7eb8da919f67b8e1a8426711561f8748ea998da3d6830e6ba5"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "cd92ed2d2d06a75d230f3a9e1cce2a31374f4793137712939ac879d9b1883855"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

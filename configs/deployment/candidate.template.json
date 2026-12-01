@@ -1,0 +1,8 @@
+{
+  "schema_version": "qwen9b_epoch1_product_candidate_v1",
+  "runtime_root": "${CANDIDATE_RUNTIME_ROOT}",
+  "prompt_version": "epoch1-r2",
+  "max_new_tokens": 512,
+  "max_attempts": 1,
+  "deployment_status": "candidate_not_default"
+}

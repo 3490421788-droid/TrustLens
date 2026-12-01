@@ -1,0 +1,58 @@
+{
+  "schema_version": "claim_type_state_dict_diagnostic_activation_proposal_v1",
+  "task_id": "B-TRAIN-60-STATE-DICT-DIAGNOSTIC",
+  "status": "PENDING_INDEPENDENT_DIAGNOSTIC_ACTIVATION_REVIEW",
+  "purpose": "cpu_only_state_dict_structure_diagnostic",
+  "diagnostic_product_sha": "3db305757d43b804f6ba63f59f663227bb2b5760",
+  "diagnostic_review_sha": "643d9c3039f5a1819e134ca900cbd583d471af98",
+  "diagnostic_request": {
+    "proposal_path": "configs/experiments/claim_type_state_dict_cpu_diagnostic.proposal.json",
+    "proposal_sha256": "0a22d417be3ed6b24c6e77a9ab4109a8e6aa32a9d1a8027d99c96f7c9f0b6b0b",
+    "tool_path": "scripts/diagnose_claim_type_model_state.py",
+    "tool_sha256": "02eec121d484f75c6b52fc7cbb60e13ab957cbf06ae28daa11e1f5d2b09ceae1",
+    "activation_freeze_module_path": "scripts/claim_type_state_dict_diagnostic_activation.py",
+    "activation_freeze_module_sha256": "34317b295635be1bdb6ae8e9742861ad3d942ecdf38f18f364054772eed0feae",
+    "model_lock_sha256": "22054c7b26b51cf5132243dfbcee162b77c165c7504aa223bc80239b103d8c9c",
+    "model_member_count": 10
+  },
+  "runtime": {
+    "device": "cpu",
+    "max_attempts": 1,
+    "sample_access_allowed": false,
+    "tokenizer_initialization_allowed": false,
+    "cuda_initialization_allowed": false,
+    "optimizer_creation_allowed": false,
+    "forward_allowed": false,
+    "backward_allowed": false,
+    "metrics_allowed": false,
+    "checkpoint_write_allowed": false
+  },
+  "requested_activation": {
+    "schema_version": "claim_type_state_dict_diagnostic_activation_v1",
+    "proposal_sha256": "0a22d417be3ed6b24c6e77a9ab4109a8e6aa32a9d1a8027d99c96f7c9f0b6b0b",
+    "tool_sha256": "02eec121d484f75c6b52fc7cbb60e13ab957cbf06ae28daa11e1f5d2b09ceae1",
+    "model_lock_sha256": "22054c7b26b51cf5132243dfbcee162b77c165c7504aa223bc80239b103d8c9c",
+    "device": "cpu",
+    "max_attempts": 1,
+    "execution_authorized": true
+  },
+  "production_state": {
+    "activation_file_exists": false,
+    "frozen_activation_sha256": null,
+    "execution_authorized": false,
+    "attempt_consumed": false
+  },
+  "guardrails": {
+    "real_model_access_performed": false,
+    "sample_accessed": false,
+    "tokenizer_initialized": false,
+    "cuda_initialized": false,
+    "optimizer_created": false,
+    "forward_executed": false,
+    "backward_executed": false,
+    "metrics_calculated": false,
+    "checkpoint_written": false,
+    "second_smoke_executed": false,
+    "training_started": false
+  }
+}

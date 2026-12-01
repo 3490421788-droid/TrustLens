@@ -1,0 +1,77 @@
+{
+  "schema_version": "claim_training_model_candidate_lock_v1",
+  "status": "CANDIDATE_ASSETS_VERIFIED_LICENSE_APPROVED_RESTRICTED",
+  "checked_at": "2026-09-15",
+  "model_root": "$TRUSTLENS_MODEL_ROOT/macbert-base-a986e004",
+  "name": "hfl/chinese-macbert-base",
+  "role": "claim_type_multi_label_training_smoke",
+  "model_repository": "https://huggingface.co/hfl/chinese-macbert-base",
+  "model_revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+  "model_card_license_declaration": "apache-2.0",
+  "code_repository": "https://github.com/ymcui/MacBERT",
+  "code_commit": "9a72882bf097fb2edd2ea5adeb4e0330b374ac2c",
+  "code_license": "Apache-2.0",
+  "training_data_notice": "Upstream states that it cannot release the pretraining corpus because it lacks redistribution rights. No upstream corpus is included; provenance and terms of that corpus are not independently verifiable from the repository.",
+  "competition_use_status": "APPROVED_RESTRICTED_SUPERVISED_CLAIM_TYPE_TRAINING_SMOKE",
+  "license_review_sha": "f339bf4c1de931a64829eb8fd83bb4aeda652850",
+  "redistribution_status": "DO_NOT_REDISTRIBUTE_PENDING_FINAL_PACKAGE_REVIEW",
+  "required_loader": "BertTokenizer/BertModel compatible loader; downstream multi-label head is project code",
+  "excluded_assets": ["flax_model.msgpack", "tf_model.h5"],
+  "source_evidence": [
+    {
+      "path": "evidence/MacBERT-LICENSE",
+      "source_url": "https://raw.githubusercontent.com/ymcui/MacBERT/9a72882bf097fb2edd2ea5adeb4e0330b374ac2c/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "evidence/MacBERT-README_EN.md",
+      "source_url": "https://raw.githubusercontent.com/ymcui/MacBERT/9a72882bf097fb2edd2ea5adeb4e0330b374ac2c/README_EN.md",
+      "bytes": 15975,
+      "sha256": "ea8c242d7cbeda44f1b7d51f4ae1025243ebd4e011f5f7970a3a12217c0ceacb"
+    },
+    {
+      "path": "README.md",
+      "source_url": "https://huggingface.co/hfl/chinese-macbert-base/resolve/a986e004d2a7f2a1c2f5a3edef4e20604a974ed1/README.md",
+      "bytes": 3842,
+      "sha256": "1516e1e24fff28dfeaed65f714bc676e4739d4c70e6c9f356fbf41d2712251e5"
+    }
+  ],
+  "files": [
+    {
+      "path": "pytorch_model.bin",
+      "bytes": 411582858,
+      "sha256": "db0506d985574b80c33eec1cf13bd4c130585568753175871095ca13dbad9e23"
+    },
+    {
+      "path": "added_tokens.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "config.json",
+      "bytes": 659,
+      "sha256": "648c8a2b51c12551f94bae19a66c21a59c9bd8aa0ebb99f2a0af7236cdb99daa"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 268961,
+      "sha256": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 19,
+      "sha256": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874"
+    },
+    {
+      "path": "vocab.txt",
+      "bytes": 109540,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "trustlens.binary_archive_transfer.v1",
+  "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip",
+  "bytes": 498130737,
+  "sha256": "14e1cbfcb8be3e011e3238f5c2f81bb12a57aada16450ad4f2700e2de5c79bf7",
+  "parts": [
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip.chunk96m.part001",
+      "bytes": 100663296,
+      "sha256": "ed2c7462dc71d690b48f67be3c86ec2bb19e803e45f6afcaeeb7b9a329189ea8",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip.chunk96m.part002",
+      "bytes": 100663296,
+      "sha256": "4aadbd436a5a5d67909c0c94f9475dfc6892f9d6f5a9c118414acfab364df45a",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip.chunk96m.part003",
+      "bytes": 100663296,
+      "sha256": "e06cdf4c72e2d06f1ce826805da0551cdff9f5c3534bed40fd171b7be1f97673",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip.chunk96m.part004",
+      "bytes": 100663296,
+      "sha256": "80b202382f2172a5c4428273f1b7adbf071ed5ee1f68b149a81773aa26b045f3",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-unsplit.zip.chunk96m.part005",
+      "bytes": 95477553,
+      "sha256": "2d7c13d1879788f86eccdd14d5bfac8030cc1f704abdf120f31c25fbac4b123b",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    }
+  ],
+  "delivery_status": "SUPERSEDED_TRANSPORT_HISTORY_NOT_CURRENT_DELIVERY",
+  "drive_folder_id": "[redacted]",
+  "active_delivery_manifest": "whole_archive_transfer_manifest_20261011.json"
+}

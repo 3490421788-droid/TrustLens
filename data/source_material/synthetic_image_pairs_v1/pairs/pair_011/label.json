@@ -1,0 +1,1 @@
+{"pair_id":"pair_011","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"fabricated_expert_endorsement","changed_regions":["added_clinician","endorsement_badge"],"mask_available":false,"risk_level":"high","target_text":["EXPERT RECOMMENDED"]}

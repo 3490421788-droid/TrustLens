@@ -1,0 +1,63 @@
+schema_version: "1.0"
+run_id: "YYYYMMDD-HHMM-member-task-model"
+task_id: "B-EXP-00"
+owner: "member_b"
+purpose: "smoke"
+
+code:
+  git_remote: "private_repository"
+  git_commit: "REQUIRED_40_CHAR_SHA"
+  dirty_worktree: false
+
+runtime:
+  profile: "server_standard"
+  hostname_alias: "trustlens-server"
+  os: "linux"
+  python: "3.11.x"
+  conda_environment: "trustlens-b-py311"
+  cuda: "MEASURED_VALUE"
+  gpu_name: "MEASURED_VALUE"
+  gpu_memory_mb: 0
+  driver: "MEASURED_VALUE"
+
+data:
+  data_version: "dataset_v1"
+  manifest_path_alias: "datasets/dataset_v1/dataset_manifest.jsonl"
+  manifest_sha256: "REQUIRED_SHA256"
+  split: "train"
+  group_split_version: "group_split_v1"
+  sample_count: 0
+
+model:
+  name: "MODEL_NAME"
+  revision_or_commit: "LOCKED_REVISION"
+  source_url: "OFFICIAL_URL"
+  downloaded_sha256: "REQUIRED_SHA256"
+  code_license_snapshot: "REQUIRED"
+  weight_license_snapshot: "REQUIRED"
+  base_model_license: "REQUIRED"
+  redistribution_allowed: false
+
+training:
+  enabled: false
+  seed: 20260804
+  precision: "bf16_or_4bit"
+  epochs: 0
+  batch_size: 0
+  gradient_accumulation: 1
+  learning_rate: null
+  checkpoint_interval: null
+
+resources:
+  gpu_index: 0
+  timeout_seconds: 0
+  max_gpu_memory_mb: 0
+  gpu_lock: "locks/gpu0.lock"
+
+acceptance:
+  no_oom_runs: 20
+  structured_output_success_rate: 1.0
+  p95_latency_seconds_max: 20
+  primary_metric: "SET_BEFORE_RUN"
+  primary_metric_min_delta: 0.0
+  robustness_max_drop: null

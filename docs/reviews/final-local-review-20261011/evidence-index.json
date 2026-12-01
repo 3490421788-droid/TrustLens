@@ -1,0 +1,374 @@
+[
+  {
+    "workspace_relative_path": "temp/final-review-20261011/audit_data.py",
+    "bytes": 1941,
+    "sha256": "19fb274f0b0f4d302eefa2b60a7a1efa187207368c8e638b88822ec373a68a1f",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/audit_data_first_failed.py",
+    "bytes": 1913,
+    "sha256": "d2ede9fea8a8e3aa955e6564ef8ea7944f16ed287390c69b3f20b86779165a6e",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/audit_images.py",
+    "bytes": 1083,
+    "sha256": "027431b31e17ce439cb7ac81cf03572fe1448a2080746b3c8ae4b601cc007acc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/baseline-pytest.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/claim60-dependency-closure.json",
+    "bytes": 822,
+    "sha256": "a34d2d81264241aa8556c8fc656f831ad5771476d6b5b62ccd19ca6ef67f3789",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-archive-audit-r1.log",
+    "bytes": 2324,
+    "sha256": "2b57d3ae2e5a42a2b7d1807b75b6e6370f27cb57ce5b68473c242068eb94e0fd",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-archive-audit.json",
+    "bytes": 3033,
+    "sha256": "62fd2c9d82f7ac1a9a6676c4931e305bfe82c9a87eb0fd69085460ec8f44c6c1",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-archive-audit.log",
+    "bytes": 3669,
+    "sha256": "da379009f015f68e9bf487868ccb9bf1e4e613c3752623a25a10d67e1cadcbbd",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-validation-r1.json",
+    "bytes": 152787,
+    "sha256": "785047b62ea471ce48f4210cc101e287e4c9941e230f9c31d8809db86c6c85f8",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-validation-r1.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/data-validation.log",
+    "bytes": 389,
+    "sha256": "178226ad7fa6d7fe82de0a45ca37e0455d9304992a1a075649b93c608d2812c5",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-mypy.log",
+    "bytes": 2010,
+    "sha256": "74fab83f0558101fff74959cf3a61bd3aadff97b8180288252f1edad68ac0721",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-pytest.log",
+    "bytes": 1503,
+    "sha256": "7c4c7bb913fff9c9974f97037ca541ba2d5547587ef87d63d5a8ad2dff0f3206",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-repository-audit-before-push.json",
+    "bytes": 1401,
+    "sha256": "d6e50b1864a48dc1383811640cb9eb2d2f702121c7adb5bd61d10802e3297e72",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-ruff-frozen-exception.log",
+    "bytes": 20,
+    "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-ruff-r1.log",
+    "bytes": 439,
+    "sha256": "d6b6d21782f3874b4b69c8e6016033cf437a9c56c773c90f3229a491a636a0c9",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-ruff.log",
+    "bytes": 887,
+    "sha256": "a79e60955896101c6142936f691bd5444455fe55603069ab2d3288bbc484cb8c",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-stack-startup.log",
+    "bytes": 604,
+    "sha256": "351c292419fb90edaf5d4c47a8c79cdd56f2a8297cd17eff9867502c0206995f",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-web-build.log",
+    "bytes": 388,
+    "sha256": "92282c95a687ddbfe1a263da9b3ba564aff6d9dd6d80878bb98388f8d602b333",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-web-install.log",
+    "bytes": 55,
+    "sha256": "0e46ce208c41286d9db2aa8893af4fc3a396a307fad66c6ef45ddd2192b74313",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-web-lint.log",
+    "bytes": 12,
+    "sha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/final-web-test.log",
+    "bytes": 270,
+    "sha256": "2d9f1be99a0ca6cf43b2a9553c06df644b90297c7733e694422b030ec59b441b",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/frontend-baseline-build.log",
+    "bytes": 388,
+    "sha256": "e81f06c572b51e50979c82b2d64f2f27c6a9bccb8c905a59e23cb754fabe14cc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/frontend-baseline-lint.log",
+    "bytes": 12,
+    "sha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/frontend-baseline-test.log",
+    "bytes": 257,
+    "sha256": "d30bc375fb9c11705ecc4b8cddf30a0e54e6b2db5c881a6d63609da845d746df",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/frontend-install.log",
+    "bytes": 1313,
+    "sha256": "3b796b0ae6cad0c831a501b869658efc67988058d6ede6c2d9daf827089f0df9",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/image-audit.json",
+    "bytes": 359,
+    "sha256": "7f1d977ed8e0a9eec7cfe083cf1e70a892b1fe285824e0e47a95dad1febac1b6",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/image-audit.log",
+    "bytes": 295,
+    "sha256": "4444e74cbf0ca53aee0362ba2729d05645e154c80dcfe25c00e0ac49c1606e24",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/inventory.py",
+    "bytes": 2063,
+    "sha256": "e7d170f0495894488cffc5cabc25d74c088ec6edd6141a676db20a521eac355d",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/inventory_after.py",
+    "bytes": 2313,
+    "sha256": "64465ded155873a059d63b3a9f5fa594545abd97818be5231c927e394eaa19ec",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/main-api-elevated.log",
+    "bytes": 100,
+    "sha256": "120b8187d42b4d8b7381c33ec8444469c5ccc84d1d8a05f0b61dbce8111a0b4f",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/main-api.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/main-full.log",
+    "bytes": 2563,
+    "sha256": "8c5856b6a0b743f187b05169f7607f10b4e5c503ffeee74f84e40539184f4f07",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/owned-servers.json",
+    "bytes": 41,
+    "sha256": "f9bb150f237fe7eeb6dc4f2f260673589558a70bc24114d685de5e9e85663038",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/pip-check.log",
+    "bytes": 31,
+    "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/playwright-help.log",
+    "bytes": 8647,
+    "sha256": "b296937740cdad600ff737430c69a5a596d4e683c5b5e069b9be9a0e53454511",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/probe-static-before.log",
+    "bytes": 499,
+    "sha256": "c20eff430942c62bb5fcd3afc6f9a874162708d9aa3e4384e32449ec882d2561",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/probe_static.py",
+    "bytes": 1102,
+    "sha256": "70474462532d29dc096e6dece9bc3dad465683d95c0871e379af65626efba2b4",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/reader-batch.log",
+    "bytes": 111,
+    "sha256": "6ac0b56f655d7df95626fd43bdf6492640335f415e94a596ebaaef25e842a445",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/repository-audit.json",
+    "bytes": 1415,
+    "sha256": "d4f3b141d25e169f3d05fa4bc0e0802936ad70f0c260e4ab297558c046c560b3",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ruff-merged.log",
+    "bytes": 6809,
+    "sha256": "ff26f3d4cf4762eaeab31b567f2a5708b1d143f1e5a87f1ccbcf3921c3f7a8ec",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/security-boundaries-r1.log",
+    "bytes": 100,
+    "sha256": "acfd5e18300f2a2255fef5161f98cc0721c2816bcabaa6c3feaa1cd076452989",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/security-boundaries.log",
+    "bytes": 100,
+    "sha256": "a4ec62cf50a7456fe4ee5f8601443d6f14bac61c1f2c7e91e48c58c97ae34d1d",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/security.log",
+    "bytes": 101,
+    "sha256": "b7ae8468809c0e9e9701601696f2d932aad1c90b4641bf8b189c58d84e698f53",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/server_dataset_tools.review.py",
+    "bytes": 20142,
+    "sha256": "c68062ff3e83436da2b605cb633a32213cce6a6d9003539b6b01114d98134ccd",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/stack-preflight.log",
+    "bytes": 2912,
+    "sha256": "842d99566b8336149669b6f0f8962fcf2fc5224ea0fa5e23c8f6237d5c3deef5",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/training-full.log",
+    "bytes": 183936,
+    "sha256": "7232c3aeaebf2ea728973a67df9c4b7f3bacac268144329cbb52b129c16dd9ca",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/training-narrow-r1.log",
+    "bytes": 24415,
+    "sha256": "6a0330f73296cc0e81ea32d229d6dbcb5c5830a071ea5ee27023a3c3d7a824c9",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/training-narrow-r2.log",
+    "bytes": 184,
+    "sha256": "c0fbd781bd51c08a812fc9aa51f6d15e21a78c79e75107e3c490773fa9e334d9",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/training-narrow.log",
+    "bytes": 20444,
+    "sha256": "ef32a9daaae22155fb17d2f5294ccb184672223cbaae88a341abc0ccb39a2a72",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-api-server.stderr",
+    "bytes": 204,
+    "sha256": "cbd9a1655d64b468589e93b72d469c2598291f3648d49bb81f1fc1a55e6a5f41",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-api.log",
+    "bytes": 101,
+    "sha256": "16ecf4bd6fbd0a1c907fcd7e51a2d1d6177fa40c39eda83bbbb430b8aeceb885",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-build.log",
+    "bytes": 388,
+    "sha256": "1f8d6f5e73702fb16f42d4f5e9fa41747e0f7bd692d988c12de0e46a0a9626b6",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-install.log",
+    "bytes": 1313,
+    "sha256": "564446b44a435ca3bbb73f1a6579c4d53de666723c1ecf2e78cec0e5758feb9f",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-lint.log",
+    "bytes": 12,
+    "sha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-r1-build.log",
+    "bytes": 388,
+    "sha256": "5700228b09a68e5051c0162a96778e573cd0465bb33be4267dceef1d6c8636c3",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-r1-lint.log",
+    "bytes": 12,
+    "sha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-r1-test.log",
+    "bytes": 10077,
+    "sha256": "47b989728caf02b7d6d213c51b8bb28ee47cd32ecfe83a3aeb91081808ad4c48",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-r2-test.log",
+    "bytes": 256,
+    "sha256": "9b5054975ed2b59b61ba464674111418ae3d6b8d6183e93ffe16952a5eb77c30",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-test.log",
+    "bytes": 256,
+    "sha256": "e8fedba9d02c31779252565091b74a0493901b03b46255814beda29e5395e798",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/ui-web-server.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "local current review evidence; not uploaded by this task"
+  },
+  {
+    "workspace_relative_path": "temp/final-review-20261011/write_reports.py",
+    "bytes": 5695,
+    "sha256": "6e266a7489ac0cd35551376a5ca9742f1a848310f75516cfedb3e1cc79a17165",
+    "scope": "local current review evidence; not uploaded by this task"
+  }
+]

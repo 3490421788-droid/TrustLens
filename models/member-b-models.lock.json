@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-08-04",
+  "model_root": "$TRUSTLENS_MODEL_ROOT",
+  "notes": [
+    "Third-party weights are stored outside Git and must not be redistributed unless the recorded license permits it.",
+    "A locked hash proves file identity; it does not by itself approve a model for delivery.",
+    "Paths below are relative to TRUSTLENS_MODEL_ROOT."
+  ],
+  "models": [
+    {
+      "name": "MediaPipe Face Landmarker",
+      "role": "before_after_face_alignment",
+      "code_version": "mediapipe==0.10.35",
+      "code_license": "Apache-2.0",
+      "weight_license": "not_separately_declared",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+      "source_snapshot": "latest downloaded 2026-08-04",
+      "files": [
+        {
+          "path": "mediapipe-face-landmarker/face_landmarker.task",
+          "bytes": 3758596,
+          "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+        }
+      ],
+      "verification": "1 face, 478 landmarks, 1 facial transformation matrix on synthetic pair fixture"
+    },
+    {
+      "name": "IML-ViT",
+      "role": "image_manipulation_localization",
+      "code_repository": "https://github.com/SunnyHaze/IML-ViT",
+      "code_commit": "07dd2be0f4ea27a5c97c9fa5ffbe236733833eac",
+      "code_license": "MIT",
+      "weight_license": "not_separately_declared",
+      "weight_source_url": "https://drive.google.com/file/d/1Rs9gsg6vZmzKOcwx4udB3-A0FwjfFenb/view",
+      "files": [
+        {
+          "path": "iml-vit/iml-vit_checkpoint_casiav2_20231014.pth",
+          "bytes": 367194098,
+          "sha256": "9da3d79187fc21841e2b4aa235364187aacb6de6ead6dfd9be2f77ffc278d52d"
+        }
+      ],
+      "local_runtime": {
+        "python": "3.8.20",
+        "torch": "1.13.1+cu117",
+        "torchvision": "0.14.1+cu117",
+        "note": "Windows-compatible substitute for the upstream PyTorch 1.11/CUDA 11.7 environment"
+      },
+      "verification": "strict state_dict load with 0 missing/unexpected keys; CUDA 1024x1024 mask forward passed; peak allocated VRAM 2.697 GiB"
+    },
+    {
+      "name": "CO-SPY",
+      "role": "aigc_image_detection",
+      "code_repository": "https://github.com/Megum1/CO-SPY",
+      "code_commit": "310d048387edaf11f236ed1c7180d0e1e823250f",
+      "code_license": "MIT",
+      "weight_repository": "https://huggingface.co/ruojiruoli/Co-Spy-Pretrained-Weights",
+      "weight_revision": "890ab2ee8dcf0254ff6ef34bcdc2f4906344007f",
+      "weight_license": "MIT",
+      "base_model": {
+        "name": "openai/clip-vit-large-patch14",
+        "repository": "https://huggingface.co/openai/clip-vit-large-patch14",
+        "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+        "weight_license": "not_declared_in_model_card"
+      },
+      "training_data_notice": "Original licenses for CNNDet/ProGAN and DRCT-2M/Stable Diffusion data must still be reviewed.",
+      "files": [
+        {
+          "path": "co-spy/weights/progan/artifact_weights.pth",
+          "bytes": 5840274,
+          "sha256": "76b4c13d37ee6a03d43986a3b9c76775e4cf5543c2b104bbde58ba7553929c26"
+        },
+        {
+          "path": "co-spy/weights/progan/semantic_weights.pth",
+          "bytes": 4522,
+          "sha256": "d4076d7e0522bfb4c5921ea85b63ba22b2d4d96a3d6d0d676fc247d502a30b7a"
+        },
+        {
+          "path": "co-spy/weights/progan/fusion_weights.pth",
+          "bytes": 1450,
+          "sha256": "791ce1beecb95899c856056a55526f0e1054db8ddaebb3983af5ff43ea8cdb83"
+        },
+        {
+          "path": "co-spy/weights/sd-v1_4/artifact_weights.pth",
+          "bytes": 340566472,
+          "sha256": "3ec2b5aaf1d4d649e2413e43b68b389b2fda9840dc79f0c9aa0f4cea40e14f76"
+        },
+        {
+          "path": "co-spy/weights/sd-v1_4/semantic_weights.pth",
+          "bytes": 6186,
+          "sha256": "f391482e6b8bc28dea1f475e593c11da2761b798fd335871ba137641888d2dd4"
+        },
+        {
+          "path": "co-spy/weights/sd-v1_4/fusion_weights.pth",
+          "bytes": 1578,
+          "sha256": "7af0160e79d35f8984dab41209aca10897e713f13f3b392a4d9bdce30a7cf6fb"
+        },
+        {
+          "path": "co-spy/base-models/openai-clip-vit-large-patch14/model.safetensors",
+          "bytes": 1710540580,
+          "sha256": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb"
+        },
+        {
+          "path": "co-spy/base-models/openai-clip-vit-large-patch14/config.json",
+          "bytes": 4519,
+          "sha256": "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a"
+        },
+        {
+          "path": "co-spy/base-models/openai-clip-vit-large-patch14/preprocessor_config.json",
+          "bytes": 316,
+          "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd"
+        }
+      ],
+      "local_runtime": {
+        "python": "3.11.15",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.46.3",
+        "diffusers": "0.32.2",
+        "open_clip_torch": "2.31.0",
+        "note": "Windows smoke environment cloned from TrustLens B and adjusted to the upstream Transformers API."
+      },
+      "verification": "All checkpoint files deserialized; ProGAN artifact strict load passed; complete local-only ProGAN semantic + artifact + fusion inference passed at 0.2384 seconds and 1.629 GiB peak allocated VRAM."
+    },
+    {
+      "name": "AIDE",
+      "role": "aigc_image_detection",
+      "code_repository": "https://github.com/shilinyan99/AIDE",
+      "code_commit": "6725b710d5c437ab2f59792908ce0377dfc907de",
+      "code_license": "MIT",
+      "weight_license": "not_separately_declared",
+      "dataset_notice": "The upstream Chameleon dataset is academic-only and prohibits commercial use; it is not included.",
+      "weight_source_url": "https://drive.google.com/file/d/1mlLl9Ucjd4wTXWM-j0Zzu3ihvqL8uxzX/view",
+      "openclip_load_policy": "convnext_xxlarge architecture only with pretrained=None; full strict AIDE checkpoint restore; subprocess forced offline",
+      "files": [
+        {
+          "path": "aide/progan_train.pth",
+          "bytes": 3592077976,
+          "sha256": "ce3a9d66c124e4c24846a6e513d4c66a7e34a16c46bd46a8041f809c2a4a756e"
+        }
+      ],
+      "local_runtime": {
+        "python": "3.10.19",
+        "torch": "2.0.1+cu118",
+        "torchvision": "0.15.2+cu118",
+        "timm": "0.9.6",
+        "open_clip_torch": "2.24.0",
+        "note": "Dedicated Windows inference environment matching the upstream PyTorch 2.0.1/CUDA 11.8 requirement."
+      },
+      "verification": "Strict state_dict load with 0 missing/unexpected keys; CUDA single-image forward passed in 0.3268 seconds with 3.547 GiB peak allocated VRAM; raw softmax output is not treated as a calibrated risk score."
+    },
+    {
+      "name": "BGE-M3",
+      "role": "retrieval_and_comment_embeddings",
+      "model_repository": "https://huggingface.co/BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "model_license": "MIT",
+      "files": [
+        {
+          "path": "bge-m3/pytorch_model.bin",
+          "bytes": 2271145830,
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+        }
+      ],
+      "verification": "CUDA embedding smoke passed; normalized similarity 0.8638 for two semantically matching Chinese claims."
+    },
+    {
+      "name": "bge-reranker-v2-m3",
+      "role": "retrieval_reranking",
+      "model_repository": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+      "model_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "model_license": "Apache-2.0",
+      "files": [
+        {
+          "path": "bge-reranker-v2-m3/model.safetensors",
+          "bytes": 2271071852,
+          "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+        }
+      ],
+      "verification": "CUDA reranking smoke passed; relevant Chinese evidence scored 0.7978 versus 0.0049 for irrelevant text."
+    }
+  ]
+}

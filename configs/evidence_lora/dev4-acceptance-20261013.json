@@ -1,0 +1,76 @@
+{
+  "schema": "evidence_lora_fixed_dev4_acceptance_v1",
+  "base_commit": "18699145ee525f6d6324da31c2dbdc44b4514bd5",
+  "prepared": "prepared/approved83-dev4-schema-r2-20261013",
+  "adapter": "runs/approved83-dev4-epoch1-20261013-r1/adapter",
+  "output_name": "approved83-dev4-prompt-control-20261013-r1",
+  "prompt_versions": [
+    "epoch1-r2",
+    "bounded-r3"
+  ],
+  "decoding_contract": "configs/evidence_lora/epoch1-greedy512.json",
+  "dev_ids": [
+    "expansion_b1_C1",
+    "expansion_b1_C2",
+    "expansion_b1_D1",
+    "expansion_b1_D2"
+  ],
+  "max_new_tokens": 512,
+  "max_generations": 16,
+  "seed": 20261011,
+  "required_files": [
+    {
+      "path": "prepared/approved83-dev4-schema-r2-20261013/prepared.json",
+      "bytes": 10252,
+      "sha256": "e6105bddc22c9729ee2ac295effa297656a4a98cf387db6311b6fafc47e94270"
+    },
+    {
+      "path": "prepared/approved83-dev4-schema-r2-20261013/reviews.jsonl",
+      "bytes": 226755,
+      "sha256": "27eb57f406c7134f47155a9081b0db244d4b27a8736bc9d75dfadbbc365adc81"
+    },
+    {
+      "path": "runs/approved83-dev4-epoch1-20261013-r1/adapter/receipt.json",
+      "bytes": 508,
+      "sha256": "28bca88d83674121260a44c3f9c2d3571cac3e06e37a0d27563f19e7d74cd12d"
+    },
+    {
+      "path": "runs/approved83-dev4-epoch1-20261013-r1/adapter/adapter_config.json",
+      "bytes": 1251,
+      "sha256": "a6003433eb690087c489c52b9761cf7010c25dc9b942edcc41d228fe3faca390"
+    },
+    {
+      "path": "model/config.json",
+      "bytes": 3126,
+      "sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+    },
+    {
+      "path": "model/tokenizer_config.json",
+      "bytes": 16710,
+      "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    {
+      "path": "model/chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "runs/approved83-dev4-epoch1-20261013-r1/adapter/adapter_model.safetensors",
+      "bytes": 86630872,
+      "sha256": "b75b70e9ec199c00e7a791e12c7a202e21ffaa4598386d1aa1037f40496fc8fd"
+    }
+  ],
+  "scope": "development regression; no independent generalization",
+  "training": false,
+  "resume": false,
+  "automatic_retry": false,
+  "provenance": "Actual GenerationConfig.from_pretrained config.json fallback plus pinned Transformers 5.14.1 global defaults and original five explicit overrides; policy before input-dependent preparation only; full historical runtime settings were not logged.",
+  "decoding_contract_sha256": "3ddee56d1d86e345fc90d5beb4f35975d7ee856b5ce5876877ce1288a8a63022",
+  "decoding_provenance_status": "RECONSTRUCTED_METADATA_AND_PINNED_DEFAULTS_NOT_ORIGINAL_RUNTIME_CONFIG",
+  "epoch1_prompt_token_sha256": [
+    "8c0fbb4fe15594d881a72b968f474fe036ee8386d5dacd979b0f13772c106e47",
+    "063337051d0d6a33a20438cfb20b281cf5bcfaf1b4fd7ca7e276e3f3bf80be60",
+    "2c09c8a5bf51b67f0f89097c79f3facfa5c1d607daa8c5795d6c8ffb2bc2ad40",
+    "d2f9f4e39b1dfd92982331786e018682cf43c4301489f434e01a334861e711d8"
+  ]
+}

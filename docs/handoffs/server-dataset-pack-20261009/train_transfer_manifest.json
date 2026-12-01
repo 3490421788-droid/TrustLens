@@ -1,0 +1,120 @@
+{
+  "schema_version": "trustlens.binary_archive_transfer.v1",
+  "file_name": "trustlens-server-dataset-20261009-v3-train.zip",
+  "bytes": 1180490873,
+  "sha256": "71aaf3ed7ad283ccb427606e6301fc61aaebcb74fc926dade87e503862461b2b",
+  "parts": [
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part001",
+      "bytes": 100663296,
+      "sha256": "df98d91f3f93aa8d51f3e6ddfd4b92a0a7c366ca220ba56e967fbb226ea2b6d6",
+      "file_id": "[redacted]",
+      "url": "",
+      "upload_status": "RECOVERED_EXISTING_METADATA_VERIFIED",
+      "provider_sha256": null,
+      "original_upload_completion_stream": "NOT_CAPTURED"
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part002",
+      "bytes": 100663296,
+      "sha256": "2daeb83aefbc8e3b6a279bf35e37fa8ff4fe21133bddb6e3e955abc027132fa0",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part003",
+      "bytes": 100663296,
+      "sha256": "056e1f0592855d0f00a65a93d4fc7817c1f8031683914f1f7ba999db15f4bce7",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part004",
+      "bytes": 100663296,
+      "sha256": "231cf29e6ff9cc97d83901230192474d4152fc2dc6aa8a91de17f64adac4d748",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part005",
+      "bytes": 100663296,
+      "sha256": "e0afa18fabedcbcf69499c9208759bb033914bc59773cab4ea6b9ed3046fa506",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part006",
+      "bytes": 100663296,
+      "sha256": "cdf57aece1cb3f64cf0ff334d7caa1d13ccc124a8c0773c8b365f42473325ecf",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part007",
+      "bytes": 100663296,
+      "sha256": "4497f8884a542850c772eaf03feaaba87aba77e383887833713de19ea159f25a",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part008",
+      "bytes": 100663296,
+      "sha256": "2fb9cad590d2733399f67150b63e7a31b96cd0c560d6475c0f8e496214dda45e",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part009",
+      "bytes": 100663296,
+      "sha256": "2b571bc19254fd0f1fd0ffc2f91e4b77ca1812c1a63a1264b1eb7cb07200aa7a",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part010",
+      "bytes": 100663296,
+      "sha256": "f3df5a74e841ba7a7df5ab75ecf7b0670c2c8ac888e05c4c71132c1b70d196f1",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part011",
+      "bytes": 100663296,
+      "sha256": "e14ae12b92ef5c3c22fdffde86d613971fec70dfe12e823dca74fa1ed16b6893",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    },
+    {
+      "file_name": "trustlens-server-dataset-20261009-v3-train.zip.chunk96m.part012",
+      "bytes": 73194617,
+      "sha256": "d133292ef34435c219005bea3c62e8db57f35513b5bada74f80e5bd11d7f2163",
+      "file_id": null,
+      "url": null,
+      "upload_status": "PENDING_NOT_VERIFIED",
+      "provider_sha256": null
+    }
+  ],
+  "delivery_status": "SUPERSEDED_TRANSPORT_HISTORY_NOT_CURRENT_DELIVERY",
+  "drive_folder_id": "[redacted]",
+  "active_delivery_manifest": "whole_archive_transfer_manifest_20261011.json"
+}

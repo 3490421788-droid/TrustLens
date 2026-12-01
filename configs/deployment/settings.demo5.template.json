@@ -1,0 +1,19 @@
+{
+  "runtime_profile": "local_fallback",
+  "database_url": "sqlite+aiosqlite:///${SESSION_ROOT}/demo5/trustlens.db",
+  "data_root": "${SESSION_ROOT}/demo5/cases",
+  "artifact_root": "${SESSION_ROOT}/demo5",
+  "ocr_python": "${DEPLOY_ROOT}/env-ocr/bin/python",
+  "ocr_detection_model_dir": "${DEPLOY_ROOT}/models/ocr/PP-OCRv6_medium_det",
+  "ocr_recognition_model_dir": "${DEPLOY_ROOT}/models/ocr/PP-OCRv6_medium_rec",
+  "xmodal_enabled": true,
+  "xmodal_python": "${CANDIDATE_RUNTIME_ROOT}/env/bin/python",
+  "xmodal_siglip_model": "${DEPLOY_ROOT}/models/siglip2-so400m-patch14-384",
+  "xmodal_candidate_manifest": "${CONFIG_ROOT}/candidate.json",
+  "xmodal_candidate_analysis_limit": 5,
+  "real_analysis_timeout_seconds": 180,
+  "iml_vit_enabled": false,
+  "rag_enabled": false,
+  "co_spy_enabled": false,
+  "aide_enabled": false
+}

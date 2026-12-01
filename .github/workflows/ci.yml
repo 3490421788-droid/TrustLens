@@ -1,0 +1,83 @@
+name: TrustLens CI
+
+on:
+  push:
+    branches: [main, 'integration/**']
+  pull_request:
+    branches: [main, 'integration/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python CPU contracts (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          # Latest Windows 3.11 binary in actions/python-versions; local acceptance
+          # separately uses Conda 3.11.15. This is not the deployment environment.
+          python-version: '3.11.9'
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install CPU verification dependencies
+        shell: pwsh
+        run: |
+          python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install -r requirements-ci.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Optional untyped adapters are present for mypy import resolution only.
+          # Tests inject fake OCR/face implementations; no native OCR/model run.
+          python -m pip install --no-deps paddleocr==3.7.0 mediapipe==0.10.35
+      - name: Ruff
+        run: python -m ruff check src services scripts tests
+      - name: Mypy
+        run: python -m mypy src services
+      - name: Python tests, data packaging and security contracts
+        run: python -m pytest tests scripts/server_dataset_pack/test_build.py -q -ra --junitxml=artifacts/ci/pytest.xml
+      - name: Keep test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-cpu-${{ github.sha }}
+          path: artifacts/ci/pytest.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+  frontend:
+    name: Frontend tests, lint and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+      - name: Install pinned package manager and dependencies
+        run: |
+          npm install --global pnpm@11.20.0
+          pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm lint
+      - run: pnpm build

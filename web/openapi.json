@@ -1,0 +1,2166 @@
+{
+  "components": {
+    "schemas": {
+      "AlignStep": {
+        "additionalProperties": false,
+        "properties": {
+          "border_fill": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Border Fill"
+          },
+          "border_mode": {
+            "$ref": "#/components/schemas/PaddingMode"
+          },
+          "interpolation": {
+            "$ref": "#/components/schemas/Interpolation"
+          },
+          "matrix": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "title": "Matrix",
+            "type": "array"
+          },
+          "method": {
+            "$ref": "#/components/schemas/AlignmentMethod"
+          },
+          "operation": {
+            "const": "align",
+            "title": "Operation",
+            "type": "string"
+          },
+          "output_size": {
+            "$ref": "#/components/schemas/ImageSize"
+          },
+          "reference_target_id": {
+            "minLength": 1,
+            "title": "Reference Target Id",
+            "type": "string"
+          },
+          "source_target_id": {
+            "minLength": 1,
+            "title": "Source Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "method",
+          "source_target_id",
+          "reference_target_id",
+          "matrix",
+          "output_size",
+          "interpolation",
+          "border_mode",
+          "border_fill"
+        ],
+        "title": "AlignStep",
+        "type": "object"
+      },
+      "AlignmentMethod": {
+        "enum": [
+          "similarity",
+          "affine",
+          "perspective"
+        ],
+        "title": "AlignmentMethod",
+        "type": "string"
+      },
+      "Artifact": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "minLength": 1,
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArtifactKind"
+          },
+          "media_type": {
+            "minLength": 1,
+            "title": "Media Type",
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "kind",
+          "path",
+          "sha256",
+          "media_type"
+        ],
+        "title": "Artifact",
+        "type": "object"
+      },
+      "ArtifactKind": {
+        "enum": [
+          "mask",
+          "heatmap",
+          "alignment",
+          "raw_output",
+          "visualization"
+        ],
+        "title": "ArtifactKind",
+        "type": "string"
+      },
+      "Body_upload_case_endpoint_api_cases_upload_post": {
+        "properties": {
+          "case_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "直接图片模式所需的 Case JSON",
+            "title": "Case Json"
+          },
+          "files": {
+            "description": "ZIP 或 1—6 个图片文件",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_upload_case_endpoint_api_cases_upload_post",
+        "type": "object"
+      },
+      "Case": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "pattern": "^(?:[A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9_.-]{0,126}[A-Za-z0-9_-])$",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "comments": {
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "title": "Comments",
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/CaseMetadata"
+          },
+          "post": {
+            "$ref": "#/components/schemas/Post"
+          },
+          "schema_version": {
+            "$ref": "#/components/schemas/SchemaVersion"
+          },
+          "source_type": {
+            "minLength": 1,
+            "title": "Source Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "case_id",
+          "source_type",
+          "post",
+          "comments",
+          "metadata"
+        ],
+        "title": "Case",
+        "type": "object"
+      },
+      "CaseImage": {
+        "additionalProperties": false,
+        "properties": {
+          "image_id": {
+            "minLength": 1,
+            "title": "Image Id",
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "role": {
+            "minLength": 1,
+            "title": "Role",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id",
+          "path",
+          "role",
+          "sha256"
+        ],
+        "title": "CaseImage",
+        "type": "object"
+      },
+      "CaseMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "ingested_at": {
+            "format": "date-time",
+            "title": "Ingested At",
+            "type": "string"
+          },
+          "platform": {
+            "minLength": 1,
+            "title": "Platform",
+            "type": "string"
+          },
+          "product_name": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Name"
+          }
+        },
+        "required": [
+          "platform",
+          "product_name",
+          "ingested_at"
+        ],
+        "title": "CaseMetadata",
+        "type": "object"
+      },
+      "ColorConvertStep": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "const": "color_convert",
+            "title": "Operation",
+            "type": "string"
+          },
+          "source_mode": {
+            "minLength": 1,
+            "title": "Source Mode",
+            "type": "string"
+          },
+          "target_mode": {
+            "minLength": 1,
+            "title": "Target Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "source_mode",
+          "target_mode"
+        ],
+        "title": "ColorConvertStep",
+        "type": "object"
+      },
+      "Comment": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id_hash": {
+            "anyOf": [
+              {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id Hash"
+          },
+          "comment_id": {
+            "minLength": 1,
+            "title": "Comment Id",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "text": {
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
+          }
+        },
+        "required": [
+          "comment_id",
+          "text",
+          "timestamp",
+          "rating",
+          "account_id_hash"
+        ],
+        "title": "Comment",
+        "type": "object"
+      },
+      "CropBox": {
+        "additionalProperties": false,
+        "properties": {
+          "bottom": {
+            "exclusiveMinimum": 0.0,
+            "title": "Bottom",
+            "type": "integer"
+          },
+          "left": {
+            "minimum": 0.0,
+            "title": "Left",
+            "type": "integer"
+          },
+          "right": {
+            "exclusiveMinimum": 0.0,
+            "title": "Right",
+            "type": "integer"
+          },
+          "top": {
+            "minimum": 0.0,
+            "title": "Top",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "title": "CropBox",
+        "type": "object"
+      },
+      "CropStep": {
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "$ref": "#/components/schemas/CropBox"
+          },
+          "operation": {
+            "const": "crop",
+            "title": "Operation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "box"
+        ],
+        "title": "CropStep",
+        "type": "object"
+      },
+      "CustomStep": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "operation": {
+            "const": "custom",
+            "title": "Operation",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "title": "Parameters",
+            "type": "object"
+          }
+        },
+        "required": [
+          "operation",
+          "name",
+          "parameters"
+        ],
+        "title": "CustomStep",
+        "type": "object"
+      },
+      "DimensionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "$ref": "#/components/schemas/ReportDimension"
+          },
+          "evidence_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "risk_score": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Score"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DimensionStatus"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "status",
+          "risk_score",
+          "evidence_ids",
+          "summary",
+          "limitations"
+        ],
+        "title": "DimensionResult",
+        "type": "object"
+      },
+      "DimensionStatus": {
+        "enum": [
+          "completed",
+          "insufficient",
+          "unavailable"
+        ],
+        "title": "DimensionStatus",
+        "type": "string"
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "minLength": 1,
+            "title": "Case Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dimension": {
+            "minLength": 1,
+            "title": "Dimension",
+            "type": "string"
+          },
+          "evidence_id": {
+            "minLength": 1,
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "finding": {
+            "minLength": 1,
+            "title": "Finding",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "localization": {
+            "$ref": "#/components/schemas/Localization"
+          },
+          "producer": {
+            "$ref": "#/components/schemas/Producer"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "relation": {
+            "$ref": "#/components/schemas/EvidenceRelation"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "score": {
+            "$ref": "#/components/schemas/EvidenceScore"
+          }
+        },
+        "required": [
+          "schema_version",
+          "evidence_id",
+          "case_id",
+          "run_id",
+          "dimension",
+          "finding",
+          "producer",
+          "score",
+          "provenance",
+          "localization",
+          "relation",
+          "limitations",
+          "created_at"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "EvidenceRelation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RelationStatus"
+          }
+        },
+        "required": [
+          "status",
+          "claim_ids"
+        ],
+        "title": "EvidenceRelation",
+        "type": "object"
+      },
+      "EvidenceScore": {
+        "additionalProperties": false,
+        "properties": {
+          "calibrated_score": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibrated Score"
+          },
+          "evidence_strength": {
+            "$ref": "#/components/schemas/EvidenceStrength"
+          },
+          "input_quality": {
+            "$ref": "#/components/schemas/InputQuality"
+          },
+          "raw_score": {
+            "title": "Raw Score",
+            "type": "number"
+          },
+          "risk_score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk Score",
+            "type": "number"
+          },
+          "threshold_version": {
+            "minLength": 1,
+            "title": "Threshold Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raw_score",
+          "calibrated_score",
+          "risk_score",
+          "evidence_strength",
+          "input_quality",
+          "threshold_version"
+        ],
+        "title": "EvidenceScore",
+        "type": "object"
+      },
+      "EvidenceStrength": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "EvidenceStrength",
+        "type": "string"
+      },
+      "ExifTransposeStep": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "const": "exif_transpose",
+            "title": "Operation",
+            "type": "string"
+          },
+          "orientation": {
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Orientation",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "operation",
+          "orientation"
+        ],
+        "title": "ExifTransposeStep",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "database": {
+            "const": "ok",
+            "title": "Database",
+            "type": "string"
+          },
+          "profile": {
+            "enum": [
+              "local_fixture",
+              "local_fallback"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "profile",
+          "database"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImageSize": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "exclusiveMinimum": 0.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "width": {
+            "exclusiveMinimum": 0.0,
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "title": "ImageSize",
+        "type": "object"
+      },
+      "InputQuality": {
+        "enum": [
+          "acceptable",
+          "degraded",
+          "unusable"
+        ],
+        "title": "InputQuality",
+        "type": "string"
+      },
+      "Interpolation": {
+        "enum": [
+          "nearest",
+          "bilinear",
+          "bicubic",
+          "area",
+          "lanczos"
+        ],
+        "title": "Interpolation",
+        "type": "string"
+      },
+      "Localization": {
+        "additionalProperties": false,
+        "properties": {
+          "comment_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Comment Ids",
+            "type": "array"
+          },
+          "coordinate_space": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coordinate Space"
+          },
+          "mask_artifact_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mask Artifact Id"
+          },
+          "target_id": {
+            "minLength": 1,
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_type": {
+            "$ref": "#/components/schemas/TargetType"
+          },
+          "text_span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TextSpan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transform_chain": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "align": "#/components/schemas/AlignStep",
+                  "color_convert": "#/components/schemas/ColorConvertStep",
+                  "crop": "#/components/schemas/CropStep",
+                  "custom": "#/components/schemas/CustomStep",
+                  "exif_transpose": "#/components/schemas/ExifTransposeStep",
+                  "normalize": "#/components/schemas/NormalizeStep",
+                  "pad": "#/components/schemas/PadStep",
+                  "resize": "#/components/schemas/ResizeStep"
+                },
+                "propertyName": "operation"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ExifTransposeStep"
+                },
+                {
+                  "$ref": "#/components/schemas/ColorConvertStep"
+                },
+                {
+                  "$ref": "#/components/schemas/ResizeStep"
+                },
+                {
+                  "$ref": "#/components/schemas/PadStep"
+                },
+                {
+                  "$ref": "#/components/schemas/CropStep"
+                },
+                {
+                  "$ref": "#/components/schemas/NormalizeStep"
+                },
+                {
+                  "$ref": "#/components/schemas/AlignStep"
+                },
+                {
+                  "$ref": "#/components/schemas/CustomStep"
+                }
+              ]
+            },
+            "title": "Transform Chain",
+            "type": "array"
+          }
+        },
+        "required": [
+          "target_type",
+          "target_id",
+          "coordinate_space",
+          "mask_artifact_id",
+          "text_span",
+          "comment_ids",
+          "transform_chain"
+        ],
+        "title": "Localization",
+        "type": "object"
+      },
+      "ModuleRun": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_ms": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "fallback_used": {
+            "title": "Fallback Used",
+            "type": "boolean"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "is_precomputed": {
+            "title": "Is Precomputed",
+            "type": "boolean"
+          },
+          "model_profile": {
+            "minLength": 1,
+            "title": "Model Profile",
+            "type": "string"
+          },
+          "module_name": {
+            "minLength": 1,
+            "title": "Module Name",
+            "type": "string"
+          },
+          "output_evidence_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Output Evidence Ids",
+            "type": "array"
+          },
+          "retry_count": {
+            "minimum": 0.0,
+            "title": "Retry Count",
+            "type": "integer"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ModuleStatus"
+          },
+          "timeout_ms": {
+            "exclusiveMinimum": 0.0,
+            "title": "Timeout Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "module_name",
+          "status",
+          "started_at",
+          "finished_at",
+          "duration_ms",
+          "retry_count",
+          "timeout_ms",
+          "model_profile",
+          "failure_code",
+          "fallback_used",
+          "is_precomputed",
+          "output_evidence_ids"
+        ],
+        "title": "ModuleRun",
+        "type": "object"
+      },
+      "ModuleStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "completed",
+          "skipped",
+          "timed_out",
+          "failed",
+          "fallback_completed"
+        ],
+        "title": "ModuleStatus",
+        "type": "string"
+      },
+      "NormalizeStep": {
+        "additionalProperties": false,
+        "properties": {
+          "input_range": {
+            "$ref": "#/components/schemas/NumericRange"
+          },
+          "mean": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "title": "Mean",
+            "type": "array"
+          },
+          "operation": {
+            "const": "normalize",
+            "title": "Operation",
+            "type": "string"
+          },
+          "std": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "title": "Std",
+            "type": "array"
+          }
+        },
+        "required": [
+          "operation",
+          "mean",
+          "std",
+          "input_range"
+        ],
+        "title": "NormalizeStep",
+        "type": "object"
+      },
+      "NumericRange": {
+        "additionalProperties": false,
+        "properties": {
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "NumericRange",
+        "type": "object"
+      },
+      "PadStep": {
+        "additionalProperties": false,
+        "properties": {
+          "fill": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fill"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/PaddingMode"
+          },
+          "operation": {
+            "const": "pad",
+            "title": "Operation",
+            "type": "string"
+          },
+          "padding": {
+            "$ref": "#/components/schemas/Padding"
+          }
+        },
+        "required": [
+          "operation",
+          "padding",
+          "mode",
+          "fill"
+        ],
+        "title": "PadStep",
+        "type": "object"
+      },
+      "Padding": {
+        "additionalProperties": false,
+        "properties": {
+          "bottom": {
+            "minimum": 0.0,
+            "title": "Bottom",
+            "type": "integer"
+          },
+          "left": {
+            "minimum": 0.0,
+            "title": "Left",
+            "type": "integer"
+          },
+          "right": {
+            "minimum": 0.0,
+            "title": "Right",
+            "type": "integer"
+          },
+          "top": {
+            "minimum": 0.0,
+            "title": "Top",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ],
+        "title": "Padding",
+        "type": "object"
+      },
+      "PaddingMode": {
+        "enum": [
+          "constant",
+          "reflect",
+          "replicate"
+        ],
+        "title": "PaddingMode",
+        "type": "string"
+      },
+      "Post": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/CaseImage"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Images",
+            "type": "array"
+          }
+        },
+        "required": [
+          "content",
+          "images"
+        ],
+        "title": "Post",
+        "type": "object"
+      },
+      "Producer": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "minLength": 1,
+            "title": "Method",
+            "type": "string"
+          },
+          "model_name": {
+            "minLength": 1,
+            "title": "Model Name",
+            "type": "string"
+          },
+          "model_revision": {
+            "minLength": 1,
+            "title": "Model Revision",
+            "type": "string"
+          },
+          "preprocess_version": {
+            "minLength": 1,
+            "title": "Preprocess Version",
+            "type": "string"
+          },
+          "role": {
+            "minLength": 1,
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "model_name",
+          "model_revision",
+          "role",
+          "preprocess_version"
+        ],
+        "title": "Producer",
+        "type": "object"
+      },
+      "Provenance": {
+        "additionalProperties": false,
+        "properties": {
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "input_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "input_sha256",
+          "artifacts",
+          "source_refs"
+        ],
+        "title": "Provenance",
+        "type": "object"
+      },
+      "RelationStatus": {
+        "enum": [
+          "supports",
+          "contradicts",
+          "unknown",
+          "unavailable",
+          "insufficient"
+        ],
+        "title": "RelationStatus",
+        "type": "string"
+      },
+      "Report": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "minLength": 1,
+            "title": "Case Id",
+            "type": "string"
+          },
+          "conflicting_evidence_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Conflicting Evidence Ids",
+            "type": "array"
+          },
+          "dimensions": {
+            "items": {
+              "$ref": "#/components/schemas/DimensionResult"
+            },
+            "title": "Dimensions",
+            "type": "array"
+          },
+          "duration_ms": {
+            "minimum": 0.0,
+            "title": "Duration Ms",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "missing_information": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Missing Information",
+            "type": "array"
+          },
+          "overall": {
+            "$ref": "#/components/schemas/ReportOverall"
+          },
+          "recommendations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Recommendations",
+            "type": "array"
+          },
+          "report_id": {
+            "minLength": 1,
+            "title": "Report Id",
+            "type": "string"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "$ref": "#/components/schemas/SchemaVersion"
+          },
+          "supporting_evidence_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Supporting Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema_version",
+          "report_id",
+          "case_id",
+          "run_id",
+          "overall",
+          "dimensions",
+          "supporting_evidence_ids",
+          "conflicting_evidence_ids",
+          "missing_information",
+          "recommendations",
+          "limitations",
+          "duration_ms"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "ReportDimension": {
+        "enum": [
+          "claim_verification",
+          "image_forensics",
+          "review_forensics",
+          "cross_modal"
+        ],
+        "title": "ReportDimension",
+        "type": "string"
+      },
+      "ReportOverall": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_sufficiency": {
+            "$ref": "#/components/schemas/EvidenceStrength"
+          },
+          "fusion_version": {
+            "minLength": 1,
+            "title": "Fusion Version",
+            "type": "string"
+          },
+          "input_quality": {
+            "$ref": "#/components/schemas/InputQuality"
+          },
+          "risk_score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk Score",
+            "type": "number"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/RiskVerdict"
+          }
+        },
+        "required": [
+          "verdict",
+          "risk_score",
+          "evidence_sufficiency",
+          "input_quality",
+          "fusion_version"
+        ],
+        "title": "ReportOverall",
+        "type": "object"
+      },
+      "ResizeStep": {
+        "additionalProperties": false,
+        "properties": {
+          "antialias": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Antialias"
+          },
+          "interpolation": {
+            "$ref": "#/components/schemas/Interpolation"
+          },
+          "keep_aspect_ratio": {
+            "title": "Keep Aspect Ratio",
+            "type": "boolean"
+          },
+          "operation": {
+            "const": "resize",
+            "title": "Operation",
+            "type": "string"
+          },
+          "size": {
+            "$ref": "#/components/schemas/ImageSize"
+          }
+        },
+        "required": [
+          "operation",
+          "size",
+          "interpolation",
+          "keep_aspect_ratio",
+          "antialias"
+        ],
+        "title": "ResizeStep",
+        "type": "object"
+      },
+      "RiskVerdict": {
+        "enum": [
+          "low_risk",
+          "medium_risk",
+          "high_risk",
+          "insufficient"
+        ],
+        "title": "RiskVerdict",
+        "type": "string"
+      },
+      "Run": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "minLength": 1,
+            "title": "Case Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "modules": {
+            "items": {
+              "$ref": "#/components/schemas/ModuleRun"
+            },
+            "title": "Modules",
+            "type": "array"
+          },
+          "report_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Id"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "runtime_profile": {
+            "$ref": "#/components/schemas/RuntimeProfile"
+          },
+          "schema_version": {
+            "$ref": "#/components/schemas/SchemaVersion"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunStatus"
+          }
+        },
+        "required": [
+          "schema_version",
+          "run_id",
+          "case_id",
+          "status",
+          "runtime_profile",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "duration_ms",
+          "modules",
+          "report_id",
+          "failure_code"
+        ],
+        "title": "Run",
+        "type": "object"
+      },
+      "RunStatus": {
+        "enum": [
+          "queued",
+          "validating",
+          "parsing",
+          "analyzing",
+          "fusing",
+          "reporting",
+          "completed",
+          "partial_failed",
+          "failed"
+        ],
+        "title": "RunStatus",
+        "type": "string"
+      },
+      "RuntimeProfile": {
+        "enum": [
+          "local_fixture",
+          "local_fallback",
+          "server_standard"
+        ],
+        "title": "RuntimeProfile",
+        "type": "string"
+      },
+      "SchemaVersion": {
+        "enum": [
+          "1.0"
+        ],
+        "title": "SchemaVersion",
+        "type": "string"
+      },
+      "SourceReference": {
+        "additionalProperties": false,
+        "properties": {
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "target_id": {
+            "minLength": 1,
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_type": {
+            "$ref": "#/components/schemas/TargetType"
+          }
+        },
+        "required": [
+          "target_type",
+          "target_id",
+          "sha256"
+        ],
+        "title": "SourceReference",
+        "type": "object"
+      },
+      "TargetType": {
+        "enum": [
+          "image",
+          "text",
+          "comment"
+        ],
+        "title": "TargetType",
+        "type": "string"
+      },
+      "TextSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "TextSpan",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "TrustLens API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/cases": {
+      "post": {
+        "operationId": "create_case_endpoint_api_cases_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Case"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Case Endpoint",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/upload": {
+      "post": {
+        "operationId": "upload_case_endpoint_api_cases_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_case_endpoint_api_cases_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Case Endpoint",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/{case_id}": {
+      "get": {
+        "operationId": "get_case_endpoint_api_cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Case Endpoint",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/{case_id}/analyze": {
+      "post": {
+        "operationId": "analyze_case_endpoint_api_cases__case_id__analyze_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Analyze Case Endpoint",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/replays": {
+      "get": {
+        "operationId": "list_replays_api_replays_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Replays Api Replays Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Replays",
+        "tags": [
+          "replays"
+        ]
+      }
+    },
+    "/api/replays/{run_id}": {
+      "get": {
+        "operationId": "get_replay_api_replays__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Replay Api Replays  Run Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Replay",
+        "tags": [
+          "replays"
+        ]
+      }
+    },
+    "/api/replays/{run_id}/artifacts/{evidence_id}/{artifact_id}": {
+      "get": {
+        "operationId": "get_replay_artifact_api_replays__run_id__artifacts__evidence_id___artifact_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "artifact_id",
+            "required": true,
+            "schema": {
+              "title": "Artifact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Replay Artifact",
+        "tags": [
+          "replays"
+        ]
+      }
+    },
+    "/api/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_endpoint_api_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Endpoint",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/{run_id}/artifacts/{evidence_id}/{artifact_id}": {
+      "get": {
+        "operationId": "get_artifact_endpoint_api_runs__run_id__artifacts__evidence_id___artifact_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "artifact_id",
+            "required": true,
+            "schema": {
+              "title": "Artifact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Artifact Endpoint",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/{run_id}/evidence": {
+      "get": {
+        "operationId": "get_evidence_endpoint_api_runs__run_id__evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Evidence"
+                  },
+                  "title": "Response Get Evidence Endpoint Api Runs  Run Id  Evidence Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Evidence Endpoint",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/{run_id}/report": {
+      "get": {
+        "operationId": "get_report_endpoint_api_runs__run_id__report_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Report Endpoint",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    }
+  }
+}

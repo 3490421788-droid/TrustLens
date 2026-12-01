@@ -1,0 +1,43 @@
+{
+  "case_id": "case_smoke_009",
+  "comments": [
+    {
+      "account_id_hash": "sha256:b39da38be5314fe1afd3ba88c1187b3f2e6cd7b4ad30a2838647c73bf9109f93",
+      "comment_id": "c001",
+      "rating": 4.0,
+      "text": "看起来变化很明显，请问是否有原始拍摄条件和检测报告？",
+      "timestamp": "2026-08-10T10:05:00+08:00"
+    },
+    {
+      "account_id_hash": "sha256:6caa12dd130fe73ffebdf90102e8cf33492ec8f31ac32b7bb96ade0046dae520",
+      "comment_id": "c002",
+      "rating": 5.0,
+      "text": "效果太好了，已经准备下单。",
+      "timestamp": "2026-08-10T10:08:00+08:00"
+    }
+  ],
+  "metadata": {
+    "ingested_at": "2026-08-06T10:00:00+08:00",
+    "platform": "synthetic",
+    "product_name": null
+  },
+  "post": {
+    "content": "【全合成测试帖·产品替换】帖子宣称：两张对比图展示的是同一套产品。配图为虚构对象的before/after素材，仅用于TrustLens内部联调，不代表真实产品功效。",
+    "images": [
+      {
+        "image_id": "img_before",
+        "path": "images/before.png",
+        "role": "before",
+        "sha256": "5d3c5995ef3fcb4727cba151eaf18f73f4d069155624b9b5a770f09b28603481"
+      },
+      {
+        "image_id": "img_after",
+        "path": "images/after.png",
+        "role": "after",
+        "sha256": "87cee87d36564a41b05fa7fd5260cf4139bc6c9f9421037ae954144eb3465e72"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source_type": "team_synthetic_pair"
+}

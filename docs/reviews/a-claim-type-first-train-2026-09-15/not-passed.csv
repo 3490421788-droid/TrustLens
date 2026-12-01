@@ -1,0 +1,4 @@
+priority,item,status,evidence
+P1,group_split_and_test_isolation,CHANGES_REQUESTED,"All 10 groups reuse the same six label slots across splits; proposed test text and labels are visible in the developer-facing JSONL and generator."
+P1,training_scope_and_source_license,NOT_AUTHORIZED,"Exact draft declares training_authorized=false and license pending; generation tool/model, terms evidence and allowed-use boundary are not frozen."
+P2,canonical_time_label_enum,CHANGES_REQUESTED,"Draft/config use time_promise while the current technical-route Claim example uses time_bound; one canonical enum must be frozen before runner integration."

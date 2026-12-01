@@ -1,0 +1,880 @@
+{
+  "$defs": {
+    "AlignStep": {
+      "additionalProperties": false,
+      "properties": {
+        "border_fill": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Border Fill"
+        },
+        "border_mode": {
+          "$ref": "#/$defs/PaddingMode"
+        },
+        "interpolation": {
+          "$ref": "#/$defs/Interpolation"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Matrix",
+          "type": "array"
+        },
+        "method": {
+          "$ref": "#/$defs/AlignmentMethod"
+        },
+        "operation": {
+          "const": "align",
+          "title": "Operation",
+          "type": "string"
+        },
+        "output_size": {
+          "$ref": "#/$defs/ImageSize"
+        },
+        "reference_target_id": {
+          "minLength": 1,
+          "title": "Reference Target Id",
+          "type": "string"
+        },
+        "source_target_id": {
+          "minLength": 1,
+          "title": "Source Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "method",
+        "source_target_id",
+        "reference_target_id",
+        "matrix",
+        "output_size",
+        "interpolation",
+        "border_mode",
+        "border_fill"
+      ],
+      "title": "AlignStep",
+      "type": "object"
+    },
+    "AlignmentMethod": {
+      "enum": [
+        "similarity",
+        "affine",
+        "perspective"
+      ],
+      "title": "AlignmentMethod",
+      "type": "string"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "media_type": {
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "path",
+        "sha256",
+        "media_type"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "ArtifactKind": {
+      "enum": [
+        "mask",
+        "heatmap",
+        "alignment",
+        "raw_output",
+        "visualization"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ColorConvertStep": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "color_convert",
+          "title": "Operation",
+          "type": "string"
+        },
+        "source_mode": {
+          "minLength": 1,
+          "title": "Source Mode",
+          "type": "string"
+        },
+        "target_mode": {
+          "minLength": 1,
+          "title": "Target Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "source_mode",
+        "target_mode"
+      ],
+      "title": "ColorConvertStep",
+      "type": "object"
+    },
+    "CropBox": {
+      "additionalProperties": false,
+      "properties": {
+        "bottom": {
+          "exclusiveMinimum": 0,
+          "title": "Bottom",
+          "type": "integer"
+        },
+        "left": {
+          "minimum": 0,
+          "title": "Left",
+          "type": "integer"
+        },
+        "right": {
+          "exclusiveMinimum": 0,
+          "title": "Right",
+          "type": "integer"
+        },
+        "top": {
+          "minimum": 0,
+          "title": "Top",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "title": "CropBox",
+      "type": "object"
+    },
+    "CropStep": {
+      "additionalProperties": false,
+      "properties": {
+        "box": {
+          "$ref": "#/$defs/CropBox"
+        },
+        "operation": {
+          "const": "crop",
+          "title": "Operation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "box"
+      ],
+      "title": "CropStep",
+      "type": "object"
+    },
+    "CustomStep": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "operation": {
+          "const": "custom",
+          "title": "Operation",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "operation",
+        "name",
+        "parameters"
+      ],
+      "title": "CustomStep",
+      "type": "object"
+    },
+    "EvidenceRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/RelationStatus"
+        }
+      },
+      "required": [
+        "status",
+        "claim_ids"
+      ],
+      "title": "EvidenceRelation",
+      "type": "object"
+    },
+    "EvidenceScore": {
+      "additionalProperties": false,
+      "properties": {
+        "calibrated_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibrated Score"
+        },
+        "evidence_strength": {
+          "$ref": "#/$defs/EvidenceStrength"
+        },
+        "input_quality": {
+          "$ref": "#/$defs/InputQuality"
+        },
+        "raw_score": {
+          "title": "Raw Score",
+          "type": "number"
+        },
+        "risk_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Score",
+          "type": "number"
+        },
+        "threshold_version": {
+          "minLength": 1,
+          "title": "Threshold Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_score",
+        "calibrated_score",
+        "risk_score",
+        "evidence_strength",
+        "input_quality",
+        "threshold_version"
+      ],
+      "title": "EvidenceScore",
+      "type": "object"
+    },
+    "EvidenceStrength": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "EvidenceStrength",
+      "type": "string"
+    },
+    "ExifTransposeStep": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "const": "exif_transpose",
+          "title": "Operation",
+          "type": "string"
+        },
+        "orientation": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Orientation",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "orientation"
+      ],
+      "title": "ExifTransposeStep",
+      "type": "object"
+    },
+    "ImageSize": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "ImageSize",
+      "type": "object"
+    },
+    "InputQuality": {
+      "enum": [
+        "acceptable",
+        "degraded",
+        "unusable"
+      ],
+      "title": "InputQuality",
+      "type": "string"
+    },
+    "Interpolation": {
+      "enum": [
+        "nearest",
+        "bilinear",
+        "bicubic",
+        "area",
+        "lanczos"
+      ],
+      "title": "Interpolation",
+      "type": "string"
+    },
+    "Localization": {
+      "additionalProperties": false,
+      "properties": {
+        "comment_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Comment Ids",
+          "type": "array"
+        },
+        "coordinate_space": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinate Space"
+        },
+        "mask_artifact_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mask Artifact Id"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "text_span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transform_chain": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "align": "#/$defs/AlignStep",
+                "color_convert": "#/$defs/ColorConvertStep",
+                "crop": "#/$defs/CropStep",
+                "custom": "#/$defs/CustomStep",
+                "exif_transpose": "#/$defs/ExifTransposeStep",
+                "normalize": "#/$defs/NormalizeStep",
+                "pad": "#/$defs/PadStep",
+                "resize": "#/$defs/ResizeStep"
+              },
+              "propertyName": "operation"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ExifTransposeStep"
+              },
+              {
+                "$ref": "#/$defs/ColorConvertStep"
+              },
+              {
+                "$ref": "#/$defs/ResizeStep"
+              },
+              {
+                "$ref": "#/$defs/PadStep"
+              },
+              {
+                "$ref": "#/$defs/CropStep"
+              },
+              {
+                "$ref": "#/$defs/NormalizeStep"
+              },
+              {
+                "$ref": "#/$defs/AlignStep"
+              },
+              {
+                "$ref": "#/$defs/CustomStep"
+              }
+            ]
+          },
+          "title": "Transform Chain",
+          "type": "array"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "coordinate_space",
+        "mask_artifact_id",
+        "text_span",
+        "comment_ids",
+        "transform_chain"
+      ],
+      "title": "Localization",
+      "type": "object"
+    },
+    "NormalizeStep": {
+      "additionalProperties": false,
+      "properties": {
+        "input_range": {
+          "$ref": "#/$defs/NumericRange"
+        },
+        "mean": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Mean",
+          "type": "array"
+        },
+        "operation": {
+          "const": "normalize",
+          "title": "Operation",
+          "type": "string"
+        },
+        "std": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Std",
+          "type": "array"
+        }
+      },
+      "required": [
+        "operation",
+        "mean",
+        "std",
+        "input_range"
+      ],
+      "title": "NormalizeStep",
+      "type": "object"
+    },
+    "NumericRange": {
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "title": "Max",
+          "type": "number"
+        },
+        "min": {
+          "title": "Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    },
+    "PadStep": {
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fill"
+        },
+        "mode": {
+          "$ref": "#/$defs/PaddingMode"
+        },
+        "operation": {
+          "const": "pad",
+          "title": "Operation",
+          "type": "string"
+        },
+        "padding": {
+          "$ref": "#/$defs/Padding"
+        }
+      },
+      "required": [
+        "operation",
+        "padding",
+        "mode",
+        "fill"
+      ],
+      "title": "PadStep",
+      "type": "object"
+    },
+    "Padding": {
+      "additionalProperties": false,
+      "properties": {
+        "bottom": {
+          "minimum": 0,
+          "title": "Bottom",
+          "type": "integer"
+        },
+        "left": {
+          "minimum": 0,
+          "title": "Left",
+          "type": "integer"
+        },
+        "right": {
+          "minimum": 0,
+          "title": "Right",
+          "type": "integer"
+        },
+        "top": {
+          "minimum": 0,
+          "title": "Top",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "title": "Padding",
+      "type": "object"
+    },
+    "PaddingMode": {
+      "enum": [
+        "constant",
+        "reflect",
+        "replicate"
+      ],
+      "title": "PaddingMode",
+      "type": "string"
+    },
+    "Producer": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_revision": {
+          "minLength": 1,
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "preprocess_version": {
+          "minLength": 1,
+          "title": "Preprocess Version",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "model_name",
+        "model_revision",
+        "role",
+        "preprocess_version"
+      ],
+      "title": "Producer",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_sha256",
+        "artifacts",
+        "source_refs"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RelationStatus": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "unknown",
+        "unavailable",
+        "insufficient"
+      ],
+      "title": "RelationStatus",
+      "type": "string"
+    },
+    "ResizeStep": {
+      "additionalProperties": false,
+      "properties": {
+        "antialias": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Antialias"
+        },
+        "interpolation": {
+          "$ref": "#/$defs/Interpolation"
+        },
+        "keep_aspect_ratio": {
+          "title": "Keep Aspect Ratio",
+          "type": "boolean"
+        },
+        "operation": {
+          "const": "resize",
+          "title": "Operation",
+          "type": "string"
+        },
+        "size": {
+          "$ref": "#/$defs/ImageSize"
+        }
+      },
+      "required": [
+        "operation",
+        "size",
+        "interpolation",
+        "keep_aspect_ratio",
+        "antialias"
+      ],
+      "title": "ResizeStep",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "sha256"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "TargetType": {
+      "enum": [
+        "image",
+        "text",
+        "comment"
+      ],
+      "title": "TargetType",
+      "type": "string"
+    },
+    "TextSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "TextSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dimension": {
+      "minLength": 1,
+      "title": "Dimension",
+      "type": "string"
+    },
+    "evidence_id": {
+      "minLength": 1,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "finding": {
+      "minLength": 1,
+      "title": "Finding",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "localization": {
+      "$ref": "#/$defs/Localization"
+    },
+    "producer": {
+      "$ref": "#/$defs/Producer"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "relation": {
+      "$ref": "#/$defs/EvidenceRelation"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "score": {
+      "$ref": "#/$defs/EvidenceScore"
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "case_id",
+    "run_id",
+    "dimension",
+    "finding",
+    "producer",
+    "score",
+    "provenance",
+    "localization",
+    "relation",
+    "limitations",
+    "created_at"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

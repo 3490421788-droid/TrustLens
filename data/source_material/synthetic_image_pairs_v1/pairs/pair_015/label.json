@@ -1,0 +1,1 @@
+{"pair_id":"pair_015","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"fabricated_clinical_context","changed_regions":["background","clothing"],"mask_available":false,"risk_level":"high"}

@@ -1,0 +1,323 @@
+{
+  "$defs": {
+    "AnnotationReview": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Approved At"
+        },
+        "created_by_role": {
+          "minLength": 1,
+          "title": "Created By Role",
+          "type": "string"
+        },
+        "reviewed_by_roles": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Reviewed By Roles",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "created_by_role",
+        "reviewed_by_roles",
+        "approved_at"
+      ],
+      "title": "AnnotationReview",
+      "type": "object"
+    },
+    "ClaimGroundTruth": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "evidence_source_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Source Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/GroundTruthSpan"
+        },
+        "target_id": {
+          "const": "post.content",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "not_verifiable"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "target_id",
+        "span",
+        "verdict",
+        "evidence_source_ids",
+        "rationale"
+      ],
+      "title": "ClaimGroundTruth",
+      "type": "object"
+    },
+    "CommentClusterGroundTruth": {
+      "additionalProperties": false,
+      "properties": {
+        "cluster_id": {
+          "minLength": 1,
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "comment_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Comment Ids",
+          "type": "array"
+        },
+        "has_account_behavior_features": {
+          "title": "Has Account Behavior Features",
+          "type": "boolean"
+        },
+        "label_basis": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Label Basis",
+          "type": "array"
+        },
+        "verdict": {
+          "enum": [
+            "coordinated",
+            "organic",
+            "indeterminate"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "comment_ids",
+        "verdict",
+        "has_account_behavior_features",
+        "label_basis"
+      ],
+      "title": "CommentClusterGroundTruth",
+      "type": "object"
+    },
+    "GroundTruthSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "GroundTruthSpan",
+      "type": "object"
+    },
+    "MaskGroundTruth": {
+      "additionalProperties": false,
+      "properties": {
+        "annotation_type": {
+          "enum": [
+            "weak_polygon_v1",
+            "pixel_gold_v1"
+          ],
+          "title": "Annotation Type",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "mask_path": {
+          "minLength": 1,
+          "title": "Mask Path",
+          "type": "string"
+        },
+        "mask_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Mask Sha256",
+          "type": "string"
+        },
+        "suitable_for": {
+          "items": {
+            "enum": [
+              "qualitative_localization",
+              "adapter_smoke",
+              "pixel_iou",
+              "pixel_f1",
+              "training_gold_mask"
+            ],
+            "type": "string"
+          },
+          "title": "Suitable For",
+          "type": "array"
+        },
+        "target_image_id": {
+          "minLength": 1,
+          "title": "Target Image Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_image_id",
+        "mask_path",
+        "mask_sha256",
+        "annotation_type",
+        "suitable_for",
+        "limitations"
+      ],
+      "title": "MaskGroundTruth",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_label": {
+      "enum": [
+        "normal",
+        "manipulated",
+        "indeterminate"
+      ],
+      "title": "Case Label",
+      "type": "string"
+    },
+    "case_label_quality": {
+      "enum": [
+        "gold",
+        "weak"
+      ],
+      "title": "Case Label Quality",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/ClaimGroundTruth"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "comment_clusters": {
+      "items": {
+        "$ref": "#/$defs/CommentClusterGroundTruth"
+      },
+      "title": "Comment Clusters",
+      "type": "array"
+    },
+    "dataset_version": {
+      "minLength": 1,
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "masks": {
+      "items": {
+        "$ref": "#/$defs/MaskGroundTruth"
+      },
+      "title": "Masks",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/AnnotationReview"
+    },
+    "sample_id": {
+      "minLength": 1,
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_domain": {
+      "enum": [
+        "synthetic",
+        "real",
+        "mixed"
+      ],
+      "title": "Source Domain",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "sample_id",
+    "dataset_version",
+    "source_domain",
+    "case_label",
+    "case_label_quality",
+    "review",
+    "masks",
+    "claims",
+    "comment_clusters",
+    "limitations"
+  ],
+  "title": "EvaluationGroundTruth",
+  "type": "object"
+}

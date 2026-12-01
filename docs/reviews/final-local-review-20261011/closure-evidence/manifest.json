@@ -1,0 +1,33 @@
+{
+  "python": "3.11.15",
+  "pytest": "9.1.1",
+  "commands": [
+    "python -m mypy src services",
+    "python -m ruff check src services scripts tests",
+    "python -m pytest tests scripts/server_dataset_pack/test_build.py -q"
+  ],
+  "cwd": "<REPO_ROOT>",
+  "logs": "Original current-run combined console streams; not replacements for earlier failed logs",
+  "files": [
+    {
+      "path": "closure-mypy-r2.log",
+      "bytes": 45,
+      "sha256": "bbb056d74047c9da539a491357402c09020761ff6911e560d1fc89951f972115"
+    },
+    {
+      "path": "closure-ruff-r1.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "path": "closure-full-pytest.log",
+      "bytes": 1503,
+      "sha256": "0570a5093cbae907a47f66640651d0700a12a07dd61fd2c69819a1359f2a4030"
+    },
+    {
+      "path": "lint-frozen-contract-proof.json",
+      "bytes": 201,
+      "sha256": "47950dbe81ef4f9ad59252817a09ccd304e7784dce3a9f8cb9b1ee8e2c223323"
+    }
+  ]
+}

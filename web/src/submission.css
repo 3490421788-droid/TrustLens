@@ -1,0 +1,70 @@
+/* 复用上一版品牌系统，只增加真实输入所需的表单和状态。 */
+.submission-form { scroll-margin-top: 120px; }
+.submission-fields { margin: 0; padding: 0; min-width: 0; border: 0; }
+.submission-form h2 { font-size: 30px; margin-bottom: 18px; }
+.submission-form label { display: block; font-size: 14px; color: var(--cocoa); margin-bottom: 10px; }
+.submission-form label > span { font-size: 12px; color: var(--muted); margin-left: 10px; }
+.field-help { font-size: 13px; color: var(--muted); line-height: 1.85; margin: 0 0 20px; }
+.submission-materials { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+.submission-form textarea, .submission-form input:not([type="radio"]):not([type="file"]) { width: 100%; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--cocoa); font: 16px/1.8 var(--font-body); }
+.submission-form textarea { resize: vertical; min-height: 100px; }
+.submission-form textarea::placeholder, .submission-form input::placeholder { color: var(--muted); opacity: 1; }
+.submission-form textarea:focus-visible, .submission-form input:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+.upload-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.upload-field { min-width: 0; }
+.upload-preview { height: 240px; background: var(--cream); display: grid; align-content: center; justify-items: center; gap: 15px; color: var(--muted); font-size: 13px; overflow: hidden; margin-bottom: 14px; }
+.upload-preview:has(img) { display: block; }
+.upload-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.submission-form input[type="file"] { width: 100%; font: 12px var(--font-body); color: var(--muted); min-height: 42px; }
+.submission-form input[type="file"]::file-selector-button { margin-right: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--cocoa); background: var(--ivory); font: 13px var(--font-body); cursor: pointer; }
+.submission-form input[type="file"]::file-selector-button:hover { background: var(--cream); }
+.selected-file { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.selected-file > span, .additional-file-list span { min-width: 0; overflow-wrap: anywhere; }
+.selected-file button, .additional-file-list button { flex-shrink: 0; display: grid; place-items: center; background: transparent; color: var(--cocoa); width: 36px; height: 36px; border: 1px solid var(--line); cursor: pointer; }
+.submission-extra { border-block: 1px solid var(--line); margin-top: 24px; padding: 0; }
+.submission-extra summary { padding: 17px 0; color: var(--cocoa); font-size: 13px; cursor: pointer; }
+.submission-extra[open] { padding-bottom: 22px; }
+.submission-extra .text-link { margin-bottom: 18px; font-size: 13px; }
+.additional-file-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.additional-file-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 12px; border-top: 1px solid var(--line); }
+.field-counter { display: block; margin: 8px 0 24px; color: var(--muted); font-size: 11px; text-align: right; }
+.submission-metadata { display: grid; gap: 20px; }
+.submission-comments, .submission-context { padding-top: 42px; margin-top: 42px; border-top: 1px solid var(--line); }
+.submission-section-header { display: flex; justify-content: space-between; gap: 24px; align-items: start; }
+.submission-section-header > span { color: var(--muted); font-size: 13px; padding-top: 10px; flex-shrink: 0; }
+.csv-preview { background: var(--cream); padding: 24px; }
+.csv-preview > strong { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.csv-preview p, .csv-preview li { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.csv-preview ol { padding-left: 22px; margin: 16px 0; }
+.csv-preview small { display: block; margin-bottom: 18px; color: var(--muted); }
+.reading-focus { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-bottom: 28px; }
+.submission-form .reading-focus label { display: inline-flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; }
+.reading-focus input { accent-color: var(--rose-deep); width: 16px; height: 16px; }
+.submission-error { padding: 22px 24px; margin-top: 24px; background: var(--accent-soft); color: var(--cocoa); }
+.submission-error strong { font-size: 15px; font-weight: 500; }
+.submission-error p { font-size: 14px; margin: 10px 0; line-height: 1.85; }
+.submission-error small { font-size: 12px; line-height: 1.85; }
+.submission-actions { display: flex; justify-content: space-between; gap: 32px; align-items: center; padding-top: 30px; border-top: 1px solid var(--line); margin-top: 28px; }
+.submission-actions p { margin: 0; }
+.submission-actions [role="status"] { margin-top: 12px; font-size: 13px; }
+.submission-fields:disabled input, .submission-fields:disabled textarea { opacity: .65; }
+.submission-reading-note { border-block: 1px solid var(--line); padding: 22px 0; }
+.submission-reading-note h2 { font-family: var(--font-body); font-size: 16px; font-weight: 500; margin-bottom: 12px; }
+.submission-reading-note p { font-size: 14px; max-width: 70ch; overflow-wrap: anywhere; }
+.submission-reading-note small { display: block; color: var(--muted); font-size: 12px; }
+.submission-reading-note .text-link { font-size: 13px; margin-top: 12px; }
+@media (max-width: 900px) { .submission-materials { gap: 28px; } .upload-preview { height: 210px; } }
+@media (max-width: 680px) {
+  .submission-materials { grid-template-columns: 1fr; gap: 32px; }
+  .submission-form h2 { font-size: 27px; }
+  .upload-pair { gap: 12px; }
+  .upload-preview { height: 210px; }
+  .submission-form input[type="file"]::file-selector-button { padding-inline: 9px; }
+  .submission-comments, .submission-context { padding-top: 28px; margin-top: 30px; }
+  .submission-actions { flex-direction: column; align-items: stretch; gap: 22px; }
+  .submission-actions .button { width: 100%; }
+  .reading-focus { gap: 16px 20px; }
+}
+
+.upload-pair.single { grid-template-columns: minmax(0, 1fr); }
+.image-input-mode { margin: 20px 0 16px; }

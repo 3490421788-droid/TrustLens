@@ -1,0 +1,8 @@
+# Isolated Face pair runtime. Do not install into the OCR or 9B environment.
+# Python 3.11; task asset is external and checked by the adapter's locked SHA-256.
+mediapipe==0.10.35
+opencv-contrib-python==4.10.0.84
+numpy==2.3.5
+pillow==12.3.0
+pydantic==2.13.4
+matplotlib==3.11.1

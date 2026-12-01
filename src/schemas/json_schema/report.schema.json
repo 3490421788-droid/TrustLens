@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "DimensionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/ReportDimension"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "risk_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Score"
+        },
+        "status": {
+          "$ref": "#/$defs/DimensionStatus"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "status",
+        "risk_score",
+        "evidence_ids",
+        "summary",
+        "limitations"
+      ],
+      "title": "DimensionResult",
+      "type": "object"
+    },
+    "DimensionStatus": {
+      "enum": [
+        "completed",
+        "insufficient",
+        "unavailable"
+      ],
+      "title": "DimensionStatus",
+      "type": "string"
+    },
+    "EvidenceStrength": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "EvidenceStrength",
+      "type": "string"
+    },
+    "InputQuality": {
+      "enum": [
+        "acceptable",
+        "degraded",
+        "unusable"
+      ],
+      "title": "InputQuality",
+      "type": "string"
+    },
+    "ReportDimension": {
+      "enum": [
+        "claim_verification",
+        "image_forensics",
+        "review_forensics",
+        "cross_modal"
+      ],
+      "title": "ReportDimension",
+      "type": "string"
+    },
+    "ReportOverall": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_sufficiency": {
+          "$ref": "#/$defs/EvidenceStrength"
+        },
+        "fusion_version": {
+          "minLength": 1,
+          "title": "Fusion Version",
+          "type": "string"
+        },
+        "input_quality": {
+          "$ref": "#/$defs/InputQuality"
+        },
+        "risk_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Score",
+          "type": "number"
+        },
+        "verdict": {
+          "$ref": "#/$defs/RiskVerdict"
+        }
+      },
+      "required": [
+        "verdict",
+        "risk_score",
+        "evidence_sufficiency",
+        "input_quality",
+        "fusion_version"
+      ],
+      "title": "ReportOverall",
+      "type": "object"
+    },
+    "RiskVerdict": {
+      "enum": [
+        "low_risk",
+        "medium_risk",
+        "high_risk",
+        "insufficient"
+      ],
+      "title": "RiskVerdict",
+      "type": "string"
+    },
+    "SchemaVersion": {
+      "enum": [
+        "1.0"
+      ],
+      "title": "SchemaVersion",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "conflicting_evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Conflicting Evidence Ids",
+      "type": "array"
+    },
+    "dimensions": {
+      "items": {
+        "$ref": "#/$defs/DimensionResult"
+      },
+      "title": "Dimensions",
+      "type": "array"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "overall": {
+      "$ref": "#/$defs/ReportOverall"
+    },
+    "recommendations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "report_id": {
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion"
+    },
+    "supporting_evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Supporting Evidence Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_id",
+    "case_id",
+    "run_id",
+    "overall",
+    "dimensions",
+    "supporting_evidence_ids",
+    "conflicting_evidence_ids",
+    "missing_information",
+    "recommendations",
+    "limitations",
+    "duration_ms"
+  ],
+  "title": "Report",
+  "type": "object"
+}

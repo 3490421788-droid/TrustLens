@@ -1,0 +1,69 @@
+{
+  "annotation_type": "weak_polygon_v1",
+  "changed_regions": [
+    "jar_label"
+  ],
+  "coordinate_space": "after_original_image_px",
+  "image_height": 1536,
+  "image_width": 1024,
+  "limitations": [
+    "区域由联系表视觉审阅后以宽松多边形圈定，不是逐像素金标准",
+    "源图是全合成图片，不能用于自然真实图泛化结论"
+  ],
+  "mask_path": "annotations/changed_region_weak_mask.png",
+  "mask_sha256": "c6b6a5f78358f5d1ff1c3b7e669f68b454255e27a2a54c8a8e3f91127df21227",
+  "not_suitable_for": [
+    "pixel_iou",
+    "pixel_f1",
+    "training_gold_mask"
+  ],
+  "polygons_normalized": [
+    [
+      [
+        0.18,
+        0.43
+      ],
+      [
+        0.83,
+        0.43
+      ],
+      [
+        0.84,
+        0.72
+      ],
+      [
+        0.17,
+        0.72
+      ]
+    ]
+  ],
+  "polygons_px": [
+    [
+      [
+        184,
+        660
+      ],
+      [
+        849,
+        660
+      ],
+      [
+        859,
+        1105
+      ],
+      [
+        174,
+        1105
+      ]
+    ]
+  ],
+  "review_status": "pending_member_a_independent_review",
+  "sample_id": "case_smoke_007",
+  "schema_version": 1,
+  "suitable_for": [
+    "qualitative_localization",
+    "adapter_smoke"
+  ],
+  "target_image_id": "img_after",
+  "target_image_sha256": "0663cfdd8672d9376b7de7bec8deb13ec8128d7e8e32dfc70115c24102eadc73"
+}

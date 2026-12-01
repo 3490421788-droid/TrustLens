@@ -1,0 +1,1 @@
+{"pair_id":"pair_012","source_class":"fully_synthetic","baseline_role":"synthetic_control","manipulated_role":"synthetic_manipulated","manipulation_type":"product_replacement","changed_regions":["left_product"],"mask_available":false,"risk_level":"high"}

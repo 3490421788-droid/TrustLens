@@ -1,0 +1,6 @@
+﻿case_id,decision,decision_basis,allowed_uses,label,label_quality,person_group,split,split_frozen,formal_manifest_action,reviewer_role,reviewed_at,notes
+case_candidate_real_009,CHANGES_REQUESTED,旧基包原尺寸隐私问题未提供本轮覆盖图,private_reaudit_only,indeterminate,weak,confirmed_person_001,,False,blocked_pending_remediation,member_a_independent,2026-09-13T22:39:05+08:00,before/after 与无历史修图声明均不构成正常/篡改真值
+case_candidate_real_013,CHANGES_REQUESTED,既有背景第三方/文字隐私整改未提供本轮覆盖图,private_reaudit_only,indeterminate,weak,confirmed_person_002,,False,blocked_pending_remediation,member_a_independent,2026-09-13T22:39:05+08:00,before/after 与无历史修图声明均不构成正常/篡改真值
+case_candidate_real_017,CHANGES_REQUESTED,既有背景第三方/文字隐私整改未提供本轮覆盖图,private_reaudit_only,indeterminate,weak,confirmed_person_003,,False,blocked_pending_remediation,member_a_independent,2026-09-13T22:39:05+08:00,before/after 与无历史修图声明均不构成正常/篡改真值
+case_candidate_real_020,CHANGES_REQUESTED,入选 img_02 仍保留可识别机构制服文字及背景文件区域,private_reaudit_only,indeterminate,weak,confirmed_person_004,,False,blocked_pending_remediation,member_a_independent,2026-09-13T22:39:05+08:00,before/after 与无历史修图声明均不构成正常/篡改真值
+case_candidate_real_026,CHANGES_REQUESTED,入选 img_02 背景仍出现可识别第三人,private_reaudit_only,indeterminate,weak,confirmed_person_008,,False,blocked_pending_remediation,member_a_independent,2026-09-13T22:39:05+08:00,before/after 与无历史修图声明均不构成正常/篡改真值

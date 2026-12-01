@@ -1,0 +1,46 @@
+version: fusion_rules_v1
+score_semantics: ranking_only_until_calibrated
+
+verdicts:
+  high_risk:
+    any:
+      - authoritative_claim_contradiction_strength: high
+      - local_manipulation_strength: high
+        input_quality_min: acceptable
+      - mutually_supporting_dimensions_min: 2
+        each_strength_min: medium
+  medium_risk:
+    any:
+      - single_evidence_strength: medium
+      - review_template_signal: medium
+        behavior_fields_complete: false
+      - unexplained_evidence_conflict: true
+  low_risk:
+    all:
+      - high_or_medium_risk_evidence_count: 0
+      - input_quality_min: acceptable
+      - required_dimensions_available: true
+  insufficient:
+    any:
+      - critical_input_missing: true
+      - input_quality: unusable
+      - required_module_unavailable: true
+      - unresolved_conflict: true
+
+guards:
+  single_full_image_aigc_detector_can_set_overall_high: false
+  correlated_aigc_detectors_count_as_independent: false
+  missing_metadata_is_risk_evidence: false
+  not_found_in_knowledge_base_means_false: false
+  uncalibrated_score_may_be_called_probability: false
+
+dimension_caps:
+  image_aigc: 0.35
+  image_manipulation: 0.55
+  claim_verification: 0.60
+  review_anomaly_without_behavior_fields: 0.30
+  cross_modal: 0.35
+
+quality_degradation:
+  degraded: reduce_evidence_strength_one_level
+  unusable: mark_dimension_insufficient
